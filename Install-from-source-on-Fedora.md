@@ -82,4 +82,4 @@ sudo setfacl -R -m g:nagios:rwx /etc/nagios
 ```
 
 ## Test connecting
-http://localhost:8000
+[http://localhost:8000](http://localhost:8000)

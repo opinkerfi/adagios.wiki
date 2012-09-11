@@ -68,9 +68,10 @@ cd adagios/adagios
 ```
 sudo cp -r etc/adagios /etc/adagios
 sudo chown -R nagios:nagios /etc/adagios
+sudo chmod g+w -R /etc/adagios
 sudo mkdir /etc/nagios/adagios
 # Add config directory to /etc/nagios/nagios.cfg
-pynag config-append cfg_dir=/etc/nagios/adagios
+sudo pynag config-append cfg_dir=/etc/nagios/adagios
 ```
 
 ## Give nagios group rw access to everything (using acl for inheritance)

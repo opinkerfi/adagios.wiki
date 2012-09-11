@@ -9,16 +9,18 @@ The parser works by loading each nagios object (identified by the 'define object
 All object types (except service objects) are fetched using a unique key value.  Services must be fetched using a combination of 2 values (service_description and host).  The key that the objects are returned against can be changed from the default using the 'user_key' variable.
 
 *Default Keys*
-||host||host_name||
-||hostgroup||hostgroup_name||
-||service||name||
-||servicegroup||servicegroup_name||
-||contact||contact_name||
-||contactgroup||contactgroup_name||
-||timeperiod||timeperiod_name||
-||command||command_name||
-
-
+```
+----------------------------------
+host             host_name
+hostgroup        hostgroup_name
+service          name
+servicegroup     servicegroup_name
+contact          contact_name
+contactgroup     contactgroup_name
+timeperiod       timeperiod_name
+command          command_name
+----------------------------------
+```
 ### edit_object(self, object_type, object_name, field, new_value, user_key = None)
 This method is used to edit an object's value.
 

@@ -94,4 +94,14 @@ git commit -a
 ```
 
 ## Test connecting
-[http://localhost:8000](http://localhost:8000)
+[http://localhost:8000]
+
+## Adjust settings
+Go to Misc -> Settings
+Adjust "nagios url" appropriately, eg http://localhost/nagios
+
+# Start nagios and httpd
+```
+service httpd start
+service nagios start
+```

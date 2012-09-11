@@ -19,9 +19,9 @@ sudo yum install Django
 
 # Setup as a non-root user
 
-## Create user for Adagios
+## Create user for Adagios with sudo access and access to nagios content
 ```
-useradd -G nagios adagios
+useradd -G nagios,wheel adagios
 ```
 ## Become adagios user
 ```
@@ -67,7 +67,8 @@ cd adagios/adagios
 ## Install
 ```
 sudo cp -r etc/adagios /etc/adagios
-chown -R nagios:nagios /etc/adagios
+sudo chown -R nagios:nagios /etc/adagios
+sudo mkdir /etc/nagios/adagios
 ```
 
 ## Give nagios group rw access to everything (using acl for inheritance)

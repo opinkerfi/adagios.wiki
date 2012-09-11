@@ -77,6 +77,14 @@ sudo setfacl -R -m d:g:nagios:rwx /etc/nagios
 sudo setfacl -R -m g:nagios:rwx /etc/nagios
 ```
 
+## Enable git version control for nagios
+```
+cd /etc/nagios
+git init
+git add .
+git commit -a
+```
+
 ## Run the server
 ```
 ./manage.py runserver

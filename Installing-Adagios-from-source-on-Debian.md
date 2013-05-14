@@ -29,7 +29,7 @@ chown -R nagios /etc/adagios/
 
 If you haven't already done so, enable mk-livestatus broker_module:
 ```
-pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/lib/nagios3/rw/livestatus
+pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/lib/nagios3/rw/livestatus"
 ```
 Configure Apache to load Adagios in wsgi:
 ```

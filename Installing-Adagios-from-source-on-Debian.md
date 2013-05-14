@@ -33,9 +33,9 @@ pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/lib/nag
 ```
 Configure Apache to load Adagios in wsgi:
 ```
-cat << EOF >> /etc/apache2/conf.d/adagios.conf
+cat << EOF > /etc/apache2/conf.d/adagios.conf
 WSGISocketPrefix /var/run/apache2/wsgi
-WSGIDaemonProcess adagios user=nagios group=nagios processes=1 threads=25 python-path=/opt/adagios/adagios/
+WSGIDaemonProcess adagios user=nagios group=nagios processes=1 threads=25 python-path=/opt/adagios:/opt/adagios/adagios
 WSGIProcessGroup adagios
 WSGIScriptAlias /adagios /opt/adagios/adagios/apache/adagios.wsgi
 

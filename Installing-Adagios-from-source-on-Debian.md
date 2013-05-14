@@ -11,7 +11,7 @@ Install pynag
 ```
 apt-get install pynag
 # If that does not work run:
-# python-pip ; pip install pynag
+# apt-get install python-pip ; pip install pynag
 ```
 
 

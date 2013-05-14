@@ -1,6 +1,6 @@
 Install nagios3 and mk-livestatus if you don't already have it:
 ```
-apt-get install nagios3 mk-livestatus
+apt-get install nagios3 check-mk-livestatus
 ```
 Install Dependencies:
 ```
@@ -49,7 +49,6 @@ Alias /adagios/media /opt/adagios/adagios/media
 </Location>
 EOF
 ```
-
 
 
 

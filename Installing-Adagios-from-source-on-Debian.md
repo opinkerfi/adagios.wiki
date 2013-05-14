@@ -52,6 +52,12 @@ Alias /adagios/media /opt/adagios/adagios/media
 EOF
 ```
 
+Update Adagios' configuration to point to nagios3:
+
+```
+sed -i s/nagios/nagios3/ /etc/adagios/adagios.conf 
+```
+
 Restart Apache:
 ```
 service apache2 restart

@@ -50,5 +50,7 @@ Alias /adagios/media /opt/adagios/adagios/media
 EOF
 ```
 
-
-
+Restart Apache:
+```
+service apache2 restart
+```

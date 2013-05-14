@@ -25,6 +25,8 @@ create a configuration directory for adagios:
 ```
 cp -r /opt/adagios/adagios/etc/adagios /etc/
 chown -R nagios /etc/adagios/
+# Edit paths to /etc/nagios3/nagios.cfg and /etc/init.d/nagios3 here:
+vim /etc/adagios/adagios.conf
 ```
 
 If you haven't already done so, enable mk-livestatus broker_module:

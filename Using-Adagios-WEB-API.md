@@ -22,7 +22,7 @@ print all hosts:
 import requests
 import json
 
-url = "http://localhost:8000/rest/pynag/json/get_objects?object_type=host"
+url = "http://localhost/adagios/rest/pynag/json/get_objects?object_type=host"
 
 result = requests.get(url)
 json_data = result.content

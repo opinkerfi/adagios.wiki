@@ -52,7 +52,7 @@ Example code:
         .done( function(data) {
            console.log("Top alert producers:");
            console.log(data);
-
+    
         })
         .fail( function(data) {
             alert("Error from rest api: " + data);

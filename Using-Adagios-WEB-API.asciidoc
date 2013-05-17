@@ -1,6 +1,7 @@
 Adagios has a number of "rest style" web interfaces that are designed to make it easy for remote programs to interact with nagios.
 
 To browse what it available open up the following urls in browser:
+
 * /adagios/rest/okconfig - wrapper around okconfig api
 * /adagios/rest/pynag - useful methods for viewing and editing configuration files
 * /adagios/rest/status - Good for interactive with status interface and sending commands to nagios

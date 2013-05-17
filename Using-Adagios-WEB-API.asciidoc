@@ -15,7 +15,7 @@ In general the following quirks apply
 * Access variables by using HTTP GET without querystrings
 * Access python methods by using HTTP POST and parameters as querystrings
 
-# Python examples
+# Example using python
 
 print all hosts:
 ```
@@ -31,3 +31,29 @@ hosts = json.loads( json_data )
 for i in hosts:
   print i
 ```
+
+# Example using javascript
+The web api includes a javascript library that can be used as such:
+
+* /adagios/rest/status.js
+* /adagios/rest/pynag.js
+* /adagios/rest/okconfig.js
+
+
+Example code:
+```
+    <script src="/rest/status.js"></script>
+    <script src="/rest/pynag.js"></script>
+    <script src="/rest/adagios.js"></script>
+
+    /* get a list of top_alert_producers */
+    $(document).ready(function() {
+        top_alert_producers()
+        .done( function(data) {
+           console.log("Top alert producers:");
+           console.log(data);
+
+        })
+        .fail( function(data) {
+            alert("Error from rest api: " + data);
+        });

@@ -28,9 +28,10 @@ sed -i 's|/etc/nagios/nagios.cfg|/etc/nagios3/nagios.cfg|;' adagios.conf
 sed -i 's|sudo /etc/init.d/nagios|sudo /etc/init.d/nagios3|;' adagios.conf
 ```
 
-Enable mk-livestatus broker_module:
+Enable mk-livestatus broker_module and restart nagios to load new configuration:
 ```bash
 pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/lib/nagios3/rw/livestatus"
+service nagios3 reload
 ```
 
 Configure Apache to load Adagios in wsgi:
@@ -52,13 +53,15 @@ Alias /adagios/media /opt/adagios/adagios/media
 EOF
 ```
 
-Update Adagios' configuration to point to nagios3:
-
-```bash
-sed -i s/nagios/nagios3/ /etc/adagios/adagios.conf 
+Create your user, replace `adagios` with your username and `securepassword` with a randomly generated, secure password:
+```
+cd /etc/nagios3
+htpasswd -b -c htpasswd.users adagios securepassword
 ```
 
 Restart Apache:
 ```bash
 service apache2 restart
 ```
+
+Open your browser and go to `http://127.0.0.1/adagios`

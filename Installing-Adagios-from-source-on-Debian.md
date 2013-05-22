@@ -13,27 +13,26 @@ apt-get install python-pip
 pip install pynag
 ```
 
-
 Get latest bleeding-edge source from github:
 ```bash
 cd /opt/
 git clone https://github.com/opinkerfi/adagios.git
 ```
 
-create a configuration directory for adagios:
+Create a configuration directory for adagios and edit paths:
 ```bash
 cp -r /opt/adagios/adagios/etc/adagios /etc/
 chown -R nagios /etc/adagios/
-# Edit paths to /etc/nagios3/nagios.cfg and /etc/init.d/nagios3
 cd /etc/adagios
 sed -i 's|/etc/nagios/nagios.cfg|/etc/nagios3/nagios.cfg|;' adagios.conf
 sed -i 's|sudo /etc/init.d/nagios|sudo /etc/init.d/nagios3|;' adagios.conf
 ```
 
-If you haven't already done so, enable mk-livestatus broker_module:
+Enable mk-livestatus broker_module:
 ```bash
 pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/lib/nagios3/rw/livestatus"
 ```
+
 Configure Apache to load Adagios in wsgi:
 ```bash
 cat << EOF > /etc/apache2/conf.d/adagios.conf

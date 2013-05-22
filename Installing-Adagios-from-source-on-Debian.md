@@ -26,6 +26,7 @@ chown -R nagios /etc/adagios/
 cd /etc/adagios
 sed -i 's|/etc/nagios/nagios.cfg|/etc/nagios3/nagios.cfg|;' adagios.conf
 sed -i 's|sudo /etc/init.d/nagios|sudo /etc/init.d/nagios3|;' adagios.conf
+sed -i 's|nagios_url = "/nagios"|nagios_url = "/nagios3"|;' adagios.conf
 ```
 
 Enable mk-livestatus broker_module and restart nagios to load new configuration:

@@ -1,3 +1,5 @@
+# Installing adagios
+
 Install nagios3 and mk-livestatus if you don't already have it:
 ```bash
 apt-get install nagios3 check-mk-livestatus
@@ -66,3 +68,22 @@ service apache2 restart
 ```
 
 Open your browser and go to `http://127.0.0.1/adagios`
+
+# Installing okconfig plugin
+
+The okconfig plugin, which is required if you want to use adagios' REST API is installed as follows:
+
+```
+git clone git://github.com/opinkerfi/okconfig.git
+cd okconfig
+sudo pip install -r requirements.txt
+sudo python setup.py install
+```
+
+Once installed restart Apache in order to load all the new modules:
+
+```
+service apache2 restart
+```
+
+Open your browser and go to `http://127.0.0.1/adagios`, you should see a new item named "Okconfig" in the top toolbar.

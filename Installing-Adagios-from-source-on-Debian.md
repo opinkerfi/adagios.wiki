@@ -34,7 +34,7 @@ sed -i 's|nagios_url = "/nagios"|nagios_url = "/nagios3"|;' adagios.conf
 Enable mk-livestatus broker_module and restart nagios to load new configuration:
 ```bash
 pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/lib/nagios3/rw/livestatus"
-pynag config --append cfg_dir=/etc/nagios/adagios
+pynag config --append cfg_dir=/etc/adagios
 service nagios3 reload
 ```
 

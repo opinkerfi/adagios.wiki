@@ -1,3 +1,5 @@
+This page is a list of software components related to adagios and the software licences they use.
+
 | Software            | License(s)    |                                                                   |
 | ------------------- | ------------- | ----------------------------------------------------------------- |
 | pynag               | GPLv2+        |                                                                   |
@@ -11,3 +13,4 @@
 | select2             | Apache v2     |                                                                   |
 | slider              | Apache v2     |                                                                   |
 | simplejson          | MIT or GPLv2  |                                                                   |
+

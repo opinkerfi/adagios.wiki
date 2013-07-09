@@ -8,4 +8,3 @@ Remember this Document is about Adagios which is an addon to Nagios/Icinga. This
 - [Introduction to Nagios Plugins](http://nagios.sourceforge.net/docs/3_0/plugins.html)
 - [Nagios Plugin Developer Guidelines](http://nagiosplug.sourceforge.net/developer-guidelines.html)
 - [Nagios Core Documentation](http://nagios.sourceforge.net/docs/3_0/toc.html)
-- 

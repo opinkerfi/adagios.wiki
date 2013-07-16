@@ -6,7 +6,7 @@ apt-get install nagios3 check-mk-livestatus
 ```
 Install Dependencies:
 ```bash
-apt-get install git apache2 libapache2-mod-wsgi python-django
+apt-get install git apache2 libapache2-mod-wsgi python-django python-simplejson
 ```
 
 Install pynag

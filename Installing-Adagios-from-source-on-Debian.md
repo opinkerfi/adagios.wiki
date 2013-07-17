@@ -103,4 +103,14 @@ Nagios binary: /usr/sbin/nagios3
 Pnp filepath: /usr/share/pnp4nagios/html/index.php
 ```
 
-Once completed, click save to finish the installation and configuration of Adagios.
+Once completed, click save
+
+When Adagios creates new objects, it will need a folder where to save them, let's create it
+```
+mkdir /etc/nagios3/adagios
+```
+And finally, restart the Apache server as well as Nagios
+```
+service apache2 restart
+service nagios3 restart
+```

@@ -92,10 +92,10 @@ Open your browser and go to `http://127.0.0.1/adagios`, you should see a new ite
 
 # Final adjustments
 
-Once you've opened your Adagios site, make sure that the binary and configurations are correct as well.
-To go about this, head to the top-right area of the top pane of your Adagios site where next to your name a gear will appear, click said gear and then click Settings.
+Once you've opened your Adagios site, make sure that the binaries and configurations are correct as well.
+To go about this, head to the top-right area of your Adagios site, next to your Adagios username a white gear will appear, click said gear and then click Settings.
 
-Once inside replace the following fields for the provided values:
+Once inside the Settings pane, replace the following fields for the provided values:
 
 ```
 Destination directory: /etc/nagios3/adagios/
@@ -103,4 +103,4 @@ Nagios binary: /usr/sbin/nagios3
 Pnp filepath: /usr/share/pnp4nagios/html/index.php
 ```
 
-Finally, click save to finish the installation and configuration of Adagios.
+Once completed, click save to finish the installation and configuration of Adagios.

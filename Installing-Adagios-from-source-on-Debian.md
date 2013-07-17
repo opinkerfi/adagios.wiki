@@ -113,7 +113,7 @@ One of the things that will also require some tweaking is okconfig since it was 
 mkdir /etc/nagios
 cd !$
 ln -s /usr/share/okconfig okconfig
-ln -s nagios.cfg /etc/nagios3/nagios.cfg
+ln -s /etc/nagios3/nagios.cfg nagios.cfg
 cd /usr/share
 chmod a+w okconfig
 ```

@@ -103,13 +103,22 @@ Nagios binary: /usr/sbin/nagios3
 Pnp filepath: /usr/share/pnp4nagios/html/index.php
 ```
 
-Once completed, click save
-
-When Adagios creates new objects, it will need a folder where to save them, let's create it
+Once completed, click save and proceed to create the adagios folder for objects
 ```
 mkdir /etc/nagios3/adagios
 ```
-And finally, restart the Apache server as well as Nagios
+
+One of the things that will also require some tweaking is okconfig since it was made to work for a different path for Nagios as well as different paths for other complements we well need to create a folder, some links and add some permissions
+```
+mkdir /etc/nagios
+cd !$
+ln -s /usr/share/okconfig okconfig
+ln -s nagios.cfg /etc/nagios3/nagios.cfg
+cd /usr/share
+chmod a+w okconfig
+```
+
+And to conclude, restart the Apache server as well as Nagios
 ```
 service apache2 restart
 service nagios3 restart

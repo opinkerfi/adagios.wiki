@@ -88,10 +88,19 @@ service apache2 restart
 ```
 
 Open your browser and go to `http://127.0.0.1/adagios`, you should see a new item named "Okconfig" in the top toolbar.
-Following this change make sure that the binary and configurations are correct as well, from your browser, on the top right area, click the gear next to the adagios username and click settings.
+
+
+# Final adjustments
+
+Once you've opened your Adagios site, make sure that the binary and configurations are correct as well.
+To go about this, head to the top-right area of the top pane of your Adagios site where next to your name a gear will appear, click said gear and then click Settings.
+
 Once inside replace the following fields for the provided values:
+
+```
 Destination directory: /etc/nagios3/adagios/
 Nagios binary: /usr/sbin/nagios3
 Pnp filepath: /usr/share/pnp4nagios/html/index.php
+```
 
-Finally, click save to finish the installation and configuration of Adagios
+Finally, click save to finish the installation and configuration of Adagios.

@@ -6,7 +6,7 @@ apt-get install nagios3 check-mk-livestatus
 ```
 Install Dependencies:
 ```bash
-apt-get install git apache2 libapache2-mod-wsgi python-django python-simplejson
+apt-get install git apache2 libapache2-mod-wsgi python-django python-simplejson pnp4nagios libgmp-dev python-dev
 ```
 
 Install pynag
@@ -88,3 +88,10 @@ service apache2 restart
 ```
 
 Open your browser and go to `http://127.0.0.1/adagios`, you should see a new item named "Okconfig" in the top toolbar.
+Following this change make sure that the binary and configurations are correct as well, from your browser, on the top right area, click the gear next to the adagios username and click settings.
+Once inside replace the following fields for the provided values:
+Destination directory: /etc/nagios3/adagios/
+Nagios binary: /usr/sbin/nagios3
+Pnp filepath: /usr/share/pnp4nagios/html/index.php
+
+Finally, click save to finish the installation and configuration of Adagios

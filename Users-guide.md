@@ -8,3 +8,27 @@ Remember this Document is about Adagios which is an addon to Nagios/Icinga. This
 - [Introduction to Nagios Plugins](http://nagios.sourceforge.net/docs/3_0/plugins.html)
 - [Nagios Plugin Developer Guidelines](http://nagiosplug.sourceforge.net/developer-guidelines.html)
 - [Nagios Core Documentation](http://nagios.sourceforge.net/docs/3_0/toc.html)
+
+
+## Business Intelligence Module
+
+We are currently working on a business intelligence module in Adagios. It's still under heavy development, but we better drop down a few notes to explain what its all about.
+
+### Things to know before you start using the BI module
+
+Few definitions:
+* A _"Business Process"_ (BP) is a way to group together services in Adagios
+* I repeat: Business Process is a grouping tool!
+* Business Process can contain one or more _"Sub processes"_ which can be any of:
+ * Nagios Service checks
+ * Hosts
+ * Hostgroup
+ * Servicegroup
+ * Another Business Process (so nesting is supported)
+* You can configure the status of a business process depending on its sub processes by setting the _"Status Calculation Method"_. Examples of status calculation method for a business process is:
+ * Use worst service state
+ * Use worst host state
+ * Use custom Business intelligence rules
+* Business Process states in Adagios are configurable, but generally the nagios-style states of 0,1,2,3 = ok,warn,crit,unknown are the default
+* You can create your own custom views to display the status of a business process
+* Graphs can be added to a business process

@@ -7,13 +7,9 @@ apt-get install nagios3 check-mk-livestatus
 Install Dependencies:
 ```bash
 apt-get install git apache2 libapache2-mod-wsgi python-django python-simplejson pnp4nagios libgmp-dev python-dev
+apt-get install pynag python-paramiko
 ```
 
-Install pynag
-```bash
-apt-get install python-pip
-pip install pynag
-```
 
 Get latest bleeding-edge source from github:
 ```bash
@@ -77,8 +73,10 @@ The okconfig plugin, which is required if you want to use adagios' REST API is i
 ```
 git clone git://github.com/opinkerfi/okconfig.git
 cd okconfig
-sudo pip install -r requirements.txt
 sudo python setup.py install
+okconfig init
+# Use this to verify installation
+okconfig verify
 ```
 
 Once installed restart Apache in order to load all the new modules:
@@ -106,16 +104,7 @@ Pnp filepath: /usr/share/pnp4nagios/html/index.php
 Once completed, click save and proceed to create the adagios folder for objects
 ```
 mkdir /etc/nagios3/adagios
-```
-
-One of the things that will also require some tweaking is okconfig since it was made to work for a different path for Nagios as well as different paths for other complements we well need to create a folder, some links and add some permissions
-```
-mkdir /etc/nagios
-cd !$
-ln -s /usr/share/okconfig okconfig
-ln -s /etc/nagios3/nagios.cfg nagios.cfg
-cd /usr/share
-chmod a+w okconfig
+pynag config --append cfg_dir=/etc/nagios3/adagios
 ```
 
 And to conclude, restart the Apache server as well as Nagios

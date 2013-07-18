@@ -55,8 +55,7 @@ EOF
 
 Create your user, replace `adagios` with your username and `securepassword` with a randomly generated, secure password:
 ```bash
-cd /etc/nagios3
-htpasswd -b -c htpasswd.users adagios securepassword
+htpasswd -b /etc/nagios3/htpasswd.users adagios securepassword
 ```
 
 Restart Apache:

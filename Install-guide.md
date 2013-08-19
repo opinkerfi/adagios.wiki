@@ -21,7 +21,6 @@ apt-get install adagios
 
 
 # If you plan on using the built-in status view in adagios you need these:
-pynag config --set "process_performance_data=1"
 pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/spool/nagios/rw/livestatus"
 
 # New objects created with adagios go here, make sure nagios is reading
@@ -41,6 +40,7 @@ chown -R nagios /etc/nagios3 /etc/adagios
 
 # Install pnp4nagios and get graphs working
 apt-get install pnp4nagios
+pynag config --set "process_performance_data=1"
 pynag config --append "broker_module=/usr/lib/pnp4nagios/npcdmod.o config_file=/etc/pnp4nagios/npcd.cfg"
 usermod -G www-data nagios
 sed -i 's/RUN.*/RUN="yes"/' /etc/default/npcd

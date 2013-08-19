@@ -10,7 +10,7 @@ This guide is playtested on debian 7 (wheezy)
 
 ```
 # Install the opensource.is repositories
-echo http://opensource.is/repo/debian wheezy main > /etc/apt/sources.list.d/opensource.is.list
+echo "deb http://opensource.is/repo/debian wheezy main" > /etc/apt/sources.list.d/opensource.is.list
 apt-get update
 
 # Install pre-requisits

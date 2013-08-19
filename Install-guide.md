@@ -21,7 +21,7 @@ apt-get install adagios
 
 
 # If you plan on using the built-in status view in adagios you need these:
-pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/spool/nagios/rw/livestatus"
+pynag config --append "broker_module=/usr/lib/check_mk/livestatus.o /var/lib/nagios3/rw/livestatus"
 
 # New objects created with adagios go here, make sure nagios is reading
 # that directory

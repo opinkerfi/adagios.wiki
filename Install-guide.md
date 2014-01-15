@@ -1,16 +1,20 @@
 We have an excellent guide in the [Adagios Readme](https://github.com/opinkerfi/adagios/blob/master/README.md) on how to install Adagios on with yum or from source. For non-supported platforms please feel free to reference the docs below.
 
-Other resources:
-- [[Install from source on Fedora]]
-- [[Installing Adagios from source on Debian]]
+
 
 
 ## Installing on debian
-This guide is playtested on debian 7 (wheezy)
+This chapter shows how to install nagios, and adagios from scratch on debian based machines.
+
 
 ```
-# Install the opensource.is repositories
-echo "deb http://opensource.is/repo/debian wheezy main" > /etc/apt/sources.list.d/opensource.is.list
+# Install the opensource.is repositories put a line like this into your apt sources
+# If you do not have the file /etc/lsb-release on your system you have to know
+# the codename for your distribution so you can add the right repositories
+#
+# For example: Ubuntu 12.04 is "precise" and Debian 7 is "wheezy"
+source /etc/lsb-release
+echo "deb http://opensource.is/repo/debian $DISTRIB_CODENAME main" > /etc/apt/sources.list.d/opensource.is.list
 apt-get update
 
 # Install pre-requisits
@@ -50,3 +54,8 @@ service npcd start
 # Restart nagios so new configuration changes are applied
 service nagios3 restart
 ```
+
+
+== Other resources:
+- [[Install from source on Fedora]]
+- [[Installing Adagios from source on Debian]]

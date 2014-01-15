@@ -120,6 +120,15 @@ pip install pynag adagios
 
 This assumes you already have a working monitoring environment and nagios, livestatus are already configured. Please consults the redhat or debian guides on how to configure everything.
 
+## Configuration on non-standard set ups
+
+If you install adagios from packages, it will assume that you are running nagios from packages as well. If you have installed nagios in a different location, or if you are using another monitoring core (naemon, icinga, shinken, etc) there are a few things you need to configure. 
+
+Keep an eye our for the following, if you have non standard paths:
+
+* Adagios main config (/etc/adagios/adagios.conf) Make sure paths to nagios.cfg and the nagios binary are correct
+* Apache config file (/etc/httpd/conf.d/adagios.conf on rhel) - make sure adagios runs as a user that has access to the nagios.cfg file
+
 ## Other resources
 - [[Install from source on Fedora]]
 - [[Installing Adagios from source on Debian]]

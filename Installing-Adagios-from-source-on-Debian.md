@@ -1,3 +1,8 @@
+This document describes how to install adagios from source on debian based systems.
+
+Note: The preferred way is to install adagios via debian packages. only use this guide if you know what you are doing !
+
+
 # Installing adagios
 
 Install nagios3 and mk-livestatus if you don't already have it:

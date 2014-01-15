@@ -111,6 +111,14 @@ service npcd start
 service nagios3 restart
 ```
 
+## Installing from pip
+If you are a python developer, or for some reasons the packages above do not work for you, adagios can be installed with pip by running the following command:
+
+```
+pip install pynag adagios
+```
+
+This assumes you already have a working monitoring environment and nagios, livestatus are already configured. Please consults the redhat or debian guides on how to configure everything.
 
 ## Other resources
 - [[Install from source on Fedora]]

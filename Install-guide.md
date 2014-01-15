@@ -1,5 +1,4 @@
-We have an excellent guide in the [Adagios Readme](https://github.com/opinkerfi/adagios/blob/master/README.md) on how to install Adagios on with yum or from source. For non-supported platforms please feel free to reference the docs below.
-
+This document explains how to install Adagios on different platforms.
 
 ## Installing on redhat based systems
 This chapter shows how to install nagios and adagios from scratch on redhat, centos or fedora based machines.

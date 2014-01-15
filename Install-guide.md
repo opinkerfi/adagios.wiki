@@ -56,6 +56,6 @@ service nagios3 restart
 ```
 
 
-== Other resources:
+== Other resources ==:
 - [[Install from source on Fedora]]
 - [[Installing Adagios from source on Debian]]

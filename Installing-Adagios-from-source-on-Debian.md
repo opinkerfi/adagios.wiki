@@ -131,8 +131,7 @@ them can be found here:
 
 > **warning**
 >
-> Please note that the okconfig team will not officially support
-> installation method.
+> Please note that the okconfig team will not officially support installation method.
 
 Instructions
 ============
@@ -191,9 +190,8 @@ two arguments. (Hackish fix but it works):
 ```
 > **warning**
 >
-> Only do the few following instructions if the previous call failed and you have received errors configuration errors
-> :   that you believe could be fixed by these commands.
->
+> Only do the few following instructions if the previous call failed and you have received errors configuration errors : that you believe could be fixed by these commands.
+
 If this failed fix the errors... I was hitting two (these are probably
 just typos in the configs used in the packages). Fix
 retention-picklefile.cfg if needed:

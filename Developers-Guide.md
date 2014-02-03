@@ -47,4 +47,17 @@ Destroying test database for alias 'default'...
 
 If you create any new views, you are also responsible for creating unit tests for them.
 
+## Creating your own extensions
+
+This chapter is a short guide how to get up and running with your own extension to adagios. Extensions are in the form of "Django apps" so if you are already familiar with Django and apps in django then there are a few surprises here.
+
+There is already an example extension in the adagios tree called "myapp". And if you just want to get started with coding you can dive right into adagios.myapp.views.hello_world() to get started.
+
+Enabling an extension can be done by editing adagios.conf (or a subsequent adagios/conf.d)
+for example, enable myapp by editing /etc/adagios/adagios.conf and adding the following line:
+
+```
+plugins['myapp'] = 'adagios.myapp'
+```
+In this case 'adagios.myapp' can be any django app that is in your python path, so if your application lives outside the adagios repository, make sure it is in python path.
 

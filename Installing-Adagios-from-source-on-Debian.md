@@ -131,7 +131,7 @@ them can be found here:
 
 > **warning**
 >
-> Please note that the okconfig team will not officially support installation method.
+> Please note that the okconfig team will not officially support this installation method.
 
 Instructions
 ============

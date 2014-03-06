@@ -71,13 +71,13 @@ This chapter shows how to install nagios, and adagios from scratch on debian bas
 # For example: Ubuntu 12.04 is "precise" and Debian 7 is "wheezy"
 source /etc/lsb-release
 echo "deb http://opensource.is/repo/debian $DISTRIB_CODENAME main" > /etc/apt/sources.list.d/opensource.is.list
-apt-get update
+apt-get update -y
 
 # Install pre-requisits
-apt-get install nagios3 git libapache2-mod-wsgi check-mk-livestatus pynag 
+apt-get install nagios3 git libapache2-mod-wsgi check-mk-livestatus pynag  -y
 
 # Install adagios
-apt-get install adagios
+apt-get install adagios -y
 
 
 # If you plan on using the built-in status view in adagios you need these:
@@ -99,7 +99,7 @@ git commit -a -m "Initial commit"
 chown -R nagios /etc/nagios3 /etc/adagios
 
 # Install pnp4nagios and get graphs working
-apt-get install pnp4nagios
+apt-get install pnp4nagios -y
 pynag config --set "process_performance_data=1"
 pynag config --append "broker_module=/usr/lib/pnp4nagios/npcdmod.o config_file=/etc/pnp4nagios/npcd.cfg"
 usermod -G www-data nagios

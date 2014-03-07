@@ -66,6 +66,12 @@ okconfig init
 # Add naemon to apache group so it has permissions to pnp4nagios's session files
 usermod -G apache naemon
 
+# Allow Adagios to control the service
+sed -i 's/nagios/naemon/g' /etc/sudoers.d/adagios
+
+# Make naemon use nagios plugins, more people are doing it like that.
+sed -i 's|/usr/lib64/naemon/plugins|/usr/lib64/nagios/plugins|g' /etc/naemon/resource.cfg
+
 # We need to restart both apache and naemon so new changes take effect
 service naemon restart ; chkconfig naemon on
 service httpd restart ; chkconfig httpd on

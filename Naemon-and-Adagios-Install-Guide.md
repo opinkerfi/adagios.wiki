@@ -1,12 +1,7 @@
-Draft
-
-This document explains how to install Adagios and Naemon on different platforms. We recommend using redhat based platform because that is what the adagios developers use, so that one is tested the most.
+This document explains how to install Adagios and Naemon on different CentOS or Red Hat Enterprise Linux
 
 If you find any errors in these docs, please be so kind to either update the wiki or file an issue in the issue tracker.
 
-
-## Installing on redhat based systems
-This chapter shows how to install naemon and adagios from scratch on redhat, centos or fedora based machines.
 
 ```
 # First install the opensource.is and consol labs repositories

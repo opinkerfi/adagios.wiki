@@ -9,6 +9,20 @@ Remember this Document is about Adagios which is an addon to Nagios/Icinga. This
 - [Nagios Plugin Developer Guidelines](http://nagiosplug.sourceforge.net/developer-guidelines.html)
 - [Nagios Core Documentation](http://nagios.sourceforge.net/docs/3_0/toc.html)
 
+## Adding custom headers and footers ##
+If you are doing custom installs of Adagios you may want to have a custom header and footer displayed in the output of web pages that adagios renders. You can include any information that browsers understand (html, javascript, etc).
+
+This can be used to create your own custom menus and such.
+
+### How it works ###
+You can include your custom content by dropping appropriately named files in your "serverside_includes" directory as it is specified in adagios.conf (by default /etc/adagios/ssi).
+
+Custom headers are included at the top of the markup and custom footers right before /body.
+
+There are two types of headers/footers.
+
+* /etc/adagios/ssi/common-header.ssi and common-footer.ssi respectively. These are included on every page load.
+* /etc/adagios/ssi/CUSTOMPAGE-header.ssi and CUSTOMPAGE-footer.ssi where CUSTOMPAGE is a name of one specific page to include data on. For example if you want to include html on the services page, you would create a file called /etc/adagios/ssi/adagios.status.views.services-footer.ssi
 
 ## Business Intelligence Module
 

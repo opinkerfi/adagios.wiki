@@ -1,4 +1,4 @@
-This document contains some quick notes that are needed to get started with developing in Adagios. It's a work in progress an anyone is welcome to make changes to the guide.
+This document contains some quick notes that are needed to get started with developing in Adagios. It's a work in progress and anyone is welcome to make changes to the guide.
 
 ## Sending us patches
 We use github pull requests to receive patches. If you are not familiar with them, read on for a short explanation of the process.

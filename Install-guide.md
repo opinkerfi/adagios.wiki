@@ -1,6 +1,6 @@
 This document explains how to install Adagios on different platforms. We recommend using redhat based platform because that is what the adagios developers use, so that one is tested the most.
 
-The documentation assumes you want to use nagios as a monitoring engine. Adagios supports icinga and naemon equally well, but the documentation assumes nagios because that one is currently packages by all the major distributions.
+The documentation assumes you want to use nagios as a monitoring engine. Adagios supports icinga and naemon equally well, but the documentation assumes nagios because that one is currently packaged by all the major distributions.
 
 If you find any errors in these docs, please be so kind to either update the wiki or file an issue in the issue tracker.
 

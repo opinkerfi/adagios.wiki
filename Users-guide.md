@@ -24,6 +24,19 @@ There are two types of headers/footers.
 * /etc/adagios/ssi/common-header.ssi and common-footer.ssi respectively. These are included on every page load.
 * /etc/adagios/ssi/CUSTOMPAGE-header.ssi and CUSTOMPAGE-footer.ssi where CUSTOMPAGE is a name of one specific page to include data on. For example if you want to include html on the services page, you would create a file called /etc/adagios/ssi/adagios.status.views.services-footer.ssi
 
+
+### Injecting html content into adagios pages ###
+If your serverside include html tags include the special classes ssi-append and ssi-overwrite then adagios will recognize as html to inject somwhere else.
+
+### Examples ###
+Add nagvis to top navigation bar:
+```
+<div class="ssi-append" data-for="#top_navigation_menuitems">
+    <li>
+        <a href="/nagvis"><i class="glyph-list glyph-grey"></i> Nagvis</a>
+    </li>
+</div>
+```
 ## Business Intelligence Module
 
 We are currently working on a business intelligence module in Adagios. It's still under heavy development, but we better drop down a few notes to explain what its all about.

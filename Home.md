@@ -5,6 +5,7 @@ Welcome to the adagios wiki!
 - [[Install Guide]]
 
 Other resources:
+- [[Roadmap]]
 - [[Using Adagios WEB API]]
 - [[Getting Started using OKconfig]]
 

@@ -9,6 +9,7 @@ This page should give a rough idea of where Adagios might be headed in the near 
 * Per user settings
 * Support for multiple livestatus backends
 * Ability to administer Shinken Packs
+* Better support for Shinken back-end (Poller Tags, Realms, Triggers, ...)
 * Support for configuring remote nagios instances (via ssh)
 * Ability to query performance data (think sql syntax) and create dashboard with custom perfdata metrics
 * Better UI for filters and custom searches

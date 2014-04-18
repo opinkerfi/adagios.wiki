@@ -37,6 +37,16 @@ Add nagvis to top navigation bar:
     </li>
 </div>
 ```
+
+Same as above, but maintain adagios top navigation bar:
+```
+<div class="ssi-append" data-for="#top_navigation_menuitems">
+    <li>
+        <a href="{% url adagios.misc.views.iframe %}?url=/nagvis"><i class="glyph-list glyph-grey"></i> Nagvis</a>
+    </li>
+</div>
+```
+
 ## Business Intelligence Module
 
 We are currently working on a business intelligence module in Adagios. It's still under heavy development, but we better drop down a few notes to explain what its all about.

@@ -14,6 +14,11 @@ When you have saved, click the "pull request" button in your repository and it w
 ## Code style
 Adagios python code should more or less conform with [PEP8](http://www.python.org/dev/peps/pep-0008/), although line length up to 120 chars is common and no plans to change that.
 
+Before sending patches, run it through pep8 check by running:
+```
+pep8 yourfile.py
+```
+
 ## Setting up your dev environment
 Make sure you have all the dependencies installed on your machine and optimally have gotten adagios to work. You will need a set of nagios configuration under /etc/nagios but if you are not working on the status views it should be optional to have nagios installed and running.
 

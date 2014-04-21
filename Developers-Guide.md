@@ -54,6 +54,17 @@ Destroying test database for alias 'default'...
 
 If you create any new views, you are also responsible for creating unit tests for them.
 
+## Configurables and settings.py
+The main entry point for a user to configure any settings or twiddly knobs is by editing adagios.conf and its web front-end at /adagios/misc/settings.
+
+If you find yourself in the need of creating a config setting or a constant somewhere it usually belongs in settings.py. Keep the following guide-line in mind when adding a new configuration variable:
+
+* Use _lower_case_ names for variable to differentiate adagios configuration variables from django settings.
+* Put a sensible default value (i.e. something that works out of the box)
+* At a new entry, with description in _adagios/etc/adagios/adagios.conf_
+* Add a new member and help_text in adagios.misc.forms.AdagiosSettingsForm 
+
+
 ## Creating your own extensions
 
 This chapter is a short guide how to get up and running with your own extension to adagios. Extensions are in the form of "Django apps" so if you are already familiar with Django and apps in django then there are a few surprises here.

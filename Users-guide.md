@@ -83,3 +83,19 @@ administrators="nagiosadmin,admins"
 
 After authorization has been enabled, access to a adagios is limited for everyone that is not in the  administrators group. administrators do not need to be contacts, but if you specify a contact group (f.e. "admins") adagios will look through the contacts in that group and if a contact matches the user logging in, then it is granted access.
 
+
+## Connecting to remote and/or multiple monitoring backends ##
+Adagios supports connecting to multiple backends for the purpose of showing multiple nagios instances in one web interface. At the point of this writing, this applies only for livestatus connections, not for editing configuration.
+
+At the time of this writing. this is highly experimental.
+
+### How it works ###
+Adagios uses the config variable livestatus_path to find a path to livestatus socket. If livestatus_path is not provided, adagios looks for it in your nagios.cfg and connects to it automatically.
+
+To explicitly tell adagios which socket to use, or to have it connect to multiple sockets put a comma-separated list in livestatus_path like so:
+``` 
+livestatus_path="socket1,socket2,socket3"
+
+# Example:
+livestatus_path="/var/spool/nagios/cmd/livestatus,remoteserver.example.com:6559"
+``` 

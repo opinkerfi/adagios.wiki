@@ -69,3 +69,17 @@ Few definitions:
 * Business Process states in Adagios are configurable, but generally the nagios-style states of 0,1,2,3 = ok,warn,crit,unknown are the default
 * You can create your own custom views to display the status of a business process
 * Graphs can be added to a business process
+
+## Access Control ##
+
+Adagios started of as a configuration interface only. So to begin with authentication was handled by the web server and there was no authorization. Now that Adagios is a half-decent status interface, it makes sense to give some users limited access to status information, and deny them access to configuration stuff.
+
+### How it works ###
+To enable authorization in Adagios add the following to adagios.conf:
+```
+enable_authorization=True
+administrators="nagiosadmin,admins"
+```
+
+After authorization has been enabled, access to a adagios is limited for everyone that is not in the  administrators group. administrators do not need to be contacts, but if you specify a contact group (f.e. "admins") adagios will look through the contacts in that group and if a contact matches the user logging in, then it is granted access.
+

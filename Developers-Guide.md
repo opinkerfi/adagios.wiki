@@ -64,7 +64,43 @@ If you find yourself in the need of creating a config setting or a constant some
 * At a new entry, with description in _adagios/etc/adagios/adagios.conf_
 * Add a new member and help_text in adagios.misc.forms.AdagiosSettingsForm 
 
+## Understanding the Web API
+Adagios has a web API that can be browsed under /adagios/rest/. At the backend it is just a collection of python methods that return JSON compatible data.
 
+The rules of the web api is as follows:
+* All calls to backend methods are done via POST (even though some of them are only fetching data)
+* You can browse all available methods by opening /adagios/rest/ in a browser, and clicking a method will give you an HTML form that is a good start for testing the web api
+* A
+
+### How to add new methods to the rest interface
+open up the relevant python file (like /rest/status/ points to adagios.status.rest.py) and create a new method like so:
+
+```
+def test_method(somestring=''):
+    """ Just a web api test. Returns a string """
+    if somestring: 
+         return "You just sent me a string"
+    else:
+        return "Hello world"
+```
+
+Thats it! After that you can browse for it under /adagios/rest/json/test_method and try it out.
+
+### Calling the web api from javascript
+The api also autogenerates javascript for us which returns asynchronous promise objects. Use it like so:
+```
+<script>
+parameters = {};
+parameters['somestring'] = "this is a test";
+adagios.rest.status.test_method(parameters)
+    .done(function(data) {
+        alert(data);
+    })
+    .fail(function(data) {
+        alert("Got error while calling test_method");
+    });
+</script>
+```
 ## Creating your own extensions
 
 This chapter is a short guide how to get up and running with your own extension to adagios. Extensions are in the form of "Django apps" so if you are already familiar with Django and apps in django then there are a few surprises here.

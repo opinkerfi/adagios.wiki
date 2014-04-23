@@ -2,20 +2,20 @@ Docker is a convenient way to start up and test a clean instance of adagios for 
 
 If you are looking to simply try out the look and feel of the latest stable version of adagios, the [live demo](http://demo.adagios.org) might be more suited for you.
 
-To start up the latest stable version of adagios:
+
 ```
+# To start up the latest stable version of adagios:
 docker run -i -t palli/adagios:latest-stable
-```
 
-Or the same, with the latest testing version:
-```
+# Or the same, with the latest testing version:
 docker run -i -t palli/adagios:latest-test
-```
 
-
-Sometimes specific images exist for specific versions:
-```
+# Sometimes specific images exist for specific versions:
 docker run -i -t palli/adagios:1.5.0
+
+
+# Or do a pip install from latest git commit on github
+docker run -i -t palli/adagios:latest-github
 ```
 
 ### docker development area

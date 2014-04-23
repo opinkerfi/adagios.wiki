@@ -5,7 +5,7 @@ If you are looking to simply try out the look and feel of the latest stable vers
 
 ```
 # To start up the latest stable version of adagios:
-docker run -i -t palli/adagios:latest-stable
+docker run -i -t palli/adagios-latest-stable
 
 # Or the same, with the latest testing version:
 docker run -i -t palli/adagios:latest-test
@@ -14,7 +14,7 @@ docker run -i -t palli/adagios:latest-test
 docker run -i -t palli/adagios:1.5.0
 
 # Or do a pip install from latest git commit on github
-docker run -i -t palli/adagios:latest-github
+docker run -i -t palli/adagios-latest-github
 ```
 
 The docker images will print the ip address of the docker instance to screen and start up bash. Follow this up by:
@@ -32,7 +32,7 @@ This instance will start adagios inside apache on port 80, and additionaly start
 ```
 ADAGIOS=/home/palli/projects/adagios
 PYNAG=/home/palli/projects/pynag
-docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios:local-git
+docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios-local-git
 ```
 
 

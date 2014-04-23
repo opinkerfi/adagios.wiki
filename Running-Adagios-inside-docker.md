@@ -18,6 +18,7 @@ Sometimes specific images exist for specific versions:
 docker run -i -t palli/adagios:1.5.0
 ```
 
+### docker development area
 If you are developing a feature and want to see what it looks like in a clean environment. You can also start
 an adagios instance that binds to pynag and adagios directories on your local server.
 

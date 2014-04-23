@@ -51,9 +51,9 @@ Ran 17 tests in 2.906s
 OK
 Destroying test database for alias 'default'...
 ```
-
 If you create any new views, you are also responsible for creating unit tests for them.
 
+Additionally it is recommended that you test adagios inside a clean docker instance: [[Running Adagios inside docker]]
 ## Configurables and settings.py
 The main entry point for a user to configure any settings or twiddly knobs is by editing adagios.conf and its web front-end at /adagios/misc/settings.
 

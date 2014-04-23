@@ -36,7 +36,22 @@ docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios:loc
 ```
 
 
-
-
+### Example run
+```
+$ docker run -i -t palli/adagios:latest-stable 
+Loaded plugins: fastestmirror, refresh-packagekit, security
+Loading mirror speeds from cached hostfile
+ * base: www.fedora.is
+ * epel: www.fedora.is
+ * extras: www.fedora.is
+ * updates: www.fedora.is
+Setting up Update Process
+No Packages marked for Update
+Starting nagios: done.
+Starting npcd:                                             [  OK  ]
+Starting httpd: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.80 for ServerName
+                                                           [  OK  ]
+Connect to http://nagiosadmin:nagiosadmin@172.17.0.80/adagios/status/services
+```
 
 

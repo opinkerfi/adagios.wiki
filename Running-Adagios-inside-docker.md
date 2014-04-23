@@ -17,6 +17,13 @@ docker run -i -t palli/adagios:1.5.0
 docker run -i -t palli/adagios:latest-github
 ```
 
+The docker images will print the ip address of the docker instance to screen and start up bash. Follow this up by:
+
+* opening http://YOURIP:80/adagios/status/services
+* username = nagiosadmin
+* password = nagiosadmin
+
+
 ### docker development area
 If you are developing a feature and want to see what it looks like in a clean environment. You can also start
 an adagios instance that binds to pynag and adagios directories on your local server.
@@ -28,11 +35,6 @@ PYNAG=/home/palli/projects/pynag
 docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios:local-git
 ```
 
-The docker images will print the ip address of the docker instance to screen and start up bash. Follow this up by:
-
-* opening http://YOURIP:80/adagios/status/services
-* username = nagiosadmin
-* password = nagiosadmin
 
 
 

@@ -13,7 +13,6 @@ docker run -i -t palli/adagios:latest-test
 # Sometimes specific images exist for specific versions:
 docker run -i -t palli/adagios:1.5.0
 
-
 # Or do a pip install from latest git commit on github
 docker run -i -t palli/adagios:latest-github
 ```
@@ -28,5 +27,14 @@ ADAGIOS=/home/palli/projects/adagios
 PYNAG=/home/palli/projects/pynag
 docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios:local-git
 ```
+
+The docker images will print the ip address of the docker instance to screen and start up bash. Follow this up by:
+
+* opening http://YOURIP:80/adagios/status/services
+* username = nagiosadmin
+* password = nagiosadmin
+
+
+
 
 

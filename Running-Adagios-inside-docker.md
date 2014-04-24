@@ -35,6 +35,12 @@ PYNAG=/home/palli/projects/pynag
 docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios-local-git
 ```
 
+### Run local unit tests before pushing to github
+```
+ADAGIOS=/home/palli/projects/adagios
+PYNAG=/home/palli/projects/pynag
+docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios-local-git su - nagios -c "python /opt/adagios/adagios/manage.py test"
+```
 
 ### Example run
 ```

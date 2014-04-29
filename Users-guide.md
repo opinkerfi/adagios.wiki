@@ -75,7 +75,7 @@ Few definitions:
 Adagios started of as a configuration interface only. So to begin with authentication was handled by the web server and there was no authorization. Now that Adagios is a half-decent status interface, it makes sense to give some users limited access to status information, and deny them access to configuration stuff.
 
 ### How it works ###
-To enable authorization in Adagios add the following to adagios.conf:
+To enable authorization in Adagios add the following to /etc/adagios/adagios.conf:
 ```
 enable_authorization=True
 administrators="nagiosadmin,admins"

@@ -99,3 +99,17 @@ livestatus_path="socket1,socket2,socket3"
 # Example:
 livestatus_path="/var/spool/nagios/cmd/livestatus,remoteserver.example.com:6559"
 ``` 
+
+## Showing graphs from Graphite ##
+If you already have set up a graphite server that is collecting performance data from your nagios server, you can hook Adagios up to that graphite server and use adagios to browse graphs for your hosts/services.
+
+### How it works ###
+This does not cover to set up graphite, nor how to push performance data into graphite.
+
+What you need to do is the following:
+
+* Open up /misc/adagios/settings
+* Check "Enable graphite integration"
+* Edit "Graphite URL" and point it to the web interface of your graphite installation
+* Verify that "Graphite path" matches your install.
+* Open up status detail for a host or a service and verify that there are graphs under the "graphite" tab

@@ -11,12 +11,14 @@ You will be asked to fork the repo (do that!) and after you have saved your chan
 
 When you have saved, click the "pull request" button in your repository and it will open up an issue on our and and ask for merging the patch.
 
-## Code style
-Adagios python code should more or less conform with [PEP8](http://www.python.org/dev/peps/pep-0008/), although line length up to 120 chars is common and no plans to change that.
+## Code style guide
+Adagios python code should conform with [PEP8](http://www.python.org/dev/peps/pep-0008/) with the following exceptions:
+
+* Line length should generally not exceed 120 chars. Exceptions to this are long strings (like long-lined nagios configuration strings or error messages) where line concatenation does not increase readability. If breaking up strings, use python string concatenation, not line continuations.
 
 Before sending patches, run it through pep8 check by running:
 ```
-pep8 yourfile.py
+pep8 yourfile.py --max-line-length=120
 ```
 
 ## Setting up your dev environment

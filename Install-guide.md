@@ -115,7 +115,11 @@ service nagios3 restart
 If you are a python developer, or for some reasons the packages above do not work for you, adagios can be installed with pip by running the following command:
 
 ```
-pip install django=1.4.15 pynag adagios
+pip install django==1.4.15 pynag adagios
+```
+or
+```
+pip install --install-option="--prefix=/opt/adagios" django==1.4.15 pynag adagios
 ```
 
 This assumes you already have a working monitoring environment and nagios, livestatus are already configured. Please consults the redhat or debian guides on how to configure everything.

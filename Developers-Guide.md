@@ -23,7 +23,9 @@ pep8 yourfile.py --max-line-length=120
 
 ### Casing
 ```
-ClassName, CONSTANT_NAME, variable_name, function_name, method_name, PackageName, module_name
+CONSTANT_NAME, variable_name
+function_name, method_name
+PackageName, module_name, ClassName
 ```
 ## Setting up your dev environment
 Make sure you have all the dependencies installed on your machine and optimally have gotten adagios to work. You will need a set of nagios configuration under /etc/nagios but if you are not working on the status views it should be optional to have nagios installed and running.

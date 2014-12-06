@@ -21,6 +21,10 @@ Before sending patches, run it through pep8 check by running:
 pep8 yourfile.py --max-line-length=120
 ```
 
+### Casing
+```
+ClassName, CONSTANT_NAME, variable_name, function_name, method_name, PackageName, module_name
+```
 ## Setting up your dev environment
 Make sure you have all the dependencies installed on your machine and optimally have gotten adagios to work. You will need a set of nagios configuration under /etc/nagios but if you are not working on the status views it should be optional to have nagios installed and running.
 
@@ -72,7 +76,6 @@ Adagios has a web API that can be browsed under /adagios/rest/. At the backend i
 The rules of the web api is as follows:
 * All calls to backend methods are done via POST (even though some of them are only fetching data)
 * You can browse all available methods by opening /adagios/rest/ in a browser, and clicking a method will give you an HTML form that is a good start for testing the web api
-* A
 
 ### How to add new methods to the rest interface
 open up the relevant python file (like /rest/status/ points to adagios.status.rest.py) and create a new method like so:

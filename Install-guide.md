@@ -77,7 +77,7 @@ apt-get update -y
 apt-get install nagios3 git libapache2-mod-wsgi check-mk-livestatus pynag  -y
 
 # Install adagios
-apt-get install adagios -y
+apt-get install adagios --force-yes
 
 
 # If you plan on using the built-in status view in adagios you need these:

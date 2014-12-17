@@ -17,7 +17,7 @@ yum update -y ok-release
 yum install -y epel-release
 
 # Install nagios, adagios and other needed packages
-yum --enablerepo=ok-testing install -y pnp4nagios mk-livestatus nagios git adagios okconfig acl
+yum --enablerepo=ok-testing install -y pnp4nagios mk-livestatus nagios git adagios okconfig acl nagios-plugins-all
 
 # If you don't know how to configure SElinux, put it in permissive mode:
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux

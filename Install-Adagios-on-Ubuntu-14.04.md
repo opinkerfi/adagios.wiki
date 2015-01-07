@@ -1,6 +1,6 @@
 **THIS IS A WORK IN PROGRESS. Please be kind!**
 
-Adagios on Ubuntu 14.04 LTS
+Adagios on Ubuntu 14.04 LTS (1.6.1!!!)
 
 Made Because I spent the better part of 2 days getting it working...
 
@@ -110,6 +110,9 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
 
     service nagios3 restart
     service apache2 restart
+
+
+**Adagios should be at http://serveraddress/adagios** 
 
 
 Once you've opened your Adagios site, make sure that the binaries and configurations are correct as well. To go about this, head to the top-right area of your Adagios site, next to your Adagios username a white gear will appear, click said gear and then click Settings.

@@ -61,8 +61,8 @@ service nagios3 restart
 vi /etc/apache2/conf-available/adagios.conf
 
     WSGISocketPrefix /var/run/apache2/wsgi
-    WSGIDaemonProcess adagios user=nagios group=nagios processes=1 threads=25 python-     path=/usr/local/lib/python2.7/dist-packages/adagios:/usr/local/lib/python2.7/dist-packages/adagios/adagios
-WSGIProcessGroup adagios
+    WSGIDaemonProcess adagios user=nagios group=nagios processes=1 threads=25 python-path=/usr/local/lib/python2.7/dist-packages/adagios:/usr/local/lib/python2.7/dist-packages/adagios/adagios
+    WSGIProcessGroup adagios
     WSGIScriptAlias /adagios /usr/local/lib/python2.7/dist-packages/adagios/apache/adagios.wsgi
 
     Alias /adagios/media /usr/local/lib/python2.7/dist-packages/adagios/media

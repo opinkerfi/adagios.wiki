@@ -102,6 +102,8 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
     sed -i 's|/etc/nagios/nagios.cfg|/etc/nagios3/nagios.cfg|;' adagios.conf
     sed -i 's|sudo /etc/init.d/nagios|sudo /etc/init.d/nagios3|;' adagios.conf
     sed -i 's|nagios_url = "/nagios"|nagios_url = "/nagios3"|;' adagios.conf
+    sed -i 's|nagios_binary="/usr/sbin/nagios"|nagios_binary="/usr/sbin/nagios3"|;' adagios.conf
+    sed -i 's|destination_directory = "/etc/nagios/adagios/"|destination_directory = "/etc/nagios3/adagios/"|;' adagios.conf
 
 
 **Restart all the things!:**
@@ -109,3 +111,8 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
     service nagios3 restart
     service apache2 restart
 
+
+Once you've opened your Adagios site, make sure that the binaries and configurations are correct as well. To go about this, head to the top-right area of your Adagios site, next to your Adagios username a white gear will appear, click said gear and then click Settings.
+Once inside the Settings pane, replace the following fields for the provided values:
+
+    Pnp filepath: /usr/share/pnp4nagios/html/index.php

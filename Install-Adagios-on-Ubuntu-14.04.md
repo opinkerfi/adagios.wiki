@@ -60,20 +60,19 @@ service nagios3 restart
 
 vi /etc/apache2/conf-available/adagios.conf
 
-WSGISocketPrefix /var/run/apache2/wsgi
-WSGIDaemonProcess adagios user=nagios group=nagios processes=1 threads=25 python-path=/usr/local/lib/python2.7/dist-packages/adagios:/usr/local/lib/python2.7/dist-packages/adagios/adagios
+    WSGISocketPrefix /var/run/apache2/wsgi
+    WSGIDaemonProcess adagios user=nagios group=nagios processes=1 threads=25 python-     path=/usr/local/lib/python2.7/dist-packages/adagios:/usr/local/lib/python2.7/dist-packages/adagios/adagios
 WSGIProcessGroup adagios
-WSGIScriptAlias /adagios /usr/local/lib/python2.7/dist-packages/adagios/apache/adagios.wsgi
+    WSGIScriptAlias /adagios /usr/local/lib/python2.7/dist-packages/adagios/apache/adagios.wsgi
 
-Alias /adagios/media /usr/local/lib/python2.7/dist-packages/adagios/media
+    Alias /adagios/media /usr/local/lib/python2.7/dist-packages/adagios/media
 
-<Location /adagios>
-	AuthName "Adagios Access"
-	AuthType Basic
-	AuthUserFile /etc/nagios3/htpasswd.users
-	Require valid-user
-</Location>
-
+    <Location /adagios>
+    	AuthName "Adagios Access"
+    	AuthType Basic
+    	AuthUserFile /etc/nagios3/htpasswd.users
+    	Require valid-user
+    </Location>
 
 **Create Link to conf in conf-enabled**
 

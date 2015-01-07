@@ -1,7 +1,9 @@
 **THIS IS A WORK IN PROGRESS. Please be kind!**
 
 Adagios on Ubuntu 14.04 LTS
+
 Made Because I spent the better part of 2 days getting it working...
+
 Many, many, many thanks to https://github.com/derekcat for the post here: https://github.com/opinkerfi/adagios/issues/409  you were soooo close dude!
 
 **Install pre-reqs:**

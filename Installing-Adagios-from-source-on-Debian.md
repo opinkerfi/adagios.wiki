@@ -11,11 +11,18 @@ apt-get install nagios3 check-mk-livestatus
 ```
 Install Dependencies:
 ```bash
-apt-get install git apache2 libapache2-mod-wsgi python-django python-simplejson pnp4nagios libgmp-dev python-dev
-apt-get install pynag python-paramiko
+apt-get install git apache2 libapache2-mod-wsgi python-django python-simplejson pnp4nagios libgmp-dev python-dev python-paramiko
 ```
 
+Pynag package is only available on Debian Sid at the moment. For Debian Squeeze, Wheezy and Jessie, you need install pynag with pip. Install python-pip if needed : 
+```bash
+apt-get install python-pip
+```
 
+And install pynag 
+```bash
+pip install pynag
+```
 Get latest bleeding-edge source from github:
 ```bash
 cd /opt/

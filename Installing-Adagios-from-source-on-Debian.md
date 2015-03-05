@@ -75,6 +75,7 @@ Open your browser and go to `http://127.0.0.1/adagios`
 The okconfig plugin, which is required if you want to use adagios' REST API is installed as follows:
 
 ```
+cd /opt
 git clone git://github.com/opinkerfi/okconfig.git
 cd okconfig
 sudo python setup.py install

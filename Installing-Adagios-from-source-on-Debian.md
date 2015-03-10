@@ -315,9 +315,8 @@ cd okconfig
 Configure OkConfig to work with Shinken:
 ```bash
 echo 'PYTHONPATH=$PYTHONPATH:/opt/okconfig' > /etc/profile.d/okconfig.sh
-cp /opt/okconfig/etc/okconfig.conf /etc/okconfig.conf
 source /etc/profile
-
+mkdir /etc/shinken/okconfig
 pynag config --append cfg_dir=/etc/shinken/okconfig
 pynag config --append cfg_dir=/usr/share/okconfig/templates
 ```
@@ -328,6 +327,12 @@ sed -i 's#^nagios_config.*$#nagios_config              /etc/shinken/shinken.cfg#
 sed -i 's#^destination_directory.*$#destination_directory              /etc/shinken/okconfig/#w /dev/stdout' /opt/okconfig/etc/okconfig.conf
 sed -i 's#^examples_directory_local.*$#destination_directory_local              /etc/shinken/okconfig/#w /dev/stdout' /opt/okconfig/etc/okconfig.conf
 ```
+
+Copy configuration file in /etc : 
+```bash
+cp /opt/okconfig/etc/okconfig.conf /etc/okconfig.conf
+```
+
 Run the setup: :
 ```bash
 python setup.py install
@@ -336,7 +341,7 @@ okconfig verify
 ```
 Fix the access rights: :
 ```bash
-chown -R shinken:shinken  /etc/shinken /etc/okconfig
+chown -R shinken:shinken  /etc/shinken /etc/okconfig.conf
 ```
 Restart the services:
 ```bash

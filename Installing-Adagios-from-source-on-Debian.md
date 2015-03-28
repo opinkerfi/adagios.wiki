@@ -183,12 +183,12 @@ Add the Shinken config file location in Pynag. If you wanted to modify
 the reference to Nagios and change it to a reference to Shinken, is
 should also work.:
 ```bash
-sed -i "s#'/usr/local/icinga/etc/icinga.cfg',#'/usr/local/icinga/etc/icinga.cfg',\n                          '/etc/shinken/shinken.cfg',#g" /usr/share/pyshared/pynag/Parsers/__init__.py
+sed -i "s#'/usr/local/icinga/etc/icinga.cfg',#'/usr/local/icinga/etc/icinga.cfg',\n                          '/etc/shinken/shinken.cfg',#g" /usr/local/lib/python2.7/dist-packages/pynag/Parsers/__init__.py
 ```
 Fix Pynag's reference to mk-livestatus: Shinken has its own livestatus
 module, no need for mk\_livestatus:
 ```bash
-sed -i 's#v.find("livestatus.o")#v.find("live")#gw /dev/stdout' /usr/share/pyshared/pynag/Parsers/__init__.py
+sed -i 's#v.find("livestatus.o")#v.find("live")#gw /dev/stdout' /usr/local/lib/python2.7/dist-packages/pynag/Parsers/__init__.py
 ```
 If you plan on using the built-in status view in Adagios you need these.
 Shinken does not have two livestatus broker modules and Pynag expects
@@ -237,7 +237,8 @@ chown -R shinken /etc/shinken /etc/shinken
 ```
 Fix the sudoers file:
 ```bash
-sed -i "s#nagios3#shinken#g" /etc/sudoers.d/adagios && sed -i "s#nagios#shinken#" /etc/sudoers.d/adagios
+cp /opt/adagios/adagios/etc/sudoers.d/adagios /etc/sudoers.d/adagios
+sed -e "s#nagios3#shinken#g" -e "s#nagios#shinken#g" -i /etc/sudoers.d/adagios
 ```
 Add a Django Secret Key (**Don't use this one**):
 ```bash
@@ -249,25 +250,22 @@ sed -i '141s/""/"SOUP3rS3cre7keyBr0"/w /dev/stdout' /usr/lib/python2.7/dist-pack
 
 Fix some references:
 ```bash
-sed -i '6s/\/etc\/nagios3\/nagios\.cfg/\/etc\/shinken\/shinken\.cfg/w /dev/stdout' /etc/adagios/adagios.conf
-sed -i '12s/\/nagios3/\/shinken/w /dev/stdout' /etc/adagios/adagios.conf
-sed -i '17s/\/etc\/nagios3\/adagios\//\/etc\/shinken\/adagios\//w /dev/stdout' /etc/adagios/adagios.conf
-sed -i '31s/\/etc\/init.d\/nagios3/\/etc\/init.d\/shinken/w /dev/stdout' /etc/adagios/adagios.conf
-sed -i 's#nagios_binary="/usr/sbin/nagios3"#nagios_binary="/usr/share/pyshared/shinken/bin/shinken-arbiter"#w /dev/stdout' /etc/adagios/adagios.conf
+sed -i 's/\/etc\/nagios\/nagios\.cfg/\/etc\/shinken\/shinken\.cfg/' /etc/adagios/adagios.conf
+sed -i 's/\/etc\/nagios\/adagios\//\/etc\/shinken\/adagios\//' /etc/adagios/adagios.conf
+sed -i 's/\/etc\/init.d\/nagios/\/etc\/init.d\/shinken-arbiter/' /etc/adagios/adagios.conf
+sed -i 's/\/usr\/sbin\/nagios/\/usr\/bin\/shinken-arbiter/' /etc/adagios/adagios.conf
 ```
 Configure the web server
 ------------------------
 
 Fix Apache2 wsgi config:
 ```bash
-sed -i '4s/nagios/shinken/gw /dev/stdout' /etc/apache2/conf.d/adagios.conf
-sed -i '14s/Nagios/Adagios for Shinken/w /dev/stdout' /etc/apache2/conf.d/adagios.conf
-sed -i '16s/nagios3/shinken/w /dev/stdout' /etc/apache2/conf.d/adagios.conf
+sed -e 's/nagios/shinken/g' -e 's/Nagios/Shinken/g' -i /etc/apache2/conf.d/adagios.conf
 ```
 Create htpasswd:
 ```bash
 cd /etc/shinken
-htpasswd -b -c htpasswd.users admin admin
+htpasswd -s -b -c htpasswd.users admin admin
 ```
 Configure the Livestatus Module
 -------------------------------

@@ -67,7 +67,7 @@ visudo
     # Nagios daemon control
     Defaults:nagios !requiretty
     nagios ALL = (root) NOPASSWD: /etc/init.d/nagios
-
+```
 
 
 

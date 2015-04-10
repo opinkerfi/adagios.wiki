@@ -30,8 +30,10 @@ setenforce 0
 # it is a valid git repo so we have audit trail
 cd /etc/nagios/
 git init
-git add .
-git commit -a -m "Initial commit"
+git config user.name "yourname"
+git config user.email "yourname@yourdomain.com"
+git add *
+git commit -m "Initial commit"
 
 # Make sure nagios group will always have write access to the configuration files:
 chown -R nagios /etc/nagios/* /etc/nagios/.git
@@ -55,7 +57,17 @@ usermod -G apache nagios
 service nagios restart ; chkconfig nagios on
 service httpd restart ; chkconfig httpd on
 service npcd restart ; chkconfig npcd on
-```
+
+# We need to allow user nagios to restart nagios daemon
+
+visudo 
+
+# add the following three lines to the end of the file
+
+    # Nagios daemon control
+    Defaults:nagios !requiretty
+    nagios ALL = (root) NOPASSWD: /etc/init.d/nagios
+
 
 
 

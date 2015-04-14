@@ -114,6 +114,11 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
     service apache2 restart
 
 
+**Make all the things startup on boot!:**
+
+    update-rc.d nagios3 enable
+    update-rc.d apache2 enable
+
 **Adagios should be at http://serveraddress/adagios** 
 
 

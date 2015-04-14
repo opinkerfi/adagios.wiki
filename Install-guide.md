@@ -64,9 +64,9 @@ visudo
 
 # add the following three lines to the end of the file
 
-    # Nagios daemon control
-    Defaults:nagios !requiretty
-    nagios ALL = (root) NOPASSWD: /etc/init.d/nagios
+# Nagios daemon control
+Defaults:nagios !requiretty
+nagios ALL = (root) NOPASSWD: /etc/init.d/nagios
 ```
 
 

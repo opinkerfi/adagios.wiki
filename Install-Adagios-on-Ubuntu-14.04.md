@@ -38,8 +38,10 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
 
     cd /etc/nagios3/
     git init
-    git add .
-    git commit -a -m "Initial commit"
+    git config user.name "yourname"
+    git config user.email "yourname@yourdomain.com"
+    git add *
+    git commit -m "Initial commit"
 
 
 **Make sure nagios group will always have write access to the configuration files:**

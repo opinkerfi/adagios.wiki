@@ -119,28 +119,33 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
     update-rc.d nagios3 enable
     update-rc.d apache2 enable
 
-**Adagios should be at http://serveraddress/adagios** 
+**Set a password for the nagiosadmin user**
 
+    htpasswd -c -b  /etc/nagios/htpasswd.users nagiosadmin thisisagoodpassword
+
+**Set a password/create your Adagios user**
+
+    htpasswd -c -b  /etc/nagios/htpasswd.users yourusername superultrapassword
+
+**Copy in the sudoers file**
+
+    cp /usr/local/lib/python2.7/dist-packages/adagios/etc/sudoers.d/adagios /etc/sudoers.d/
+
+**Edit it to be correct**
+
+    visudo -f /etc/sudoers.d/adagios
+
+**Change:**
+
+    nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios
+
+**To:**
+
+    nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios3
+
+**Adagios should be at http://serveraddress/adagios** 
 
 Once you've opened your Adagios site, make sure that the binaries and configurations are correct as well. To go about this, head to the top-right area of your Adagios site, next to your Adagios username a white gear will appear, click said gear and then click Settings.
 Once inside the Settings pane, replace the following fields for the provided values:
 
     Pnp filepath: /usr/share/pnp4nagios/html/index.php
-
-**Set a password for the nagiosadmin user**
-    htpasswd -c -b  /etc/nagios/htpasswd.users nagiosadmin thisisagoodpassword
-
-**Set a password/create your Adagios user**
-    htpasswd -c -b  /etc/nagios/htpasswd.users yourusername superultrapassword
-
-**Copy in the sudoers file**
-    cp /usr/local/lib/python2.7/dist-packages/adagios/etc/sudoers.d/adagios /etc/sudoers.d/
-
-**Edit it to be correct**
-    visudo -f /etc/sudoers.d/adagios
-
-Change:
-    nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios
-
-To:
->    nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios3

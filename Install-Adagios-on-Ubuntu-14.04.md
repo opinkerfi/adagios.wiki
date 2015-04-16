@@ -126,3 +126,21 @@ Once you've opened your Adagios site, make sure that the binaries and configurat
 Once inside the Settings pane, replace the following fields for the provided values:
 
     Pnp filepath: /usr/share/pnp4nagios/html/index.php
+
+**Set a password for the nagiosadmin user**
+    htpasswd -c -b  /etc/nagios/htpasswd.users nagiosadmin thisisagoodpassword
+
+**Set a password/create your Adagios user**
+    htpasswd -c -b  /etc/nagios/htpasswd.users yourusername superultrapassword
+
+**Copy in the sudoers file**
+    cp /usr/local/lib/python2.7/dist-packages/adagios/etc/sudoers.d/adagios /etc/sudoers.d/
+
+**Edit it to be correct**
+    visudo -f /etc/sudoers.d/adagios
+
+Change:
+    nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios
+
+To:
+    nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios3

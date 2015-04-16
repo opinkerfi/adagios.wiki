@@ -143,4 +143,4 @@ Change:
     nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios
 
 To:
-    nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios3
+>    nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios3

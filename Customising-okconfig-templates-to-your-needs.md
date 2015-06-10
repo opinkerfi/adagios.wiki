@@ -8,5 +8,5 @@ Listing out the files in the okconfig rpm gives an idea of whats in it.The main 
 
 Modifying the template files (as opposed to the example files) might affect your ability to upgrade to a later okconfig release and get more checks.
 
-Regarding new services and commands; just define these within the adagios web gui. Once you have them defined they can be added to the example templates.
+Regarding new services and commands; just define these within the adagios web gui. Once you have them defined they can be added to the example templates. Services can be found under Configure->Services->Show service template. You can add a new service via Configure->Service->Add Service. Commands are more obvious: Configure->Commands.
 

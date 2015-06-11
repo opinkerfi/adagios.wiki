@@ -37,8 +37,8 @@ Now we add the service to /usr/share/okconfig/examples/linux.cfg-example from th
 
     define service {
            use                  check_atd
-           host_name		HOSTNAME
-           contact_groups	GROUP
+           host_name            HOSTNAME
+           contact_groups       GROUP
            #check_command       check_snmp_process!dhMonitor!/usr/sbin/atd -f!0
            #service_description Process atd
     }

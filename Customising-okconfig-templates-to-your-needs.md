@@ -1,4 +1,4 @@
-# Introduction
+> # Introduction
 
 You want to customise the templates attached to a host when you add a host on adagios: Okconfig->Add host->Template. For example Standard Linux checks. The default checks don't fit your needs or you want to add to them. Its pretty easy when you know how.
 
@@ -14,10 +14,9 @@ Regarding new services and commands; just define these within the adagios web gu
 
 So we use the gui to add a command called check_snmp_process. Click on Configure->Commands->Add command. On the filesystem it looks like this:
 
-`# cat /etc/nagios/okconfig/commands/check_snmp_process.cfg
+    # cat /etc/nagios/okconfig/commands/check_snmp_process.cfg
 
-define command {
-	 command_name                   check_snmp_process            
-	command_line                  $USER1$/check_snmp_process -H $HOSTADDRESS$ -C $ARG1$ -2 -n $ARG2$ -c $ARG3$
-}
-`
+    define command {
+	     command_name                   check_snmp_process            
+	    command_line                  $USER1$/check_snmp_process -H $HOSTADDRESS$ -C $ARG1$ -2 -n $ARG2$ -c $ARG3$
+    }

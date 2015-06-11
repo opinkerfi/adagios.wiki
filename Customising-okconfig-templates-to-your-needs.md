@@ -11,3 +11,13 @@ Modifying the template files (as opposed to the example files) might affect your
 Regarding new services and commands; just define these within the adagios web gui. Once you have them defined they can be added to the example templates. Services can be found under Configure->Services->Show service template. You can add a new service via Configure->Service->Add Service. Commands are more obvious: Configure->Commands.
 
 # An example
+
+So we use the gui to add a command called check_snmp_process. Click on Configure->Commands->Add command. On the filesystem it looks like this:
+
+`# cat /etc/nagios/okconfig/commands/check_snmp_process.cfg
+
+define command {
+	 command_name                   check_snmp_process            
+	command_line                  $USER1$/check_snmp_process -H $HOSTADDRESS$ -C $ARG1$ -2 -n $ARG2$ -c $ARG3$
+}
+`

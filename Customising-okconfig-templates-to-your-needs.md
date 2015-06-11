@@ -31,4 +31,16 @@ Then we add a service using this command. Configure->Services->Add service.
 	   service_description Process atd
     }
 
+The service can be checked from Configure->Services->Show service templates. Enter 'atd' into the search box.
+
+Now we add the service to /usr/share/okconfig/examples/linux.cfg-example. In essence we just define the service above via a 'use'. Comments are there just to help us remember what the check is. Config for this:
+
+    define service {
+           use                  check_atd
+	   host_name		HOSTNAME
+	   contact_groups	GROUP
+           #check_command       check_snmp_process!dhMonitor!/usr/sbin/atd -f!0
+           #service_description Process atd
+    }
+
 

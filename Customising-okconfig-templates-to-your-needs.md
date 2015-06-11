@@ -43,4 +43,11 @@ Now we add the service to /usr/share/okconfig/examples/linux.cfg-example. In ess
            #service_description Process atd
     }
 
+Finally we can test it by adding a new host. Okconfig->Add host. Ensure Template 'Standard linux checks' is selected.
+
+Note that when adding a host a copy is made of the example template. 
+
+If you subsequently update the template its not reflected in existing hosts. To do that you will need to add the service to the host/s. You can do this via the gui Okconfig->Add service, select the host and add the service. If you have lots of hosts to update, you can use the command line/script using okconfig command:
+
+    # okconfig addservice host_name=somehost use=check_atd 
 

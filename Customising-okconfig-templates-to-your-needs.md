@@ -16,19 +16,19 @@ So we use the gui to add a command called check_snmp_process. Click on Configure
 
     # cat /etc/nagios/okconfig/commands/check_snmp_process.cfg
     define command {
-	   command_name                   check_snmp_process            
-	   command_line                  $USER1$/check_snmp_process -H $HOSTADDRESS$ -C $ARG1$ -2 -n $ARG2$ -c $ARG3$
+	   command_name     check_snmp_process            
+	   command_line     $USER1$/check_snmp_process -H $HOSTADDRESS$ -C $ARG1$ -2 -n $ARG2$ -c $ARG3$
     }
 
 Then we add a service using this command. Configure->Services->Add service. 
 
     # cat /etc/nagios/okconfig/templates/services.cfg
     define service {
-	   use                            okc-linux-service             
-	   register                       0                             
-	   name                           check_atd                     
-	   check_command                 check_snmp_process!dhMonitor!/usr/sbin/atd -f!0
-	   service_description           Process atd
+	   use                 okc-linux-service             
+	   register            0                             
+	   name                check_atd                     
+	   check_command       check_snmp_process!dhMonitor!/usr/sbin/atd -f!0
+	   service_description Process atd
     }
 
 

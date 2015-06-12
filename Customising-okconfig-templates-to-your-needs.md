@@ -35,7 +35,9 @@ Then we add a service using this command. Configure->Services->Add service.
 
 The service can be checked from Configure->Services->Show service templates. Enter 'atd' into the search box.
 
-Now we add the service to /usr/share/okconfig/examples/linux.cfg-example from the command line using your favorite editor. In essence we just define the service above via a 'use'. Comments are there just to help us remember what the check is. Config for this:
+Check if /etc/nagios/okconfig/examples/linux.cfg-example exists; if not copy /usr/share/okconfig/examples/linux.cfg-example to /etc/nagios/okconfig/examples/.
+
+Now edit /etc/nagios/okconfig/examples/linux.cfg-example from the command line using your favorite editor. In essence we just define the service above via a 'use'. Comments are there just to help us remember what the check is. Config for this:
 
     define service {
            use                  check_atd

@@ -125,7 +125,7 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
 
 **Set a password/create your Adagios user**
 
-    htpasswd -c -b  /etc/nagios/htpasswd.users yourusername superultrapassword
+    htpasswd -b  /etc/nagios/htpasswd.users yourusername superultrapassword
 
 **Copy in the sudoers file**
 

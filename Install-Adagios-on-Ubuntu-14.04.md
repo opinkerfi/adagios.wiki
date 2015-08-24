@@ -19,7 +19,7 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
 **Install django, pynag, adagios:**
 
     pip install django==1.5 pynag adagios
-
+    ln -s /usr/local/lib/python2.7/dist-packages/adagios/etc/adagios/ /etc/adagios
 
 **If you plan on using the built-in status view in adagios you need these:**
 

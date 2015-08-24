@@ -46,7 +46,7 @@ Many, many, many thanks to https://github.com/derekcat for the post here: https:
 
 **Make sure nagios group will always have write access to the configuration files:**
 
-    chown -R nagios /etc/nagios3 /etc/adagios
+    chown -R nagios /etc/nagios3 /etc/adagios /usr/local/lib/python2.7/dist-packages/adagios/etc/adagios/adagios.cnf
 
 
 **Install pnp4nagios and get graphs working**

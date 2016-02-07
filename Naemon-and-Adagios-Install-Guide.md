@@ -30,10 +30,10 @@ git add .
 git commit -a -m "Initial commit"
 
 # Make sure naemon group will always have write access to the configuration files:
-chown -R naemon:naemon /etc/naemon
+chown -R naemon:naemon /etc/naemon /etc/adagios
 # ACL group permissions need g+rwx
-chmod g+rwx -R /etc/naemon
-setfacl -R -m group:naemon:rwx -m d:group:naemon:rwx /etc/naemon/
+chmod g+rwx -R /etc/naemon /etc/adagios
+setfacl -R -m group:naemon:rwx -m d:group:naemon:rwx /etc/naemon/ /etc/adagios
 
 # Make sure nagios doesn't interfere
 mkdir /etc/nagios/disabled

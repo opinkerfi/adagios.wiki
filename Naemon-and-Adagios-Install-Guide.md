@@ -20,10 +20,21 @@ rpm -Uvh https://github.com/opinkerfi/adagios/releases/download/adagios-1.6.3-1/
 wget https://raw.githubusercontent.com/opinkerfi/okconfig/master/usr/share/okconfig/client/linux/install_okagent.sh -O /usr/share/okconfig/client/linux/install_okagent.sh
 chmod +x /usr/share/okconfig/client/linux/install_okagent.sh
 cp /etc/yum.repos.d/ok.repo /etc/yum.repos.d/ok-rhel6.repo
-sed -i '
-    s|[ok]|[ok-rhel6]|g
-    s|[ok-testing]|[ok-testing-rhel6]|g
-    s|/rhel7/|/rhel6/|g' /etc/yum.repos.d/ok-rhel6.repo
+cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
+[ok-rhel6]
+name=Opin Kerfi Public Repo - \$basearch
+baseurl=http://opensource.is/repo/rhel6/\$basearch
+failovermethod=priority
+enabled=1
+gpgcheck=0
+
+[ok-testing-rhel6]
+name=Opin Kerfi Public Repo - Testing - \$basearch
+baseurl=http://opensource.is/repo/testing/rhel6/\$basearch
+failovermethod=priority
+enabled=0
+gpgcheck=0
+EOF
 
 # If you don't know how to configure SElinux, put it in permissive mode:
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux

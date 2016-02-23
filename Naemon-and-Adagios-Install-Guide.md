@@ -17,6 +17,7 @@ yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig
 
 # Workaround until OK update their repo
 rpm -Uvh https://github.com/opinkerfi/adagios/releases/download/adagios-1.6.3-1/adagios-1.6.3-1.el7.centos.noarch.rpm
+wget https://raw.githubusercontent.com/opinkerfi/okconfig/master/usr/share/okconfig/client/linux/install_okagent.sh -O /usr/share/okconfig/client/linux/install_okagent.sh
 
 # If you don't know how to configure SElinux, put it in permissive mode:
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux

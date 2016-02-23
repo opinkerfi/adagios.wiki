@@ -15,6 +15,9 @@ yum install -y epel-release
 # Install naemon, adagios and other needed packages
 yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig acl pnp4nagios
 
+# Workaround until OK update their repo
+rpm -Uvh https://github.com/opinkerfi/adagios/releases/download/adagios-1.6.3-1/adagios-1.6.3-1.el7.centos.noarch.rpm
+
 # If you don't know how to configure SElinux, put it in permissive mode:
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux
 setenforce 0

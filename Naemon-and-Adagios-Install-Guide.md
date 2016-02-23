@@ -105,7 +105,7 @@ systemctl start naemon
 systemctl start httpd
 
 # Optional: Install all available plugins from the rhel6 repository since OK haven't updated their rhel7 repo:
-yum install nagios-okplugin-* --skip-broken
+yum install nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6
 
 ```
 

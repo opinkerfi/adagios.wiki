@@ -26,7 +26,7 @@ cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
 	name=Opin Kerfi Public Repo - \$basearch
 	baseurl=http://opensource.is/repo/rhel6/\$basearch
 	failovermethod=priority
-	enabled=1
+	enabled=0
 	gpgcheck=0
 
 	[ok-testing-rhel6]
@@ -105,5 +105,6 @@ systemctl start naemon
 systemctl start httpd
 ```
 
-
+# Optional: Install all available plugins from the rhel6 repository since OK haven't updated their rhel7 repo:
+yum install nagios-okplugin-* --skip-broken
 # Done

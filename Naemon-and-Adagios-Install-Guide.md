@@ -103,8 +103,10 @@ systemctl enable naemon
 systemctl enable httpd
 systemctl start naemon
 systemctl start httpd
-```
 
 # Optional: Install all available plugins from the rhel6 repository since OK haven't updated their rhel7 repo:
 yum install nagios-okplugin-* --skip-broken
+
+```
+
 # Done

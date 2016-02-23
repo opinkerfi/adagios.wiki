@@ -22,19 +22,19 @@ chmod +x /usr/share/okconfig/client/linux/install_okagent.sh
 cp /etc/yum.repos.d/ok.repo /etc/yum.repos.d/ok-rhel6.repo
 
 cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
-[ok-rhel6]
-name=Opin Kerfi Public Repo - \$basearch
-baseurl=http://opensource.is/repo/rhel6/\$basearch
-failovermethod=priority
-enabled=1
-gpgcheck=0
+	[ok-rhel6]
+	name=Opin Kerfi Public Repo - \$basearch
+	baseurl=http://opensource.is/repo/rhel6/\$basearch
+	failovermethod=priority
+	enabled=1
+	gpgcheck=0
 
-[ok-testing-rhel6]
-name=Opin Kerfi Public Repo - Testing - \$basearch
-baseurl=http://opensource.is/repo/testing/rhel6/\$basearch
-failovermethod=priority
-enabled=0
-gpgcheck=0
+	[ok-testing-rhel6]
+	name=Opin Kerfi Public Repo - Testing - \$basearch
+	baseurl=http://opensource.is/repo/testing/rhel6/\$basearch
+	failovermethod=priority
+	enabled=0
+	gpgcheck=0
 EOF
 
 # If you don't know how to configure SElinux, put it in permissive mode:

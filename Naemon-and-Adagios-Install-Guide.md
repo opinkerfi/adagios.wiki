@@ -20,6 +20,7 @@ rpm -Uvh https://github.com/opinkerfi/adagios/releases/download/adagios-1.6.3-1/
 wget https://raw.githubusercontent.com/opinkerfi/okconfig/master/usr/share/okconfig/client/linux/install_okagent.sh -O /usr/share/okconfig/client/linux/install_okagent.sh
 chmod +x /usr/share/okconfig/client/linux/install_okagent.sh
 cp /etc/yum.repos.d/ok.repo /etc/yum.repos.d/ok-rhel6.repo
+
 cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
 [ok-rhel6]
 name=Opin Kerfi Public Repo - \$basearch

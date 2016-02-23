@@ -19,7 +19,6 @@ yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig
 rpm -Uvh https://github.com/opinkerfi/adagios/releases/download/adagios-1.6.3-1/adagios-1.6.3-1.el7.centos.noarch.rpm
 wget https://raw.githubusercontent.com/opinkerfi/okconfig/master/usr/share/okconfig/client/linux/install_okagent.sh -O /usr/share/okconfig/client/linux/install_okagent.sh
 chmod +x /usr/share/okconfig/client/linux/install_okagent.sh
-cp /etc/yum.repos.d/ok.repo /etc/yum.repos.d/ok-rhel6.repo
 
 cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
 [ok-rhel6]

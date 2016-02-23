@@ -13,7 +13,7 @@ yum update -y ok-release
 yum install -y epel-release
 
 # Install naemon, adagios and other needed packages
-yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig acl
+yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig acl pnp4nagios
 
 # If you don't know how to configure SElinux, put it in permissive mode:
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux
@@ -54,8 +54,8 @@ sed -i '
     s|nagios_url = "/nagios|nagios_url = "/naemon|g
     s|/etc/nagios/adagios/|/etc/naemon/adagios/|g
     s|/etc/init.d/nagios|/etc/init.d/naemon|g
-	s|nagios_service = "nagios"|nagios_service = "naemon"|g
-	s|livestatus_path = None|livestatus_path = "/var/cache/naemon/live"|g
+    s|nagios_service = "nagios"|nagios_service = "naemon"|g
+    s|livestatus_path = None|livestatus_path = "/var/cache/naemon/live"|g
     s|/usr/sbin/nagios|/usr/bin/naemon|g' /etc/adagios/adagios.conf
 
 # Make okconfig naemon aware
@@ -69,7 +69,8 @@ okconfig init
 usermod -G apache naemon
 
 # Allow Adagios to control the service
-sed -i 's/nagios/naemon/g' /etc/sudoers.d/adagios
+sed -i 's|nagios|naemon|g
+    s|/usr/sbin/naemon|/usr/bin/naemon|g' /etc/sudoers.d/adagios
 
 # Make naemon use nagios plugins, more people are doing it like that.
 sed -i 's|/usr/lib64/naemon/plugins|/usr/lib64/nagios/plugins|g' /etc/naemon/resource.cfg

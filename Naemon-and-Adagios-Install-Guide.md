@@ -1,4 +1,4 @@
-This document explains how to install Adagios and Naemon on different CentOS or Red Hat Enterprise Linux
+This document explains how to install Adagios and Naemon on CentOS 7 or Red Hat Enterprise Linux 7 x86_64.
 
 If you find any errors in these docs, please be so kind to either update the wiki or file an issue in the issue tracker.
 
@@ -6,7 +6,7 @@ If you find any errors in these docs, please be so kind to either update the wik
 ```
 # First install the opensource.is and consol labs repositories
 rpm -ihv http://opensource.is/repo/ok-release.rpm
-rpm -Uvh https://labs.consol.de/repo/stable/rhel6/i386/labs-consol-stable.rhel6.noarch.rpm
+rpm -Uvh https://labs.consol.de/repo/stable/rhel7/x86_64/labs-consol-stable.rhel7.noarch.rpm
 yum update -y ok-release
 
 # Redhat/Centos users need to install the epel repositories (fedora users skip this step)
@@ -30,10 +30,10 @@ git add .
 git commit -a -m "Initial commit"
 
 # Make sure naemon group will always have write access to the configuration files:
-chown -R naemon:naemon /etc/naemon /etc/adagios
+chown -R naemon:naemon /etc/naemon /etc/adagios /var/lib/adagios
 # ACL group permissions need g+rwx
-chmod g+rwx -R /etc/naemon /etc/adagios
-setfacl -R -m group:naemon:rwx -m d:group:naemon:rwx /etc/naemon/ /etc/adagios
+chmod g+rwx -R /etc/naemon /etc/adagios /var/lib/adagios
+setfacl -R -m group:naemon:rwx -m d:group:naemon:rwx /etc/naemon/ /etc/adagios /var/lib/adagios
 
 # Make sure nagios doesn't interfere
 mkdir /etc/nagios/disabled
@@ -54,6 +54,8 @@ sed -i '
     s|nagios_url = "/nagios|nagios_url = "/naemon|g
     s|/etc/nagios/adagios/|/etc/naemon/adagios/|g
     s|/etc/init.d/nagios|/etc/init.d/naemon|g
+	s|nagios_service = "nagios"|nagios_service = "naemon"|g
+	s|livestatus_path = None|livestatus_path = "/var/cache/naemon/live"|g
     s|/usr/sbin/nagios|/usr/bin/naemon|g' /etc/adagios/adagios.conf
 
 # Make okconfig naemon aware
@@ -73,8 +75,10 @@ sed -i 's/nagios/naemon/g' /etc/sudoers.d/adagios
 sed -i 's|/usr/lib64/naemon/plugins|/usr/lib64/nagios/plugins|g' /etc/naemon/resource.cfg
 
 # We need to restart both apache and naemon so new changes take effect
-service naemon restart ; chkconfig naemon on
-service httpd restart ; chkconfig httpd on
+systemctl enable naemon
+systemctl enable httpd
+systemctl start naemon
+systemctl start httpd
 ```
 
 

@@ -97,11 +97,17 @@ sed -i
 # Make naemon use nagios plugins, more people are doing it like that.
 sed -i 's|/usr/lib64/naemon/plugins|/usr/lib64/nagios/plugins|g' /etc/naemon/resource.cfg
 
+# Make pnp4nagios work with naemon
+sed -i 's|/etc/nagios/passwd|/etc/naemon/htpasswd|g' /etc/httpd/conf.d/pnp4nagios.conf
+
+
 # We need to restart both apache and naemon so new changes take effect
 systemctl enable naemon
 systemctl enable httpd
+systemctl enable npcd
 systemctl start naemon
 systemctl start httpd
+systemctl start npcd
 
 # Optional: Install all available plugins from the rhel6 repository since OK haven't updated their rhel7 repo:
 yum install nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6

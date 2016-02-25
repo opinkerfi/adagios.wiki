@@ -98,11 +98,8 @@ sed -i
 sed -i 's|/usr/lib64/naemon/plugins|/usr/lib64/nagios/plugins|g' /etc/naemon/resource.cfg
 
 # Make naemon work with pnp4nagios
-sed -i 's|/etc/nagios/passwd|/etc/naemon/htpasswd|g' /etc/httpd/conf.d/pnp4nagios.conf
-pynag config --set "process_performance_data=1"
-chown naemon:naemon /var/lib/pnp4nagios/ -R
-sed -i 's/user = nagios/user = naemon/g' /etc/pnp4nagios/npcd.cfg
-sed -i 's/group = nagios/group = naemon/g' /etc/pnp4nagios/npcd.cfg
+# todo
+
 
 # We need to restart both apache and naemon so new changes take effect
 systemctl enable naemon

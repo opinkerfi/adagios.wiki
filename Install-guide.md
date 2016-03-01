@@ -7,7 +7,7 @@ If you find any errors in these docs, please be so kind to either update the wik
 ### Installing Adagios on RHEL 7 or CentOS 7 (64-bit)
 #### Tested working 23 feb 2016:
 https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
-#### The instructions below do not work for RHEL 7 or CentOS 7:
+#### The instructions below do not work properly for RHEL 7 or CentOS 7:
 
 ## Installing on redhat based systems
 This chapter shows how to install nagios and adagios from scratch on redhat, centos or fedora based machines.

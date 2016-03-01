@@ -4,8 +4,7 @@ The documentation assumes you want to use nagios as a monitoring engine. Adagios
 
 If you find any errors in these docs, please be so kind to either update the wiki or file an issue in the issue tracker.
 
-### Installing Adagios on RHEL 7 or CentOS 7 (64-bit)
-#### Tested working 23 feb 2016:
+#### Installing Naemon and Adagios on RHEL 7 or CentOS 7
 https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
 #### The instructions below do not work properly for RHEL 7 or CentOS 7:
 

@@ -2,11 +2,11 @@ This document explains how to install Adagios and Naemon on CentOS 7 or Red Hat 
 
 If you find any errors in these docs, please be so kind to either update the wiki or file an issue in the issue tracker.
 
+```
 # If you don't know how to configure SElinux, put it in permissive mode:
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux
 setenforce 0
 
-```
 # First install the opensource.is and consol labs repositories
 rpm -ihv http://opensource.is/repo/ok-release.rpm
 rpm -Uvh https://labs.consol.de/repo/stable/rhel7/x86_64/labs-consol-stable.rhel7.noarch.rpm

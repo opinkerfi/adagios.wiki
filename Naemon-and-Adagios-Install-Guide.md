@@ -16,7 +16,8 @@ yum update -y ok-release
 yum install -y epel-release
 
 # Install naemon, adagios and other needed packages
-yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig acl pnp4nagios
+yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig acl pnp4nagios python-setuptools  
+
 
 # Workaround until OK update their repo
 rpm -Uvh https://github.com/opinkerfi/adagios/releases/download/adagios-1.6.3-1/adagios-1.6.3-1.el7.centos.noarch.rpm

@@ -39,10 +39,6 @@ enabled=0
 gpgcheck=0
 EOF
 
-# If you don't know how to configure SElinux, put it in permissive mode:
-sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux
-setenforce 0
-
 # Now all the packages have been installed, and we need to do a little bit of
 # configuration before we start doing awesome monitoring
 

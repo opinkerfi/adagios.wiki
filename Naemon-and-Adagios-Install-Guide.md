@@ -108,6 +108,11 @@ systemctl start naemon
 systemctl start httpd
 systemctl start npcd
 
+# Allow connections through the firewall on port 80 and 443
+firewall-cmd --add-service=https --permanent
+firewall-cmd --add-service=http --permanent
+firewall-cmd --reload
+
 # Optional: Install all available plugins from the rhel6 repository since OK haven't updated their rhel7 repo:
 yum install nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6
 

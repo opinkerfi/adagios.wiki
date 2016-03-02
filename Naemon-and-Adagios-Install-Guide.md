@@ -114,6 +114,9 @@ firewall-cmd --add-service=https --permanent
 firewall-cmd --add-service=http --permanent
 firewall-cmd --reload
 
+# Install nagios plugins
+yum install -y nagios-plugins-all
+
 # Optional: Install all available plugins from the rhel6 repository since OK haven't updated their rhel7 repo:
 yum install nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6
 

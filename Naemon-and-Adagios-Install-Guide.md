@@ -89,7 +89,7 @@ okconfig init
 usermod -G apache naemon
 
 # Allow Adagios to control the service
-sed -i'
+sed -i '
     s|nagios|naemon|g
     s|/usr/sbin/naemon|/usr/bin/naemon|g' /etc/sudoers.d/adagios
 

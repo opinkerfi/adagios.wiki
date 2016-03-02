@@ -97,17 +97,41 @@ sed -i '
 # Make naemon use nagios plugins, more people are doing it like that.
 sed -i 's|/usr/lib64/naemon/plugins|/usr/lib64/nagios/plugins|g' /etc/naemon/resource.cfg
 
-# Make naemon work with pnp4nagios
-# todo
+# Configure pnp4nagios
+sed -i 's|/etc/nagios/passwd|/etc/naemon/htpasswd|g' /etc/httpd/conf.d/pnp4nagios.conf
+sed -i '
+	s/user = nagios/user = naemon/g
+	s/group = nagios/group = naemon/g' /etc/pnp4nagios/npcd.cfg
 
+# Enable Naemon performance data
+pynag config --set "process_performance_data=1"
+
+# service performance data
+pynag config --set 'service_perfdata_file=/var/lib/naemon/service-perfdata'
+pynag config --set 'service_perfdata_file_template=DATATYPE::SERVICEPERFDATA\tTIMET::$TIMET$\tHOSTNAME::$HOSTNAME$\tSERVICEDESC::$SERVICEDESC$\tSERVICEPERFDATA::$SERVICEPERFDATA$\tSERVICECHECKCOMMAND::$SERVICECHECKCOMMAND$\tHOSTSTATE::$HOSTSTATE$\tHOSTSTATETYPE::$HOSTSTATETYPE$\tSERVICESTATE::$SERVICESTATE$\tSERVICESTATETYPE::$SERVICESTATETYPE$'
+pynag config --set 'service_perfdata_file_mode=a'
+pynag config --set 'service_perfdata_file_processing_interval=15'
+pynag config --set 'service_perfdata_file_processing_command=process-service-perfdata-file'
+
+# host performance data
+pynag config --set 'host_perfdata_file=/var/lib/naemon/host-perfdata'
+pynag config --set 'host_perfdata_file_template=DATATYPE::HOSTPERFDATA\tTIMET::$TIMET$\tHOSTNAME::$HOSTNAME$\tHOSTPERFDATA::$HOSTPERFDATA$\tHOSTCHECKCOMMAND::$HOSTCHECKCOMMAND$\tHOSTSTATE::$HOSTSTATE$\tHOSTSTATETYPE::$HOSTSTATETYPE$'
+pynag config --set 'host_perfdata_file_mode=a'
+pynag config --set 'host_perfdata_file_processing_interval=15'
+pynag config --set 'host_perfdata_file_processing_command=process-host-perfdata-file'
+
+pynag add command command_name=process-service-perfdata-file command_line='/bin/mv /var/lib/naemon/service-perfdata /var/spool/pnp4nagios/service-perfdata.$TIMET$'
+pynag add command command_name=process-host-perfdata-file command_line='/bin/mv /var/lib/naemon/host-perfdata /var/spool/pnp4nagios/host-perfdata.$TIMET$'
+
+pynag config --append cfg_dir=/etc/naemon/commands/
 
 # We need to restart both apache and naemon so new changes take effect
 systemctl enable naemon
 systemctl enable httpd
 systemctl enable npcd
-systemctl start naemon
-systemctl start httpd
-systemctl start npcd
+systemctl restart naemon
+systemctl restart httpd
+systemctl restart npcd
 
 # Allow connections through the firewall on port 80 and 443
 firewall-cmd --add-service=https --permanent

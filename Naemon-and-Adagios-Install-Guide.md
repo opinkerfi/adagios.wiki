@@ -139,7 +139,7 @@ enabled=0
 gpgcheck=0
 EOF
 
-yum install nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6
+yum install -y nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6
 
 ```
 

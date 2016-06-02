@@ -128,7 +128,7 @@ cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
 name=Opin Kerfi Public Repo - \$basearch
 baseurl=http://opensource.is/repo/rhel6/\$basearch
 failovermethod=priority
-enabled=1
+enabled=0
 gpgcheck=0
 
 [ok-testing-rhel6]

@@ -16,23 +16,7 @@ yum update -y ok-release
 yum install -y epel-release
 
 # Install naemon, adagios and other needed packages
-yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig acl pnp4nagios python-setuptools  
-
-cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
-[ok-rhel6]
-name=Opin Kerfi Public Repo - \$basearch
-baseurl=http://opensource.is/repo/rhel6/\$basearch
-failovermethod=priority
-enabled=1
-gpgcheck=0
-
-[ok-testing-rhel6]
-name=Opin Kerfi Public Repo - Testing - \$basearch
-baseurl=http://opensource.is/repo/testing/rhel6/\$basearch
-failovermethod=priority
-enabled=0
-gpgcheck=0
-EOF
+yum --enablerepo=ok-testing install -y mk-livestatus naemon git adagios okconfig acl pnp4nagios python-setuptools
 
 # Now all the packages have been installed, and we need to do a little bit of
 # configuration before we start doing awesome monitoring
@@ -78,7 +62,9 @@ sed -i '
     s|/etc/nagios/nagios.cfg|/etc/naemon/naemon.cfg|g
     s|/etc/nagios/okconfig/|/etc/naemon/okconfig/|g
     s|/etc/nagios/okconfig/examples|/etc/naemon/okconfig/examples|g' /etc/okconfig.conf
+
 okconfig init
+okconfig verify
 
 # Add naemon to apache group so it has permissions to pnp4nagios's session files
 usermod -G apache naemon
@@ -136,6 +122,23 @@ firewall-cmd --reload
 yum install -y nagios-plugins-all
 
 # Optional: Install all available plugins from the rhel6 repository since OK haven't updated their rhel7 repo:
+
+cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
+[ok-rhel6]
+name=Opin Kerfi Public Repo - \$basearch
+baseurl=http://opensource.is/repo/rhel6/\$basearch
+failovermethod=priority
+enabled=1
+gpgcheck=0
+
+[ok-testing-rhel6]
+name=Opin Kerfi Public Repo - Testing - \$basearch
+baseurl=http://opensource.is/repo/testing/rhel6/\$basearch
+failovermethod=priority
+enabled=0
+gpgcheck=0
+EOF
+
 yum install nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6
 
 ```

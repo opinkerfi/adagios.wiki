@@ -105,6 +105,9 @@ pynag add command command_name=process-host-perfdata-file command_line='/bin/mv 
 
 pynag config --append cfg_dir=/etc/naemon/commands/
 
+# Reset password for Naemon admin user
+sudo htpasswd -c /etc/naemon/htpasswd admin
+
 # We need to restart both apache and naemon so new changes take effect
 systemctl enable naemon
 systemctl enable httpd

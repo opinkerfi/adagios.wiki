@@ -108,7 +108,7 @@ pynag config --append cfg_dir=/etc/naemon/commands/
 # We need to restart both apache and naemon so new changes take effect
 systemctl enable naemon
 systemctl enable httpd
-systemctl enable npcd
+chkconfig npcd on
 systemctl restart naemon
 systemctl restart httpd
 systemctl restart npcd

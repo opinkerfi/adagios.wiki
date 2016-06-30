@@ -4,7 +4,7 @@ If you find any errors in these docs, please be so kind to either update the wik
 
 ```
 # If you don't know how to configure SElinux, put it in permissive mode:
-sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux
+sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/selinux/config
 setenforce 0
 
 # First install the opensource.is and consol labs repositories
@@ -44,7 +44,7 @@ pynag config --append cfg_dir=/etc/naemon/adagios
 
 # Make adagios naemon aware
 sed -i '
-    s|/etc/nagios/passwd|/etc/naemon/htpasswd|g
+    s|/etc/nagios/passwd|/etc/thruk/htpasswd|g
     s|user=nagios|user=naemon|g
     s|group=nagios|group=naemon|g' /etc/httpd/conf.d/adagios.conf
 
@@ -78,7 +78,7 @@ sed -i '
 sed -i 's|/usr/lib64/naemon/plugins|/usr/lib64/nagios/plugins|g' /etc/naemon/resource.cfg
 
 # Configure pnp4nagios
-sed -i 's|/etc/nagios/passwd|/etc/naemon/htpasswd|g' /etc/httpd/conf.d/pnp4nagios.conf
+sed -i 's|/etc/nagios/passwd|/etc/thruk/htpasswd|g' /etc/httpd/conf.d/pnp4nagios.conf
 sed -i '
 	s/user = nagios/user = naemon/g
 	s/group = nagios/group = naemon/g' /etc/pnp4nagios/npcd.cfg
@@ -105,8 +105,8 @@ pynag add command command_name=process-host-perfdata-file command_line='/bin/mv 
 
 pynag config --append cfg_dir=/etc/naemon/commands/
 
-# Reset password for Naemon admin user
-sudo htpasswd -c /etc/naemon/htpasswd admin
+# Reset password for Thruk/Naemon admin user
+htpasswd -c /etc/thruk/htpasswd thrukadmin
 
 # We need to restart both apache and naemon so new changes take effect
 systemctl enable naemon

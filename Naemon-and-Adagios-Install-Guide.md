@@ -113,7 +113,7 @@ htpasswd -c /etc/thruk/htpasswd thrukadmin
 # We need to restart both apache and naemon so new changes take effect
 systemctl enable naemon
 systemctl enable httpd
-chkconfig npcd on
+systemctl enable npcd
 systemctl restart naemon
 systemctl restart httpd
 systemctl restart npcd
@@ -126,7 +126,7 @@ firewall-cmd --reload
 # Install nagios plugins
 yum install -y nagios-plugins-all
 
-# Optional: Install all available plugins from the rhel6 repository since OK haven't updated their rhel7 repo:
+# Optional: Install all available plugins from the rhel6 repository since the OK rhel7 reop isn't up to date:
 
 cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
 [ok-rhel6]

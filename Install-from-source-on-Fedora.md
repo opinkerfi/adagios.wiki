@@ -14,7 +14,9 @@ sudo yum install nagios
 
 # Install Django
 ```
+sudo yum install python-pip
 sudo yum install Django
+sudo pip install simplejson
 ```
 
 # Setup as a non-root user
@@ -71,7 +73,7 @@ sudo chown -R nagios:nagios /etc/adagios
 sudo chmod g+w -R /etc/adagios
 sudo mkdir /etc/nagios/adagios
 # Add config directory to /etc/nagios/nagios.cfg
-sudo pynag config-append cfg_dir=/etc/nagios/adagios
+sudo pynag config --set cfg_dir=/etc/nagios/adagios
 ```
 
 ## Give nagios group rw access to everything (using acl for inheritance)
@@ -85,11 +87,12 @@ sudo setfacl -R -m g:nagios:rwx /etc/nagios
 cd /etc/nagios
 git init
 git add .
-git commit -a
+git commit -a -m "Initial commit"
 ```
 
 ## Run the server
 ```
+cd ~/adagios/adagios
 ./manage.py runserver
 ```
 

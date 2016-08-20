@@ -14,9 +14,8 @@ sudo yum install nagios
 
 # Install Django
 ```
-sudo yum install python-pip
+sudo yum install python-simplejson
 sudo yum install Django
-sudo pip install simplejson
 ```
 
 # Setup as a non-root user

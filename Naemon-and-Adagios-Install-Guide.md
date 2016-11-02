@@ -23,10 +23,11 @@ yum --enablerepo=ok-testing install -y naemon naemon-livestatus git adagios okco
 
 # Lets make sure adagios can write to naemon configuration files, and that
 # it is a valid git repo so we have audit trail
-git config user.name "User"
-git config user.email "email@mail.com"
+
 cd /etc/naemon/
 git init
+git config user.name "User"
+git config user.email "email@mail.com"
 git add .
 git commit -a -m "Initial commit"
 

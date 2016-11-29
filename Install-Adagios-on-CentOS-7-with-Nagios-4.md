@@ -6,10 +6,14 @@
 rpm -ihv http://opensource.is/repo/ok-release.rpm
 yum update -y ok-release
 ```
-## Redhat/Centos users need to install the epel repositories (fedora users skip this step)
+## Centos users need to install the epel repositories
 
 ```
 yum install -y epel-release
+# We should see following two files.  
+/etc/yum.repos.d/epel.repo  
+/etc/yum.repos.d/epel-testing.repo
+
 ```
 
 # If you don't know how to configure SElinux, put it in permissive mode:
@@ -18,13 +22,45 @@ sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux
 setenforce 0
 ```
 
-## Install nagios, adagios and other needed packages
+## Install adagios and other needed packages
 ```
-yum --enablerepo=ok-testing install -y pnp4nagios mk-livestatus nagios \
-git adagios okconfig acl python-setuptools nagios-plugins-all
+yum --enablerepo=ok-testing install -y \
+git adagios okconfig acl python-setuptools 
+```
+
+## Check
 
 ```
+[me@nagios01t ~]$ okconfig
+Usage: okconfig <command> [arguments]
 
+Common okconfig commands:
+  addhost       Add a new host
+  addtemplate   Add a new template to existing host
+  addgroup      Add a new host/contact/service group
+  addcontact    Add a new contact
+  addservice    Add a service check to host
+  removehost    Delete a host
+  listtemplates List all available templates
+  listhosts     List all hosts
+  listhost      List a single host
+  init          Initilize nagios to use okconfig
+  install       Install an agent on a remote server
+  upgrade       Runs migration routines in case of okconfig upgrades
+  verify        Verifies current okconfig installation
+
+For help on specific command type:
+ okconfig <command> --help
+
+Examples:
+ okconfig addgroup linuxservers --alias "Example Linux Servers"
+ okconfig addhost <host_name> --template linux --address 127.0.0.1 --group linuxservers
+ okconfig addtemplate <host_name> --template oracle
+
+okconfig: error: No command specified
+[me@nagios01t ~]$
+
+```
 ## Now all the packages have been installed, and we need to do a little bit of configuration before we start doing awesome monitoring. Lets make sure adagios can write to nagios configuration files, and that it is a valid git repo so we have audit trail
 
 ```

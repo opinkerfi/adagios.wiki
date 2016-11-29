@@ -5,6 +5,23 @@
 ```
 rpm -ihv http://opensource.is/repo/ok-release.rpm
 yum update -y ok-release
+# check the ok repo.
+cat /etc/yum.repos.d/ok.repo 
+# we should see following
+[ok]
+name=Opin Kerfi Public Repo - $basearch
+baseurl=http://opensource.is/repo/rhel6/$basearch
+failovermethod=priority
+enabled=1
+gpgcheck=0
+
+[ok-testing]
+name=Opin Kerfi Public Repo - Testing - $basearch
+baseurl=http://opensource.is/repo/testing/rhel6/$basearch
+failovermethod=priority
+enabled=1
+gpgcheck=0
+
 ```
 ## Centos users need to install the epel repositories
 

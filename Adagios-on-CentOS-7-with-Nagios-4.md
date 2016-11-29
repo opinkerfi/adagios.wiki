@@ -1,4 +1,4 @@
-# This chapter shows how to install adagios on Nagios Centos 7 Server with pnp4ngios already installed.
+## This chapter shows how to install adagios on Nagios Centos 7 Server with pnp4ngios already installed.
 
 ## First install the opensource.is repositories
 

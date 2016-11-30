@@ -136,8 +136,8 @@ visudo
 
 ```
 cat << EOT > /etc/sudoers.d/nagios-adagios
-# Nagios daemon control
+# Nagios daemon control on CentOS 7
 Defaults:nagios !requiretty
-nagios ALL = (root) NOPASSWD: /etc/init.d/nagios
+nagios ALL = (root) NOPASSWD: /usr/bin/systemctl
 EOT
 ```

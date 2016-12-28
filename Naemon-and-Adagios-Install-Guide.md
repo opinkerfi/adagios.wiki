@@ -145,6 +145,10 @@ enabled=0
 gpgcheck=0
 EOF
 
+# Remove conflicting rpm
+yum remove -y nagios-plugins-check-updates-1.6.18-2.el7.x86_64
+
+# Install remaining rhel6 okplugins
 yum install -y nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6
 
 ```

@@ -15,8 +15,11 @@ yum update -y ok-release
 # Redhat/Centos users need to install the epel repositories (fedora users skip this step)
 yum install -y epel-release
 
-# Install naemon, adagios and other needed packages
-yum --enablerepo=ok-testing install -y naemon naemon-livestatus git adagios okconfig acl pnp4nagios python-setuptools
+# Install Naemon / Thruk
+yum install -y naemon
+
+# Install Adagios and other needed packages
+yum --enablerepo=ok-testing install -y adagios okconfig git acl pnp4nagios python-setuptools
 
 # Now all the packages have been installed, and we need to do a little bit of
 # configuration before we start doing awesome monitoring

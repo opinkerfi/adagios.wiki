@@ -6,6 +6,22 @@ If you find any errors in these docs, please be so kind to either update the wik
 
 #### Installing Naemon and Adagios on RHEL 7 or CentOS 7
 https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
+
+Testing Adagios
+=========
+
+If you want to try out Adagios we have 2 docker images available for testing. Feel free to send in feature request and issues. Images hosted on Docker Hub.
+
+- Latest Adagios built from rpms running in a Centos 7 container
+  - [Docker repositry](https://hub.docker.com/r/opinkerfi/adagios-rpm/)
+  - [Source repository](https://github.com/opinkerfi/docker-adagios-rpm/)
+  - ```docker pull opinkerfi/adagios-rpm```
+  
+- Latest Adagios built from git running in a Centos 7 container
+  - [Docker repositry](https://hub.docker.com/r/opinkerfi/adagios-git/)
+  - [Source repository](https://github.com/opinkerfi/docker-adagios-git/)
+  - ```docker pull opinkerfi/adagios-git```
+
 #### The instructions below do not work properly for RHEL 7 or CentOS 7:
 
 ## Installing on redhat based systems - RHEL6

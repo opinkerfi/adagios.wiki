@@ -8,7 +8,7 @@ If you find any errors in these docs, please be so kind to either update the wik
 https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
 #### The instructions below do not work properly for RHEL 7 or CentOS 7:
 
-## Installing on redhat based systems
+## Installing on redhat based systems - RHEL6
 This chapter shows how to install nagios and adagios from scratch on redhat, centos or fedora based machines.
 
 ```

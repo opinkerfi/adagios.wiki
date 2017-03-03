@@ -127,30 +127,8 @@ firewall-cmd --reload
 # Install nagios plugins
 yum install -y nagios-plugins-all
 
-# Optional: Install all available plugins from the rhel6 repository since the OK rhel7 reop isn't up to date:
-
-cat << EOF > /etc/yum.repos.d/ok-rhel6.repo
-[ok-rhel6]
-name=Opin Kerfi Public Repo - \$basearch
-baseurl=http://opensource.is/repo/rhel6/\$basearch
-failovermethod=priority
-enabled=0
-gpgcheck=0
-
-[ok-testing-rhel6]
-name=Opin Kerfi Public Repo - Testing - \$basearch
-baseurl=http://opensource.is/repo/testing/rhel6/\$basearch
-failovermethod=priority
-enabled=0
-gpgcheck=0
-EOF
-
-# Remove conflicting rpm
-yum remove -y nagios-plugins-check-updates-1.6.18-2.el7.x86_64
-
-# Install remaining rhel6 okplugins
-yum install -y nagios-okplugin-* --skip-broken --enablerepo=ok-rhel6 --enablerepo=ok-testing-rhel6
-
+# Install nagios plugins from Opin Kerfi (nagios-okplugin)
+yum install -y nagios-okplugin-*
 ```
 
 # Done

@@ -165,6 +165,6 @@ Keep an eye our for the following, if you have non standard paths:
 * Apache config file (/etc/httpd/conf.d/adagios.conf on rhel) - make sure adagios runs as a user that has access to the nagios.cfg file
 
 ## Other resources
-- [[Install-Adagios-from-source-using-virtualenv]]
+- [[Install Adagios from source using virtualenv]]
 - [[Install from source on Fedora]]
 - [[Installing Adagios from source on Debian]]

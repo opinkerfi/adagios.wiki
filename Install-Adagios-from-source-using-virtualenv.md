@@ -1,32 +1,113 @@
-## 
+
+# De-activate SELinux
+For now, Adagios on SELinux enabled machines does not work.
 ```
-yum install git python-pip python-virtualenv
-mkdir code && cd code
-virtualenv adagios-virt
-source adagios-virt/bin/activate
-pip install django==1.6
-pip install simplejson
-git clone https://github.com/opinkerfi/adagios.git
-git clone https://github.com/pynag/pynag.git
-cd pynag/
-pip install -e .
-cd ../adagios
-pip install -e .
-cd adagios
-cp settings.py settings.py.bak
-```
-Change your settings.py so that it reflects your Nagios environment.
-You can also use the default settings below
-```
-cp -r etc/adagios /etc/
-```
-Add adagios folder to Nagios
-```
-mkdir /etc/nagios/adagios
-echo "cfg_dir='/etc/nagios/adagios'" > /etc/nagios/nagios.cfg
+setenforce 0
+sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config
 ```
 
+# Install nagios
+```
+sudo yum install nagios
+```
+
+# Setup as a non-root user
+
+## Create user for Adagios with sudo access and access to nagios content
+```
+useradd -G nagios,wheel adagios
+```
+## Become adagios user
+```
+su - adagios
+```
+
+## Install/activate virtualenv for Python
+```
+sudo yum install git python-pip python-virtualenv
+virtualenv adagios-virt
+source adagios-virt/bin/activate
+```
+
+## Install Django into virtualenv
+```
+pip install django==1.6
+pip install simplejson
+```
+
+# Pynag
+
+## Install
+```
+git clone git://github.com/pynag/pynag.git
+cd pynag
+sudo ./setup.py install
+```
+
+## Test Pynag
+```
+$ pynag list where object_type=service
+object_type          shortname            filename            
+--------------------------------------------------------------------------------
+service              None                 /etc/nagios/objects/templates.cfg
+service              None                 /etc/nagios/objects/templates.cfg
+service              localhost/PING       /etc/nagios/objects/localhost.cfg
+----------x objects matches search condition-----------------------------------
+```
+
+# Adagios
+## Download
+```
+cd
+git clone git://github.com/opinkerfi/adagios.git
+cd adagios/adagios
+```
+
+## Install
+```
+sudo cp -r etc/adagios /etc/adagios
+sudo chown -R nagios:nagios /etc/adagios
+sudo chmod g+w -R /etc/adagios
+sudo mkdir /var/lib/adagios
+chown nagios:nagios /var/lib/adagios
+sudo mkdir /etc/nagios/adagios
+# Add config directory to /etc/nagios/nagios.cfg
+sudo pynag config --set cfg_dir=/etc/nagios/adagios
+```
+
+## Give nagios group rw access to everything (using acl for inheritance)
+```
+sudo setfacl -R -m d:g:nagios:rwx /etc/nagios
+sudo setfacl -R -m g:nagios:rwx /etc/nagios
+```
+
+## Enable git version control for nagios
+```
+cd /etc/nagios
+git init
+git add .
+git commit -a -m "Initial commit"
+```
+
+## Run the server
+```
+cd ~/adagios/adagios
+./manage.py runserver
+```
+
+## Test connecting
+[http://localhost:8000]
+
+# Start nagios and httpd
+```
+service httpd restart
+service nagios restart
+```
+# Start Adagios
 Next restart your Nagios service and run the Django developement server
 ```
 python manage.py runserver host_ip_address:8000
 ```
+
+
+

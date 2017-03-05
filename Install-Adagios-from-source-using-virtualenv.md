@@ -41,7 +41,7 @@ pip install simplejson
 ```
 git clone git://github.com/pynag/pynag.git
 cd pynag
-sudo ./setup.py install
+pip install -e .
 ```
 
 ## Test Pynag
@@ -65,14 +65,17 @@ cd adagios/adagios
 
 ## Install
 ```
+pip install -e .
 sudo cp -r etc/adagios /etc/adagios
 sudo chown -R nagios:nagios /etc/adagios
 sudo chmod g+w -R /etc/adagios
-sudo mkdir /var/lib/adagios
-chown nagios:nagios /var/lib/adagios
+sudo mkdir -p /var/lib/adagios/userdata
+sudo chown nagios:nagios /var/lib/adagios
 sudo mkdir /etc/nagios/adagios
 # Add config directory to /etc/nagios/nagios.cfg
 sudo pynag config --set cfg_dir=/etc/nagios/adagios
+# Add broker module for mk-livestatus if not already configured
+sudo pynag config --append "broker_module=/usr/lib64/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
 ```
 
 ## Give nagios group rw access to everything (using acl for inheritance)
@@ -89,25 +92,19 @@ git add .
 git commit -a -m "Initial commit"
 ```
 
-## Run the server
-```
-cd ~/adagios/adagios
-./manage.py runserver
-```
-
-## Test connecting
-[http://localhost:8000]
-
-# Start nagios and httpd
+## Start nagios and httpd
 ```
 service httpd restart
 service nagios restart
 ```
-# Start Adagios
-Next restart your Nagios service and run the Django developement server
+
+## Start Adagios with Django developement server
 ```
+cd ~/adagios/adagios
+python manage.py runserver
+or
 python manage.py runserver host_ip_address:8000
 ```
 
-
-
+## Test connecting
+[http://localhost:8000]

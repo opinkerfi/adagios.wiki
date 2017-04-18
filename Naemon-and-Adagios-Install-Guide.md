@@ -12,8 +12,12 @@ rpm -ihv http://opensource.is/repo/ok-release.rpm
 rpm -Uvh https://labs.consol.de/repo/stable/rhel7/x86_64/labs-consol-stable.rhel7.noarch.rpm
 yum update -y ok-release
 
-# Redhat/Centos users need to install the epel repositories (fedora users skip this step)
+# Centos users need to install the epel repositories (fedora users skip this step)
 yum install -y epel-release
+# Redhat users:
+subscription-manager repos --enable=rhel-7-server-optional-rpms
+subscription-manager repos --enable=rhel-7-server-extras-rpms
+rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 
 # Install Naemon / Thruk
 yum install -y naemon
@@ -35,7 +39,8 @@ git add .
 git commit -a -m "Initial commit"
 
 # Fix permissions for naemon and pnp4nagios
-chown -R naemon:naemon /etc/naemon /etc/adagios /var/lib/adagios /var/lib/pnp4nagios /var/log/pnp4nagios /var/spool/pnp4nagios /etc/pnp4nagios/process_perfdata.cfg /var/log/okconfig
+chown -R naemon:naemon /etc/naemon /etc/adagios /var/lib/adagios /var/lib/pnp4nagios /var/spool/pnp4nagios /etc/pnp4nagios/process_perfdata.cfg 
+chown -R naemon /var/log/okconfig /var/log/pnp4nagios
 # ACL group permissions need g+rwx
 chmod g+rwx -R /etc/naemon /etc/adagios /var/lib/adagios /var/lib/pnp4nagios /var/log/pnp4nagios /var/spool/pnp4nagios /etc/pnp4nagios/process_perfdata.cfg /var/log/okconfig
 setfacl -R -m group:naemon:rwx -m d:group:naemon:rwx /etc/naemon/ /etc/adagios /var/lib/adagios /var/lib/pnp4nagios  /var/log/pnp4nagios /var/spool/pnp4nagios /etc/pnp4nagios/process_perfdata.cfg /var/log/okconfig

@@ -87,7 +87,7 @@ sed -i '
 
 # A list of strings representing the host/domain names that this Django site can
 # serve. This is a security measure to prevent HTTP Host header attacks
-echo 'ALLOWED_HOSTS = ['*']' >> /etc/adagios/adagios.conf
+echo "ALLOWED_HOSTS = ['*']" >> /etc/adagios/adagios.conf
 
 # Make naemon use nagios plugins, more people are doing it like that.
 sed -i 's|/usr/lib64/naemon/plugins|/usr/lib64/nagios/plugins|g' /etc/naemon/resource.cfg

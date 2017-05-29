@@ -124,12 +124,8 @@ pynag config --append cfg_dir=/etc/naemon/commands/
 htpasswd -c /etc/thruk/htpasswd thrukadmin
 
 # We need to restart both apache and naemon so new changes take effect
-systemctl enable naemon
-systemctl enable httpd
-systemctl enable npcd
-systemctl restart naemon
-systemctl restart httpd
-systemctl restart npcd
+systemctl enable naemon httpd npcd
+systemctl restart naemon httpd npcd
 
 # Allow connections through the firewall on port 80 and 443
 firewall-cmd --add-service=https --permanent

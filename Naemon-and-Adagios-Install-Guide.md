@@ -128,6 +128,9 @@ pynag config --append cfg_dir=/etc/naemon/commands/
 # Reset password for Thruk/Naemon admin user
 htpasswd -c /etc/thruk/htpasswd thrukadmin
 
+# Disable OMD thruk service
+systemctl disable thruk.service
+
 # We need to restart both apache and naemon so new changes take effect
 systemctl enable naemon httpd npcd
 systemctl restart naemon httpd npcd

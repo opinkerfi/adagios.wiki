@@ -141,7 +141,7 @@ firewall-cmd --reload
 yum install -y nagios-plugins-all
 
 # Install nagios plugins from Opin Kerfi (nagios-okplugin)
-yum install -y nagios-okplugin-*
+yum install -y nagios-okplugin-* --skip-broken
 ```
 
 # Done

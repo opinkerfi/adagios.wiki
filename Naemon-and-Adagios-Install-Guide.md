@@ -39,16 +39,13 @@ git add .
 git commit -a -m "Initial commit"
 
 # Fix permissions for naemon and pnp4nagios
-chown -R naemon:naemon /etc/naemon /etc/adagios /var/lib/adagios /var/lib/pnp4nagios /var/spool/pnp4nagios /etc/pnp4nagios/process_perfdata.cfg   /var/log/okconfig /var/log/pnp4nagios
+chgrp naemon /etc/pnp4nagios/process_perfdata.cfg
+chown naemon:naemon -R /etc/adagios
+chown naemon:naemon /var/lib/adagios /var/lib/pnp4nagios /var/spool/pnp4nagios
+chown -R naemon:root /var/log/okconfig /var/log/pnp4nagios
+setfacl -R -m group:naemon:rwx -m d:group:naemon:rwx 	/etc/naemon/ /etc/adagios /var/lib/adagios /var/lib/pnp4nagios /var/spool/pnp4nagios
+setfacl -R -m user:naemon:rwx -m d:user:naemon:rwx /var/log/okconfig /var/log/pnp4nagios
 
-# ACL group permissions need g+rwx
-chmod g+rwx -R /etc/naemon /etc/adagios /var/lib/adagios /var/lib/pnp4nagios  /var/spool/pnp4nagios /etc/pnp4nagios/process_perfdata.cfg 
-
-chmod g+rx -R /var/log/pnp4nagios /var/log/okconfig
-
-setfacl -R -m group:naemon:rwx -m d:group:naemon:rwx /etc/naemon/ /etc/adagios /var/lib/adagios /var/lib/pnp4nagios   /var/spool/pnp4nagios /etc/pnp4nagios/process_perfdata.cfg 
-
-setfacl -R -m group:naemon:rx -m d:group:naemon:rx /var/log/pnp4nagios /var/log/okconfig
 
 # Make sure nagios doesn't interfere
 mkdir /etc/nagios/disabled
@@ -66,7 +63,7 @@ sed -i '
 
 sed -i '
     s|/etc/nagios/nagios.cfg|/etc/naemon/naemon.cfg|g
-    s|nagios_url = "/nagios|nagios_url = "/naemon|g
+    s|nagios_url = "/nagios|nagios_url = "/thruk|g
     s|/etc/nagios/adagios/|/etc/naemon/adagios/|g
     s|/etc/init.d/nagios|/etc/init.d/naemon|g
     s|nagios_service = "nagios"|nagios_service = "naemon"|g

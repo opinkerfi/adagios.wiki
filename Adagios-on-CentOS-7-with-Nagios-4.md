@@ -125,6 +125,7 @@ usermod -G apache nagios
 ```
 
 ## We need to restart both apache and nagios so new changes take effect
+TODO: service command below fails with: Unit npcd.service failed to load: No such file or directory
 ```
 service nagios restart ; chkconfig nagios on
 service httpd restart ; chkconfig httpd on

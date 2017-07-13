@@ -16,12 +16,13 @@ apt-get install git apache2 libapache2-mod-wsgi python-django python-simplejson 
 
 Pynag package is only available on Debian Sid at the moment. For Debian Squeeze, Wheezy and Jessie, you need install pynag with pip. Install python-pip if needed : 
 ```bash
-apt-get install python-pip
+wget https://bootstrap.pypa.io/get-pip.py
+python get-pip.py
 ```
 
 And install pynag 
 ```bash
-pip install pynag
+pip install pynag==0.8.2
 ```
 Get latest bleeding-edge source from github:
 ```bash

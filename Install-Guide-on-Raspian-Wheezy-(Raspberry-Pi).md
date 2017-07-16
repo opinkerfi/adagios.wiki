@@ -54,7 +54,7 @@ Latest version of Django does not seem to work correctly so we explicitly instal
     python setup.py install
 
 **Install Python requirements**  
-First we install the build requirements if needed and then we install the python wheel and latest Paramiko which will take quire a while to complete
+First we install the build requirements if needed and then we install the python wheel and latest Paramiko which will take quite a while to complete
 
     apt-get -y install python-dev libffi-dev
     pip install setuptools wheel --upgrade 
@@ -121,7 +121,7 @@ The commit used for this guide was 155b9731383f55eca889c98d0cedbab1df30a87c
     EOT
     chmod 0440 /etc/sudoers.d/nagios-adagios
 
-*After restarting everything you can go to http://<server ip>/adagios to test if everything is working properly*
+*After restarting everything you can go to http://your server ip here/adagios to test if everything is working properly*
 
     service nagios3 restart
     service apache2 restart

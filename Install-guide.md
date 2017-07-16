@@ -168,3 +168,4 @@ Keep an eye our for the following, if you have non standard paths:
 - [[Install Adagios from source using virtualenv]]
 - [[Install from source on Fedora]]
 - [[Installing Adagios from source on Debian]]
+- [[Install Guide on Raspian Wheezy (Raspberry Pi)]]

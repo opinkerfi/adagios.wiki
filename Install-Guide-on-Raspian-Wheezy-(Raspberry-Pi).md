@@ -10,9 +10,28 @@ Select a password for the nagios user when prompted
 
     apt-get -y install nagios3 check-mk-livestatus
 
-(optional) **Install NRPE if you want it**
+(optional) **Install NRPE if you want it**  
+Changes by OpenSSL have made some problems for the nrpe client and servers. The NRPE team have made some changes to remedy it but it requires the newest version which afaik isn't on the system repos yet, so we must get it straight from the source.  
+https://github.com/NagiosEnterprises/nrpe/issues/113  
+Commit used 5a517649580f05533e47cdfb77167b2fb5e9e848
 
-    apt-get -y install nagios-nrpe-server nagios-nrpe-plugin
+    apt-get install -y automake autotools-dev libmcrypt4 m4  
+*if you are installing nrpe from source on clients we also need gcc libssl-dev make*
+    cd
+    git clone https://github.com/NagiosEnterprises/nrpe.git
+    cd nrpe/
+
+    autoconf
+    ./configure --enable-command-args
+    make all
+    make install-groups-users
+    make install
+    make install-config
+    make install-init
+    update-rc.d nrpe start 2 3 4 5 stop 0 1 6  
+
+the update-rc.d is for the raspian, you'd want *systemctl enable nrpe* or other commands on other systems
+
 
 **Install dependencies**
 

@@ -17,10 +17,10 @@ Commit used 5a517649580f05533e47cdfb77167b2fb5e9e848
 
     apt-get install -y automake autotools-dev libmcrypt4 m4  
 *if you are installing nrpe from source on clients we also need gcc libssl-dev make*
+
     cd
     git clone https://github.com/NagiosEnterprises/nrpe.git
     cd nrpe/
-
     autoconf
     ./configure --enable-command-args
     make all

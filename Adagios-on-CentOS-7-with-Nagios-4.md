@@ -5,10 +5,13 @@ This chapter shows how to install adagios on Centos 7 Server with Nagios and pnp
 ## CentOS 7 OS info.
 
 ```
-# uname -a
-Linux nagios01t 3.10.0-327.22.2.el7.x86_64 #1 SMP Thu Jun 23 17:05:11 UTC 2016 x86_64 x86_64 x86_64 GNU/Linux
-
+[root@nagios03t ~]# uname -a
+Linux nagios03t 3.10.0-514.26.2.el7.x86_64 #1 SMP Tue Jul 4 15:04:05 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
+[root@nagios03t ~]# cat /etc/redhat-release
+CentOS Linux release 7.3.1611 (Core)
+[root@nagios03t ~]#
 ```
+
 ## Install the opensource.is repositories
 
 ```
@@ -30,7 +33,6 @@ baseurl=http://opensource.is/repo/testing/rhel6/$basearch
 failovermethod=priority
 enabled=1
 gpgcheck=0
-
 ```
 ## Centos users need to install the epel repositories
 
@@ -39,6 +41,32 @@ yum install -y epel-release
 # We should see following two files.  
 /etc/yum.repos.d/epel.repo  
 /etc/yum.repos.d/epel-testing.repo
+
+```
+## Nagios Server is from fedora project EPEL. 
+As June of 2017, Nagios 4.3.2 is available on EPEL for CentOS.
+```
+[root@nagios03t ~]# rpm -qi nagios-4.3.2-5.el7.x86_64
+Name        : nagios
+Version     : 4.3.2
+Release     : 5.el7
+Architecture: x86_64
+Install Date: Fri 28 Jul 2017 09:47:21 AM EDT
+Group       : Applications/System
+Size        : 8504766
+License     : GPLv2
+Signature   : RSA/SHA256, Wed 28 Jun 2017 03:01:02 PM EDT, Key ID 6a2faea2352c64e5
+Source RPM  : nagios-4.3.2-5.el7.src.rpm
+Build Date  : Wed 28 Jun 2017 02:55:30 PM EDT
+Build Host  : buildvm-24.phx2.fedoraproject.org
+Relocations : (not relocatable)
+Packager    : Fedora Project
+Vendor      : Fedora Project
+URL         : https://www.nagios.org/projects/nagios-core/
+Summary     : Host/service/network monitoring program
+Description :
+<snipped>
+[root@nagios03t ~]#
 
 ```
 
@@ -52,6 +80,33 @@ setenforce 0
 ```
 yum --enablerepo=ok-testing install -y \
 git adagios okconfig acl python-setuptools 
+
+<snipped>
+Dependency Installed:
+  mod_wsgi.x86_64 0:3.4-12.el7_0
+  nagios-okplugin-apc.noarch 0:2.1.2-1.git.0.03f7389.el7.centos
+  nagios-okplugin-brocade.x86_64 0:0.0.5-1.git.0.09dcc39.el7.centos
+  nagios-okplugin-check_disks.noarch 0:1.0.7-1.git.0.f986b73.el7.centos
+  nagios-okplugin-check_time.x86_64 0:1.0.3-1.git.0.5f604b8.el7.centos
+  nagios-okplugin-mailblacklist.noarch 0:1.1-1.git.0.e9222eb.el7.centos
+  perl-Class-Accessor.noarch 0:0.34-12.el7
+  perl-Config-Tiny.noarch 0:2.14-7.el7
+  perl-Math-Calc-Units.noarch 0:1.07-9.el7
+  perl-Module-Implementation.noarch 0:0.06-6.el7
+  perl-Module-Runtime.noarch 0:0.013-4.el7
+  perl-Nagios-Plugin.noarch 0:0.36-7.el7
+  perl-Net-DNS.x86_64 0:0.72-6.el7
+  perl-Params-Validate.x86_64 0:1.08-4.el7
+  perl-Try-Tiny.noarch 0:0.12-2.el7
+  python-django.noarch 0:1.6.11.6-1.el7
+  python-django-bash-completion.noarch 0:1.6.11.6-1.el7
+  python2-ecdsa.noarch 0:0.13-4.el7
+  python2-paramiko.noarch 0:1.16.1-2.el7
+  python2-simplejson.x86_64 0:3.10.0-1.el7
+  winexe.x86_64 0:1.01-1.git.11.d48449a
+
+Complete!
+[root@nagios03t ~]#
 ```
 
 ## Check
@@ -70,7 +125,7 @@ Common okconfig commands:
   listtemplates List all available templates
   listhosts     List all hosts
   listhost      List a single host
-  init          Initilize nagios to use okconfig
+  init          Initialize nagios to use okconfig
   install       Install an agent on a remote server
   upgrade       Runs migration routines in case of okconfig upgrades
   verify        Verifies current okconfig installation

@@ -61,12 +61,12 @@ service              localhost/PING       /etc/nagios/objects/localhost.cfg
 ```
 cd
 git clone git://github.com/opinkerfi/adagios.git
-cd adagios/adagios
+cd adagios
 ```
 
 ## Install
 ```
-sudo cp -r etc/adagios /etc/adagios
+sudo cp -r adagios/etc/adagios /etc/adagios
 sudo chown -R nagios:nagios /etc/adagios
 sudo chmod g+w -R /etc/adagios
 sudo mkdir -p /var/lib/adagios/userdata

@@ -72,12 +72,6 @@ sudo chmod g+w -R /etc/adagios
 sudo mkdir -p /var/lib/adagios/userdata
 sudo chown nagios:nagios /var/lib/adagios
 sudo mkdir /etc/nagios/adagios
-# Add config directory to /etc/nagios/nagios.cfg
-sudo chown -R nagios:nagios /etc/nagios
-sudo pynag config --set cfg_dir=/etc/nagios/adagios
-# Add broker module for mk-livestatus if not already configured
-sudo pynag config --append "broker_module=/usr/lib64/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
-
 pip install -e .
 ```
 
@@ -85,6 +79,16 @@ pip install -e .
 ```
 sudo setfacl -R -m d:g:nagios:rwx /etc/nagios
 sudo setfacl -R -m g:nagios:rwx /etc/nagios
+sudo chown -R nagios:nagios /etc/nagios
+```
+
+## Add config directory to /etc/nagios/nagios.cfg
+```
+sudo pynag config --set cfg_dir=/etc/nagios/adagios
+```
+##  Add broker module for mk-livestatus if not already configured
+```
+sudo pynag config --append "broker_module=/usr/lib64/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
 ```
 
 ## Enable git version control for nagios
@@ -97,8 +101,8 @@ git commit -a -m "Initial commit"
 
 ## Start nagios and httpd
 ```
-service httpd restart
-service nagios restart
+sudo service httpd restart
+sudo service nagios restart
 ```
 
 ## Start Adagios with Django developement server

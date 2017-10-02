@@ -66,7 +66,6 @@ cd adagios/adagios
 
 ## Install
 ```
-pip install -e .
 sudo cp -r etc/adagios /etc/adagios
 sudo chown -R nagios:nagios /etc/adagios
 sudo chmod g+w -R /etc/adagios
@@ -74,9 +73,12 @@ sudo mkdir -p /var/lib/adagios/userdata
 sudo chown nagios:nagios /var/lib/adagios
 sudo mkdir /etc/nagios/adagios
 # Add config directory to /etc/nagios/nagios.cfg
+sudo chown -R nagios:nagios /etc/nagios
 sudo pynag config --set cfg_dir=/etc/nagios/adagios
 # Add broker module for mk-livestatus if not already configured
 sudo pynag config --append "broker_module=/usr/lib64/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
+
+pip install -e .
 ```
 
 ## Give nagios group rw access to everything (using acl for inheritance)

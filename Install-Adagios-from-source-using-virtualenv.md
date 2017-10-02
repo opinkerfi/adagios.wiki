@@ -88,7 +88,10 @@ sudo pynag config --set cfg_dir=/etc/nagios/adagios
 ```
 ##  Add broker module for mk-livestatus if not already configured
 ```
-sudo pynag config --append "broker_module=/usr/lib64/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
+# Nagios 3 with mk-livestatus module
+pynag config --append "broker_module=/usr/lib64/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
+# Nagios 4 with check-mk-livestatus
+pynag config --append "broker_module=/usr/lib64/check_mk/livestatus.o /var/spool/nagios/cmd/livestatus"
 ```
 
 ## Enable git version control for nagios

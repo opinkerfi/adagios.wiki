@@ -80,7 +80,7 @@ setenforce 0
 ## Install adagios and other needed packages
 ```
 yum --enablerepo=ok-testing install -y \
-git adagios okconfig acl python-setuptools 
+git adagios okconfig acl python-setuptools check-mk-livestatus
 
 <snipped>
 Dependency Installed:
@@ -111,9 +111,27 @@ Complete!
 ```
 
 ## Check
+* Become nagios user
 
 ```
-[me@nagios01t ~]$ okconfig
+sudo su - nagios
+cd /etc/nagios/server
+```
+* Verify okconfig 
+```
+okconfig verify
+-bash-4.2$ okconfig  verify
+Okconfig verification
+---------------------
+* destination_directory /etc/nagios/okconfig is writable                ...success
+* Main configuration file /etc/nagios/nagios.cfg is readable            ...success
+* template_directory /usr/share/okconfig/templates exists               ...success
+-bash-4.2$
+```
+* See list of okconfig sub-commands.
+
+```
+[me@nagios03t ~]$ okconfig
 Usage: okconfig <command> [arguments]
 
 Common okconfig commands:
@@ -140,12 +158,14 @@ Examples:
  okconfig addtemplate <host_name> --template oracle
 
 okconfig: error: No command specified
-[me@nagios01t ~]$
+[me@nagios03t ~]$
 
 ```
+
 ## Now all the packages have been installed, and we need to do a little bit of configuration before we start doing awesome monitoring. Lets make sure adagios can write to nagios configuration files, and that it is a valid git repo so we have audit trail
 
 ```
+sudo chown -R nagios:nagios /etc/nagios
 cd /etc/nagios/
 git init
 git config user.name "yourname"
@@ -157,20 +177,31 @@ git commit -m "Initial commit"
 ## Make sure nagios group will always have write access to the configuration files:
 
 ```
-chown -R nagios /etc/nagios/* /etc/nagios/.git
+chown -R nagios:nagios  /etc/nagios/* /etc/nagios/.git
 setfacl -R -m group:nagios:rwx /etc/nagios/
 setfacl -R -m d:group:nagios:rwx /etc/nagios/
 ```
 ## By default objects created by adagios will go to /etc/nagios/adagios so make sure that this directory exists and nagios.cfg contains a reference to this directory.
 ```
 mkdir -p /etc/nagios/adagios
-pynag config --append cfg_dir=/etc/nagios/adagios
+-bash-4.2$ mkdir -p /etc/nagios/adagios
+-bash-4.2$ pynag config --append cfg_dir=/etc/nagios/adagios
+/etc/nagios/nagios.cfg: set cfg_dir=/etc/nagios/adagios
+-bash-4.2$
+
 ```
+
 # The status view relies on broker modules livestatus and pnp4nagios, so lets configure nagios.cfg to use those
 
 ```
+-bash-4.2$ ls -l /usr/lib64/nagios/brokers/npcdmod.o
+-rw-r--r-- 1 root root 19712 Jun  8  2015 /usr/lib64/nagios/brokers/npcdmod.o
+-bash-4.2$ ls -l /etc/pnp4nagios/npcd.cfg
+-rw-r--r-- 1 root root 4134 Jun  8  2015 /etc/pnp4nagios/npcd.cfg
+-bash-4.2$
+
 pynag config --append "broker_module=/usr/lib64/nagios/brokers/npcdmod.o config_file=/etc/pnp4nagios/npcd.cfg"
-pynag config --append "broker_module=/usr/lib64/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
+pynag config --append "broker_module=/usr/lib64/check_mk/livestatus.o  /var/spool/nagios/cmd/livestatus"
 pynag config --set "process_performance_data=1"
 ```
 
@@ -183,9 +214,9 @@ usermod -G apache nagios
 ## We need to restart both apache and nagios so new changes take effect
 TODO: service command below fails with: Unit npcd.service failed to load: No such file or directory
 ```
-service nagios restart ; chkconfig nagios on
-service httpd restart ; chkconfig httpd on
-service npcd restart ; chkconfig npcd on
+service nagios restart &&  chkconfig nagios on
+service httpd restart && chkconfig httpd on
+service npcd restart &&  chkconfig npcd on
 ```
 ## We need to allow user nagios to restart nagios daemon
 
@@ -194,9 +225,21 @@ visudo
 ## add the following three lines to the end of the file
 
 ```
-cat << EOT > /etc/sudoers.d/nagios-adagios
+cat << EOT >> /etc/sudoers.d/adagios
 # Nagios daemon control on CentOS 7
-Defaults:nagios !requiretty
-nagios ALL = (root) NOPASSWD: /usr/bin/systemctl
+%nagios ALL = (root) NOPASSWD: /usr/bin/systemctl
 EOT
+```
+* After the adding
+
+```
+[root@ilclnagios03t ~]# cat /etc/sudoers.d/adagios
+Defaults:%nagios    !requiretty
+%nagios             ALL = (root) NOPASSWD: /etc/init.d/nagios
+%nagios             ALL = (root) NOPASSWD: /sbin/service nagios *
+%nagios             ALL = (root) NOPASSWD: /usr/sbin/nagios -v /etc/nagios/nagios.cfg
+# Nagios daemon control on CentOS 7
+%nagios ALL = (root) NOPASSWD: /usr/bin/systemctl
+[root@ilclnagios03t ~]#
+
 ```

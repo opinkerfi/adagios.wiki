@@ -4,12 +4,12 @@ This chapter shows how to install adagios on Centos 7 Server with Nagios and pnp
 
 ## CentOS 7 OS info.
 
-```
-[root@nagios03t ~]# uname -a
-Linux nagios03t 3.10.0-514.26.2.el7.x86_64 #1 SMP Tue Jul 4 15:04:05 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
-[root@nagios03t ~]# cat /etc/redhat-release
-CentOS Linux release 7.3.1611 (Core)
+```bash
+[root@nagios03t ~]# uname -a && cat /etc/redhat-release
+Linux nagios03t 3.10.0-693.2.2.el7.x86_64 #1 SMP Tue Sep 12 22:26:13 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux
+CentOS Linux release 7.4.1708 (Core)
 [root@nagios03t ~]#
+
 ```
 
 ## Install the opensource.is repositories

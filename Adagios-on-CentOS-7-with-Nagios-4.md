@@ -247,8 +247,16 @@ Defaults:%nagios    !requiretty
 ## Run the server
 
 ```
-cd ~/adagios/adagios
-./manage.py runserver
+# ?? cd ~/adagios/adagios
+[root@ilclnagios03t ~]# python /usr/lib/python2.7/site-packages/adagios/manage.py runserver
+Validating models...
+
+0 errors found
+October 04, 2017 - 11:17:59
+Django version 1.6.11.6, using settings 'adagios.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
 ```
 
 ## Test connecting

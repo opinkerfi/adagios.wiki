@@ -243,3 +243,25 @@ Defaults:%nagios    !requiretty
 [root@ilclnagios03t ~]#
 
 ```
+
+## Run the server
+
+```
+cd ~/adagios/adagios
+./manage.py runserver
+```
+
+## Test connecting
+
+[http://localhost:8000]
+
+## Adjust settings
+
+Go to Misc -> Settings Adjust "nagios url" appropriately, eg http://localhost/nagios
+
+## Start nagios and httpd
+
+```
+systemctl start  httpd start
+systemctl nagios start
+```

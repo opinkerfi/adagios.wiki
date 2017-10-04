@@ -1,8 +1,8 @@
 # Under construction, not ready yet.
 
-This chapter shows how to install adagios on Centos 7 Server with Nagios and pnp4nagios already installed.
+This chapter shows how to install adagios on Centos 7.4 Server with Nagios and pnp4nagios already installed.
 
-## CentOS 7 OS info.
+## CentOS 7.4 OS info.
 
 ```bash
 [root@nagios03t ~]# uname -a && cat /etc/redhat-release

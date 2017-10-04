@@ -243,12 +243,20 @@ Defaults:%nagios    !requiretty
 [root@ilclnagios03t ~]#
 
 ```
+## allow connection from all hosts
 
+```
+[root@nagios03t ~]# tail -2  /etc/adagios/adagios.conf
+#https://github.com/opinkerfi/adagios/issues/620
+ALLOWED_HOSTS = ['*']
+[root@nagios03t ~]#
+
+```
 ## Run the server
 
 ```
 # ?? cd ~/adagios/adagios
-[root@ilclnagios03t ~]# python /usr/lib/python2.7/site-packages/adagios/manage.py runserver
+[root@ilclnagios03t ~]# python /usr/lib/python2.7/site-packages/adagios/manage.py runserver 127.0.0.1:8000
 Validating models...
 
 0 errors found
@@ -262,6 +270,8 @@ Quit the server with CONTROL-C.
 ## Test connecting
 
 [http://localhost:8000]
+
+
 
 ## Adjust settings
 

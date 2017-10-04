@@ -10,7 +10,7 @@ CentOS Linux release 7.4.1708 (Core)
 
 ```
 
-#Install the opensource.is repositories
+# Install the opensource.is repositories
 
 ```
 rpm -ihv http://opensource.is/repo/ok-release.rpm
@@ -33,7 +33,7 @@ enabled=0
 gpgcheck=0
 
 ```
-# Centos users need to install the epel repositories
+# Install the epel repositories
 
 ```
 yum install -y epel-release
@@ -69,13 +69,23 @@ Description :
 
 ```
 
-# If you don't know how to configure SElinux, put it in permissive mode:
+# Disable selinux and firewalld
+If you don't know how to configure SElinux, put it in permissive mode:
 ```
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux
 setenforce 0
+systemctl stop firewalld && systemctl disable firewalld
+
+```
+# Package Installation
+
+## Install Nagios
+
+```
+yum install -y nagios check-mk-livestatus
 ```
 
-# Install adagios and other needed packages
+## Install adagios 1.6.3 from ok-testing repo. 
 ```
 yum --enablerepo=ok-testing install -y \
 git adagios okconfig acl python-setuptools check-mk-livestatus
@@ -161,7 +171,9 @@ okconfig: error: No command specified
 
 ```
 
-## Now all the packages have been installed, and we need to do a little bit of configuration before we start doing awesome monitoring. Lets make sure adagios can write to nagios configuration files, and that it is a valid git repo so we have audit trail
+## GIT repo init.
+
+Now all the packages have been installed, and we need to do a little bit of configuration before we start doing awesome monitoring. Lets make sure adagios can write to nagios configuration files, and that it is a valid git repo so we have audit trail
 
 ```
 sudo chown -R nagios:nagios /etc/nagios
@@ -189,8 +201,9 @@ mkdir -p /etc/nagios/adagios
 -bash-4.2$
 
 ```
+# nagios.cfg configuration
 
-# The status view relies on broker modules livestatus and pnp4nagios, so lets configure nagios.cfg to use those
+The status view relies on broker modules livestatus and pnp4nagios, so lets configure nagios.cfg to use those
 
 ```
 -bash-4.2$ ls -l /usr/lib64/nagios/brokers/npcdmod.o

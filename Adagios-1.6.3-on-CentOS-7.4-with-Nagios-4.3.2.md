@@ -1,8 +1,6 @@
-# Under construction, not ready yet.
-
 This chapter shows how to install adagios on Centos 7.4 Server with Nagios and pnp4nagios already installed.
 
-## CentOS 7.4 OS info.
+# CentOS 7.4 OS info.
 
 ```bash
 [root@nagios03t ~]# uname -a && cat /etc/redhat-release
@@ -12,7 +10,7 @@ CentOS Linux release 7.4.1708 (Core)
 
 ```
 
-## Install the opensource.is repositories
+#Install the opensource.is repositories
 
 ```
 rpm -ihv http://opensource.is/repo/ok-release.rpm
@@ -35,7 +33,7 @@ enabled=0
 gpgcheck=0
 
 ```
-## Centos users need to install the epel repositories
+# Centos users need to install the epel repositories
 
 ```
 yum install -y epel-release
@@ -44,7 +42,7 @@ yum install -y epel-release
 /etc/yum.repos.d/epel-testing.repo
 
 ```
-## Nagios Server is from fedora project EPEL. 
+# Nagios Server rpm is from fedora project EPEL. 
 As June of 2017, Nagios 4.3.2 is available on EPEL for CentOS.
 ```
 [root@nagios03t ~]# rpm -qi nagios-4.3.2-5.el7.x86_64
@@ -77,7 +75,7 @@ sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/sysconfig/selinux
 setenforce 0
 ```
 
-## Install adagios and other needed packages
+# Install adagios and other needed packages
 ```
 yum --enablerepo=ok-testing install -y \
 git adagios okconfig acl python-setuptools check-mk-livestatus
@@ -110,7 +108,7 @@ Complete!
 [root@nagios03t ~]#
 ```
 
-## Check
+# Check
 * Become nagios user
 
 ```
@@ -128,7 +126,8 @@ Okconfig verification
 * template_directory /usr/share/okconfig/templates exists               ...success
 -bash-4.2$
 ```
-* See list of okconfig sub-commands.
+
+##  See list of okconfig sub-commands.
 
 ```
 [me@nagios03t ~]$ okconfig

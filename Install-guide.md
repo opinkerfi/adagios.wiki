@@ -24,14 +24,21 @@ https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
 
 ## Installing on redhat based systems - RHEL7
 ```
-yum update -y
-yum install -y epel-release
-yum clean all
+# If you don't know how to configure SElinux, put it in permissive mode:
+sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/selinux/config
+setenforce 0
 
-# Add repos
-rpm -Uvh "https://labs.consol.de/repo/stable/rhel7/i386/labs-consol-stable.rhel7.noarch.rpm"
+# First install the opensource.is and consol labs repositories
 rpm -ihv http://opensource.is/repo/ok-release.rpm
+rpm -Uvh https://labs.consol.de/repo/stable/rhel7/x86_64/labs-consol-stable.rhel7.noarch.rpm
 yum update -y ok-release
+
+# Centos users need to install the epel repositories (fedora users skip this step)
+yum install -y epel-release
+# Redhat users:
+subscription-manager repos --enable=rhel-7-server-optional-rpms
+subscription-manager repos --enable=rhel-7-server-extras-rpms
+rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 
 #
 # Install Deps          

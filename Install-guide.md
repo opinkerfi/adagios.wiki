@@ -19,9 +19,6 @@ If you want to try out Adagios we have 2 docker images available for testing. Fe
   - [Source repository](https://github.com/opinkerfi/docker-adagios-git/)
   - ```docker pull opinkerfi/adagios-git```
 
-## Installing Adagios running on Naemon on RHEL 7 or CentOS 7
-https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
-
 ## Installing on redhat based systems - RHEL7
 ```
 # If you don't know how to configure SElinux, put it in permissive mode:
@@ -132,6 +129,9 @@ systemctl restart nagios; systemctl enable nagios
 systemctl restart npcd; systemctl enable npcd
 systemctl restart httpd; systemctl enable httpd
 ```
+
+## Installing Adagios running on Naemon on RHEL 7 or CentOS 7
+https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
 
 ## Installing on redhat based systems - RHEL6
 This chapter shows how to install nagios and adagios from scratch on redhat, centos or fedora based machines.

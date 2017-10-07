@@ -53,11 +53,6 @@ yum install -y nagios nagios-plugins-all
 yum install -y check-mk-livestatus
 
 #
-# Install Thruk         
-#
-yum install -y thruk
-
-#
 # Install Adagios and OKconfig 
 #
 yum --enablerepo=ok-testing install -y adagios okconfig pynag
@@ -113,6 +108,11 @@ pynag config --set 'host_perfdata_file_processing_command=process-host-perfdata-
 # Add process perfdata commands
 pynag add command command_name=process-service-perfdata-file command_line='/bin/mv /var/log/pnp4nagios/service-perfdata /var/spool/pnp4nagios/service-perfdata.$TIMET$'
 pynag add command command_name=process-host-perfdata-file command_line='/bin/mv /var/log/pnp4nagios/host-perfdata /var/spool/pnp4nagios/host-perfdata.$TIMET$'
+
+#
+# Optional - Install Thruk         
+#
+yum install -y thruk
 
 #
 # Clean up

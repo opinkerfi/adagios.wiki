@@ -19,7 +19,8 @@ If you want to try out Adagios we have 2 docker images available for testing. Fe
   - [Source repository](https://github.com/opinkerfi/docker-adagios-git/)
   - ```docker pull opinkerfi/adagios-git```
 
-## Installing on redhat based systems - RHEL7
+Install Adagios and Nagios 4 on redhat based systems - RHEL7
+=========
 ```
 # If you don't know how to configure SElinux, put it in permissive mode:
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/selinux/config
@@ -40,7 +41,7 @@ rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 #
 # Install Deps          
 #
-yum install -y git acl libstdc++-static python-setuptools pynag
+yum install -y git acl libstdc++-static python-setuptools
 
 #
 # Install Nagios 4

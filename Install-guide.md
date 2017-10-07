@@ -4,9 +4,6 @@ The documentation assumes you want to use nagios as a monitoring engine. Adagios
 
 If you find any errors in these docs, please be so kind to either update the wiki or file an issue in the issue tracker.
 
-#### Installing Naemon and Adagios on RHEL 7 or CentOS 7
-https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
-
 Install Adagios and Naemon with Docker
 =========
 
@@ -22,7 +19,112 @@ If you want to try out Adagios we have 2 docker images available for testing. Fe
   - [Source repository](https://github.com/opinkerfi/docker-adagios-git/)
   - ```docker pull opinkerfi/adagios-git```
 
-#### The instructions below do not work properly for RHEL 7 or CentOS 7:
+## Installing Adagios running on Naemon on RHEL 7 or CentOS 7
+https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
+
+## Installing on redhat based systems - RHEL7
+```
+yum update -y
+yum install -y epel-release
+yum clean all
+
+# Add repos
+rpm -Uvh "https://labs.consol.de/repo/stable/rhel7/i386/labs-consol-stable.rhel7.noarch.rpm"
+rpm -ihv http://opensource.is/repo/ok-release.rpm
+yum update -y ok-release
+
+#
+# Install Deps          
+#
+yum install -y git acl libstdc++-static python-setuptools pynag
+
+#
+# Install Nagios 4
+#
+yum install -y nagios nagios-plugins-all
+
+#
+# Install Livestatus    
+#
+yum install -y check-mk-livestatus
+
+#
+# Install Thruk         
+#
+yum install -y thruk
+
+#
+# Install Adagios and OKconfig 
+#
+yum --enablerepo=ok-testing install -y adagios okconfig pynag
+
+#
+# Configure Adagios     
+#
+
+# Lets make sure adagios can write to nagios configuration files, and that
+# it is a valid git repo so we have audit trail
+cd /etc/nagios/
+git init
+git config user.name "yourname"
+git config user.email "yourname@yourdomain.com"
+git add *
+git commit -m "Initial commit"
+
+# By default objects created by adagios will go to /etc/nagios/adagios so make sure that this directory exists and nagios.cfg contains a reference to this directory.
+mkdir -p /etc/nagios/adagios
+pynag config --append cfg_dir=/etc/nagios/adagios
+pynag config --append cfg_dir=/etc/nagios/commands
+
+# Make sure nagios group will always have write access to the configuration files:
+chown -R nagios:nagios /etc/nagios/* /etc/nagios/.git
+
+# Add check_mk livestatus broker module to nagios config
+pynag config --append "broker_module=/usr/lib64/check_mk/livestatus.o /var/spool/nagios/cmd/livestatus"
+
+echo "ALLOWED_HOSTS = ['*']" >> /etc/adagios/adagios.conf
+
+#
+# Configure PNP4Nagios  
+#
+pynag config --set "process_performance_data=1"
+
+# Add nagios to apache group so it has permissions to pnp4nagios's session files
+usermod -G apache nagios
+
+# service performance data
+pynag config --set 'service_perfdata_file=/var/log/pnp4nagios/service-perfdata'
+pynag config --set 'service_perfdata_file_template=DATATYPE::SERVICEPERFDATA\tTIMET::$TIMET$\tHOSTNAME::$HOSTNAME$\tSERVICEDESC::$SERVICEDESC$\tSERVICEPERFDATA::$SERVICEPERFDATA$\tSERVICECHECKCOMMAND::$SERVICECHECKCOMMAND$\tHOSTSTATE::$HOSTSTATE$\tHOSTSTATETYPE::$HOSTSTATETYPE$\tSERVICESTATE::$SERVICESTATE$\tSERVICESTATETYPE::$SERVICESTATETYPE$'
+pynag config --set 'service_perfdata_file_mode=a'
+pynag config --set 'service_perfdata_file_processing_interval=15'
+pynag config --set 'service_perfdata_file_processing_command=process-service-perfdata-file'
+
+# host performance data
+pynag config --set 'host_perfdata_file=/var/lib/naemon/host-perfdata'
+pynag config --set 'host_perfdata_file_template=DATATYPE::HOSTPERFDATA\tTIMET::$TIMET$\tHOSTNAME::$HOSTNAME$\tHOSTPERFDATA::$HOSTPERFDATA$\tHOSTCHECKCOMMAND::$HOSTCHECKCOMMAND$\tHOSTSTATE::$HOSTSTATE$\tHOSTSTATETYPE::$HOSTSTATETYPE$'
+pynag config --set 'host_perfdata_file_mode=a'
+pynag config --set 'host_perfdata_file_processing_interval=15'
+pynag config --set 'host_perfdata_file_processing_command=process-host-perfdata-file'
+
+# Add process perfdata commands
+pynag add command command_name=process-service-perfdata-file command_line='/bin/mv /var/log/pnp4nagios/service-perfdata /var/spool/pnp4nagios/service-perfdata.$TIMET$'
+pynag add command command_name=process-host-perfdata-file command_line='/bin/mv /var/log/pnp4nagios/host-perfdata /var/spool/pnp4nagios/host-perfdata.$TIMET$'
+
+#
+# Clean up
+#
+
+# Disable check_mk templates
+mkdir -p /etc/nagios/disabled
+mv /etc/nagios/conf.d/check_mk_templates.cfg /etc/nagios/disabled
+
+#
+# Enable and start services 
+#
+systemctl restart nagios; systemctl enable nagios
+systemctl restart npcd; systemctl enable npcd
+systemctl restart httpd; systemctl enable httpd
+```
 
 ## Installing on redhat based systems - RHEL6
 This chapter shows how to install nagios and adagios from scratch on redhat, centos or fedora based machines.

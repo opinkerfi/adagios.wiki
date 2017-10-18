@@ -114,6 +114,8 @@ pynag add command command_name=process-host-perfdata-file command_line='/bin/mv 
 # Optional - Install Thruk         
 #
 yum install -y thruk
+# Disable OMD thruk service
+systemctl disable thruk.service
 
 #
 # Clean up
@@ -122,6 +124,13 @@ yum install -y thruk
 # Disable check_mk templates
 mkdir -p /etc/nagios/disabled
 mv /etc/nagios/conf.d/check_mk_templates.cfg /etc/nagios/disabled
+
+#
+# Configure firewall
+#
+firewall-cmd --add-service=https --permanent
+firewall-cmd --add-service=http --permanent
+firewall-cmd --reload
 
 #
 # Enable and start services 

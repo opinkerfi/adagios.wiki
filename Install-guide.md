@@ -100,7 +100,7 @@ pynag config --set 'service_perfdata_file_processing_interval=15'
 pynag config --set 'service_perfdata_file_processing_command=process-service-perfdata-file'
 
 # host performance data
-pynag config --set 'host_perfdata_file=/var/lib/naemon/host-perfdata'
+pynag config --set 'host_perfdata_file=/var/log/pnp4nagios/host-perfdata'
 pynag config --set 'host_perfdata_file_template=DATATYPE::HOSTPERFDATA\tTIMET::$TIMET$\tHOSTNAME::$HOSTNAME$\tHOSTPERFDATA::$HOSTPERFDATA$\tHOSTCHECKCOMMAND::$HOSTCHECKCOMMAND$\tHOSTSTATE::$HOSTSTATE$\tHOSTSTATETYPE::$HOSTSTATETYPE$'
 pynag config --set 'host_perfdata_file_mode=a'
 pynag config --set 'host_perfdata_file_processing_interval=15'

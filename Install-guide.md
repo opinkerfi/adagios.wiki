@@ -117,6 +117,10 @@ yum install -y thruk
 # Disable OMD thruk service
 systemctl disable thruk.service
 
+# Set password
+#
+htpasswd /etc/nagios/passwd <username>
+
 #
 # Clean up
 #

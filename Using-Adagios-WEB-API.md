@@ -20,8 +20,16 @@ In general the following quirks apply
 # Exploring the available REST modules and their GET/POST actions
 
 1. Browse to "/adagios/rest"
+
+[[https://github.com/opinkerfi/adagios/blob/master/documentation/assets/adagios_rest.jpg|alt=Adagios Rest page]]
+
 2. Choose one of the loaded REST modules f.ex. pynag
+
+[[https://github.com/opinkerfi/adagios/blob/master/documentation/assets/adagios_rest_pynag.jpg|alt=Adagios Rest Page for pynag]]
+
 3. Choose one operation to test f.ex. dnslookup
+
+[[https://github.com/opinkerfi/adagios/blob/master/documentation/assets/adagios_rest_dnslookup.jpg|alt=Adagios Rest API dnslookup]]
 
 # Example using python
 

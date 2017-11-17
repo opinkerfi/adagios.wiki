@@ -2,9 +2,9 @@ Adagios has a number of "rest style" web interfaces that are designed to make it
 
 To browse what it available open up the following urls in browser:
 
-* /adagios/rest/okconfig - wrapper around okconfig api
-* /adagios/rest/pynag - useful methods for viewing and editing configuration files
-* /adagios/rest/status - Good for interactive with status interface and sending commands to nagios
+* **/adagios/rest/okconfig** - wrapper around okconfig api
+* **/adagios/rest/pynag** - useful methods for viewing and editing configuration files
+* **/adagios/rest/status** - Good for interactive with status interface and sending commands to nagios
 
 Formats supported include:
 
@@ -17,6 +17,11 @@ In general the following quirks apply
 * Access variables by using HTTP GET without querystrings
 * Access python methods by using HTTP POST and parameters as querystrings
 
+# Exploring the available REST modules and their GET/POST actions
+
+1. Browse to "/adagios/rest"
+2. Choose one of the loaded REST modules f.ex. pynag
+3. Choose one operation to test f.ex. dnslookup
 
 # Example using python
 

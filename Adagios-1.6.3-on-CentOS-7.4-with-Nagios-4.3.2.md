@@ -227,11 +227,11 @@ pynag config --set "process_performance_data=1"
 usermod -G apache nagios
 ```
 
-## We need to restart both apache and nagios so new changes take effect
-TODO: service command below fails with: Unit npcd.service failed to load: No such file or directory
+## We need to restart npcd, both apache and nagios so new changes take effect
+
 ```
-service nagios restart &&  chkconfig nagios on
-service httpd restart && chkconfig httpd on
+sudo systemctl restart nagios  &&  sudo systemctl enable nagios
+sudo systemctl restart httpd && sudo systemctl enable httpd
 service npcd restart &&  chkconfig npcd on
 ```
 ## We need to allow user nagios to restart nagios daemon
@@ -239,7 +239,7 @@ service npcd restart &&  chkconfig npcd on
 visudo 
 
 ## add the following three lines to the end of the file
-
+q!
 ```
 cat << EOT >> /etc/sudoers.d/adagios
 # Nagios daemon control on CentOS 7
@@ -262,6 +262,11 @@ Defaults:%nagios    !requiretty
 ## allow connection from all hosts
 
 ```
+cat << EOT >> /etc/adagios/adagios.conf
+#https://github.com/opinkerfi/adagios/issues/620
+ALLOWED_HOSTS = ['*']
+EOT
+
 [root@nagios03t ~]# tail -2  /etc/adagios/adagios.conf
 #https://github.com/opinkerfi/adagios/issues/620
 ALLOWED_HOSTS = ['*']
@@ -299,3 +304,6 @@ Go to Misc -> Settings Adjust "nagios url" appropriately, eg http://localhost/na
 systemctl start  httpd start
 systemctl nagios start
 ```
+## adagio in action
+
+* configure screenshot

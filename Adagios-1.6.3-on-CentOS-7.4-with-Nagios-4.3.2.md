@@ -44,28 +44,33 @@ yum install -y epel-release
 # Nagios Server rpm is from fedora project EPEL. 
 As June of 2017, Nagios 4.3.2 is available on EPEL for CentOS.
 ```
-[root@nagios03t ~]# rpm -qi nagios-4.3.2-5.el7.x86_64
+[root@nagios01 ~]# rpm -qi nagios-4.3.4-3.el7.x86_64
 Name        : nagios
-Version     : 4.3.2
-Release     : 5.el7
+Version     : 4.3.4
+Release     : 3.el7
 Architecture: x86_64
-Install Date: Fri 28 Jul 2017 09:47:21 AM EDT
+Install Date: Wed 13 Dec 2017 02:36:49 PM CST
 Group       : Applications/System
-Size        : 8504766
+Size        : 9950932
 License     : GPLv2
-Signature   : RSA/SHA256, Wed 28 Jun 2017 03:01:02 PM EDT, Key ID 6a2faea2352c64e5
-Source RPM  : nagios-4.3.2-5.el7.src.rpm
-Build Date  : Wed 28 Jun 2017 02:55:30 PM EDT
-Build Host  : buildvm-24.phx2.fedoraproject.org
+Signature   : RSA/SHA256, Mon 02 Oct 2017 02:11:26 PM CDT, Key ID 6a2faea2352c64e5
+Source RPM  : nagios-4.3.4-3.el7.src.rpm
+Build Date  : Tue 19 Sep 2017 08:13:06 PM CDT
+Build Host  : buildvm-13.phx2.fedoraproject.org
 Relocations : (not relocatable)
 Packager    : Fedora Project
 Vendor      : Fedora Project
 URL         : https://www.nagios.org/projects/nagios-core/
 Summary     : Host/service/network monitoring program
 Description :
+Nagios is a program that will monitor hosts and services on your
+network.  It has the ability to send email or page alerts when a
+problem arises and when a problem is resolved.  Nagios is written
+in C and is designed to run under Linux (and some other *NIX
+variants) as a background process, intermittently running checks
+on various services that you specify.
 <snipped>
-[root@nagios03t ~]#
-
+[root@nagios01 ~]#
 ```
 
 # Disable selinux and firewalld

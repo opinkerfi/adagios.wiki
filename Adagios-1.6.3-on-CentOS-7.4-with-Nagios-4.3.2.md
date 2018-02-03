@@ -9,7 +9,7 @@ CentOS Linux release 7.4.1708 (Core)
 [root@nagios01 ~]#
 ```
 
-# Install the opensource.is repositories
+# Install the **opensource.is** repository
 
 ```
 rpm -ihv http://opensource.is/repo/ok-release.rpm

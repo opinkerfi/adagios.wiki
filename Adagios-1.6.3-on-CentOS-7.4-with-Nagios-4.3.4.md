@@ -276,7 +276,10 @@ ALLOWED_HOSTS = ['*']
 ## Run the server
 
 ```
-# ?? cd ~/adagios/adagios
+# shell command
+host="127.0.0.1"
+python /usr/lib/python2.7/site-packages/adagios/manage.py runserver ${host} :8000
+# log
 [root@ilclnagios03t ~]# python /usr/lib/python2.7/site-packages/adagios/manage.py runserver 127.0.0.1:8000
 Validating models...
 

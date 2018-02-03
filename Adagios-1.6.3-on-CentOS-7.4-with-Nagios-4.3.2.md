@@ -127,7 +127,7 @@ Complete!
 
 ```
 sudo su - nagios
-cd /etc/nagios/server
+cd /etc/nagios/servers
 ```
 * Verify okconfig 
 ```

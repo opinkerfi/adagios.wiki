@@ -412,10 +412,10 @@ systemctl stop firewalld && systemctl disable firewalld
 ```
 # Package Installation
 
-## Install Nagios
+## Remove existing adagios 
 
 ```
-yum install -y nagios check-mk-livestatus
+sudo rpm -e okconfig adagios pynag-examples pynag
 ```
 
 ## Install adagios 1.6.3 from ok-testing repo. 

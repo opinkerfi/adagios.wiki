@@ -69,7 +69,7 @@ total 60
 # chkconfig: 345 99 01
 # description: Nagios network monitor
 # processname: nagios
-# pidfile: /var/nagios/nagios.pid
+# pidfile: /var/run/nagios/nagios.pid
 # File : nagios
 #
 # Author : Jorge Sanchez Aymar (jsanchez@lanchile.cl)
@@ -115,7 +115,7 @@ NagiosStatusFile=${prefix}/var/status.dat
 NagiosLockDir=/usr/local/nagiosxi/var/subsys
 #NagiosLockDir=/var/lock/subsys
 #
-NagiosRunFile=/var/nagios/nagios.pid
+NagiosRunFile=/var/run/nagios/nagios.pid
 NagiosRetentionFile=/var/log/nagios/retention.dat
 NagiosCommandFile=/var/spool/nagios/cmd/nagios.cmd
 NagiosVarDir=/var/nagios

@@ -1,4 +1,4 @@
-This chapter shows how to install adagios on Centos 7.4 Server with Nagios and pnp4nagios already installed.
+This chapter shows how to install adagios on Centos 7.4 Server(nagios01.test.lan/192.168.1.31) with Nagios 4.3.4 and pnp4nagios already installed.
 
 # CentOS 7.4 OS info.
 

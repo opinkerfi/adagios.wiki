@@ -448,7 +448,7 @@ Dependency Installed:
   winexe.x86_64 0:1.01-1.git.11.d48449a
 
 Complete!
-[root@nagios03t ~]#
+[root@nagios01 ~]#
 ```
 
 # Check
@@ -528,11 +528,7 @@ setfacl -R -m d:group:nagios:rwx /etc/nagios/
 ## By default objects created by adagios will go to /etc/nagios/adagios so make sure that this directory exists and nagios.cfg contains a reference to this directory.
 ```
 mkdir -p /etc/nagios/adagios
--bash-4.2$ mkdir -p /etc/nagios/adagios
--bash-4.2$ pynag config --append cfg_dir=/etc/nagios/adagios
-/etc/nagios/nagios.cfg: set cfg_dir=/etc/nagios/adagios
--bash-4.2$
-
+pynag config --append cfg_dir=/etc/nagios/adagios
 ```
 # nagios.cfg configuration
 
@@ -553,7 +549,8 @@ pynag config --set "process_performance_data=1"
 ## Add nagios to apache group so it has permissions to pnp4nagios's session files
 
 ```
-usermod -G apache nagios
+# As nagios user with sudo privilege.
+sudo usermod -G apache nagios
 ```
 
 ## We need to restart npcd, both apache and nagios so new changes take effect
@@ -567,14 +564,14 @@ service npcd restart &&  chkconfig npcd on
 
 * Add the following three lines to the end of the file
 ```
+# sudo as root from nagios
 cat << EOT >> /etc/sudoers.d/adagios
 # Nagios daemon control on CentOS 7
 %nagios ALL = (root) NOPASSWD: /usr/bin/systemctl
 EOT
 ```
 
-* After the adding
-
+* See result from above command. 
 ```
 [root@ilclnagios03t ~]# cat /etc/sudoers.d/adagios
 Defaults:%nagios    !requiretty
@@ -594,11 +591,20 @@ cat << EOT >> /etc/adagios/adagios.conf
 ALLOWED_HOSTS = ['*']
 EOT
 
+# checking. 
 [root@nagios03t ~]# tail -2  /etc/adagios/adagios.conf
 #https://github.com/opinkerfi/adagios/issues/620
 ALLOWED_HOSTS = ['*']
 [root@nagios03t ~]#
 
+```
+
+## make sure livestatus is running
+
+* unixcat
+
+```
+ echo 'GET hosts' | unixcat /var/spool/nagios/cmd/livestatus
 ```
 ## Running Adagios.
 
@@ -607,7 +613,7 @@ ALLOWED_HOSTS = ['*']
 ```
 # shell command
 host="127.0.0.1"
-python /usr/lib/python2.7/site-packages/adagios/manage.py runserver ${host} :8000
+python /usr/lib/python2.7/site-packages/adagios/manage.py runserver ${host}:8000
 # log
 [root@ilclnagios03t ~]# python /usr/lib/python2.7/site-packages/adagios/manage.py runserver 127.0.0.1:8000
 Validating models...

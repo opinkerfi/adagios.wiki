@@ -2,9 +2,9 @@ Adagios has a number of "rest style" web interfaces that are designed to make it
 
 To browse what it available open up the following urls in browser:
 
-* **/adagios/rest/okconfig** - wrapper around okconfig api
-* **/adagios/rest/pynag** - useful methods for viewing and editing configuration files
-* **/adagios/rest/status** - Good for interactive with status interface and sending commands to nagios
+* **/rest/okconfig** - wrapper around okconfig api
+* **/rest/pynag** - useful methods for viewing and editing configuration files
+* **/rest/status** - Good for interactive with status interface and sending commands to nagios
 
 Formats supported include:
 
@@ -19,7 +19,7 @@ In general the following quirks apply
 
 # Exploring the available REST modules and their GET/POST actions
 
-1. Browse to "/adagios/rest"
+1. Browse to "/rest"
 
 [[https://github.com/opinkerfi/adagios/blob/master/documentation/assets/adagios_rest.jpg|alt=Adagios Rest page]]
 
@@ -38,7 +38,7 @@ Print all hosts:
 import requests
 import json
 
-url = "http://localhost/adagios/rest/pynag/json/get_objects?object_type=host"
+url = "http://localhost:8000/rest/pynag/json/get_objects?object_type=host"
 
 result = requests.get(url)
 json_data = result.content
@@ -51,9 +51,9 @@ for i in hosts:
 # Example using javascript
 The web api includes a javascript library that can be used as such:
 
-* /adagios/rest/status.js
-* /adagios/rest/pynag.js
-* /adagios/rest/okconfig.js
+* /rest/status.js
+* /rest/pynag.js
+* /rest/okconfig.js
 
 
 Example code:
@@ -84,6 +84,6 @@ The only caveat is that functions should return data that is more or less serial
 
 Files to edit are as follows:
 
-* /adagios/rest/pynag: ./adagios/misc/helpers.py
-* /adagios/rest/okconfig: init.py in okconfig
-* /adagios/rest/status: ./adagios/status/rest.py
+* /rest/pynag: ./adagios/misc/helpers.py
+* /rest/okconfig: init.py in okconfig
+* /rest/status: ./adagios/status/rest.py

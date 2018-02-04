@@ -33,6 +33,37 @@ In general the following quirks apply
 
 # Example using python
 
+## pynag REST API
+* dnslookup:
+  * python code
+
+  ```
+  #! /usr/bin/python
+  import requests
+  import json
+  
+  url = "http://192.168.1.31:8000/rest/pynag/json/dnslookup?host_name=gateway.test.lan"
+  
+  result = requests.get(url)
+  json_data = result.content
+  print json_data
+  ```
+
+  * output:
+
+```
+[root@nagios01 ~]# ./dnslookup.py
+{
+    "addresslist": [
+        "192.168.1.1"
+    ],
+    "aliaslist": [],
+    "host": "gateway.test.lan"
+}
+[root@nagios01 ~]#
+
+```
+
 * Print all hosts:
 ```
 import requests

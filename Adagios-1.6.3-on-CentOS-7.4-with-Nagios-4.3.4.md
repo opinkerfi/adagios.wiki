@@ -42,7 +42,7 @@ yum install -y epel-release
 
 ```
 # Nagios Server rpm is from fedora project EPEL. 
-As June of 2017, Nagios 4.3.2 is available on EPEL for CentOS.
+As of 02/02/2018, Nagios 4.3.4 is available on EPEL for CentOS.
 ```
 [root@nagios01 ~]# rpm -qi nagios-4.3.4-3.el7.x86_64
 Name        : nagios

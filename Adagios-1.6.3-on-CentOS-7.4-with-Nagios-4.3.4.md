@@ -41,7 +41,7 @@ gpgcheck=0
 ```
 # nagios checking
 
-## make sure /etc/init.d/nagios {stop|start|status|reload} works by adding following nagios sysvinit file.
+* Make sure /etc/init.d/nagios {stop|start|status|reload} works by adding following nagios sysvinit file.
 
 adagios 1.6.3 still expect /etc/init.d/nagios to control nagios 4.3.4 on centos 7.
 

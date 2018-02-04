@@ -1,63 +1,89 @@
 Docker is a convenient way to start up and test a clean instance of adagios for testing purposes.
 
-If you are looking to simply try out the look and feel of the latest stable version of adagios, the [live demo](http://demo.adagios.org) might be more suited for you.
-
-
 ```
 # To start up the latest stable version of adagios:
 docker run -i -t palli/adagios-latest-stable
 
 # Or the same, with the latest testing version:
-docker run -i -t palli/adagios:latest-test
-
-# Sometimes specific images exist for specific versions:
-docker run -i -t palli/adagios:1.5.0
-
-# Or do a pip install from latest git commit on github
-docker run -i -t palli/adagios-latest-github
+docker create \ 
+  --name=my-adagios \
+  -p 80:80 \
+  opinkerfi/adagios-rpm
 ```
 
-The docker images will print the ip address of the docker instance to screen and start up bash. Follow this up by:
-
-* opening http://YOURIP:80/adagios/status/services
+* http://YOURIP:80/adagios/status/services
 * username = nagiosadmin
 * password = nagiosadmin
 
 
 ### docker development area
 If you are developing a feature and want to see what it looks like in a clean environment. You can also start
-an adagios instance that binds to pynag and adagios directories on your local server.
+an Adagios instance that binds to pynag and adagios directories on your local server.
+The Docker image is maintained in a seperate repository https://github.com/opinkerfi/docker-adagios-git
 
-This instance will start adagios inside apache on port 80, and additionaly start up the django development server on port 8000
-```
-ADAGIOS=/home/palli/projects/adagios
-PYNAG=/home/palli/projects/pynag
-docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios-local-git
+### Via docker run command
+This docker command runs Adagios on http://localhost:8080 and MK Livestatus on 6557/tcp.
+The Adagios/Pynag code from github is accessable in your local ~/code directory so you can make any changes and then restart the container to see the progress of your work. Adagios uses MK Livestatus for communicating with Nagios and it is possible to communicate with Livestatus remotely on port 6557/tcp. Please see the guide below for more information on Livestatus communication. 
+
+```SHELL
+docker run -it -p 8080:80 \
+-p 6557:6557 \
+-v ~/code/adagios:/opt/adagios \
+-v ~/code/pynag:/opt/pynag \
+-v ~/code/logs:/var/log/nagios \
+--name adagios opinkerfi/adagios-git:latest
 ```
 
-### Run local unit tests before pushing to github
+### Via docker-compose
+
+```SHELL
+docker-compose up
 ```
-ADAGIOS=/home/palli/projects/adagios
-PYNAG=/home/palli/projects/pynag
-docker run -i -t -v $ADAGIOS:/opt/adagios -v $PYNAG:/opt/pynag palli/adagios-local-git su - nagios -c "python /opt/adagios/adagios/manage.py test"
+where the contents of docker-compose.yml is similar to the example provided
+
+```YAML
+version: '3.1'
+
+services:
+  adagios:
+    image: opinkerfi/adagios-git:latest
+    ports:
+      - 8080:80
+      - 6557:6557
+    volumes:
+      - ./adagios:/opt/adagios
+      - ./pynag:/opt/pynag
+      - ./logs:/var/log/nagios
+
+volumes:
+  adagios:
+  pynag:
+  logs:
+
 ```
 
-### Example run
+### Basic development environment setup via shell script
+
+We have created a small script that you can use to setup the local development environment
+
+```SHELL
+cd ~/my/adagios/env/dev/folder # Folder that you want to keep the code for pynag and adagios
+bash -c "$(curl -L https://raw.githubusercontent.com/opinkerfi/docker-adagios-git/master/setup_dev_env.sh)"
 ```
-$ docker run -i -t palli/adagios:latest-stable 
-Loaded plugins: fastestmirror, refresh-packagekit, security
-Loading mirror speeds from cached hostfile
- * base: www.fedora.is
- * epel: www.fedora.is
- * extras: www.fedora.is
- * updates: www.fedora.is
-Setting up Update Process
-No Packages marked for Update
-Starting nagios: done.
-Starting npcd:                                             [  OK  ]
-Starting httpd: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.80 for ServerName
-                                                           [  OK  ]
-Connect to http://nagiosadmin:nagiosadmin@172.17.0.80/adagios/status/services
+To access your Adagios development container, direct your browser to http://0.0.0.0:8080
+Now do some changes with your Adagios or Pynag code inside your local volumes that you created before and restart your container.
+
+```SHELL
+docker-compose restart
+```
+When the container restarts it will install Adagios and Pynag from your local volumes.
+Your new code changes should now reflect on your Adagios developement container.
+
+## Working with Livestatus remotely
+
+Get status information for all hosts with Livestatus
+```SHELL
+echo "GET hosts" | nc localhost 6557
 ```
 
 

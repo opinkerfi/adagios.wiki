@@ -1,6 +1,11 @@
-This chapter shows how to install adagios on Centos 7.4 Server(nagios01.test.lan/192.168.1.31) with Nagios 4.3.4 and pnp4nagios already installed.
+This chapter shows how to install adagios on Centos 7.4.
 
-# CentOS 7.4 OS info.
+We use an example Nagios Server, nagios01.test.lan(192.168.1.31) with Nagios 4.3.4 and pnp4nagios already installed.
+
+
+# nagios01.test.lan
+
+ * CentOS 7.4 OS info.
 
 ```bash
 [root@nagios01 ~]# uname -a && cat /etc/redhat-release
@@ -8,6 +13,8 @@ Linux nagios01 3.10.0-693.11.6.el7.x86_64 #1 SMP Thu Jan 4 01:06:37 ...
 CentOS Linux release 7.4.1708 (Core)
 [root@nagios01 ~]#
 ```
+ * installed nagios
+ * pnp4 nagios installed.
 
 # Install the **opensource.is** repository
 
@@ -37,6 +44,22 @@ gpgcheck=0
 ## make sure /etc/init.d/nagios {stop|start|status|reload} works by adding following nagios sysvinit file.
 
 adagios 1.6.3 still expect /etc/init.d/nagios to control nagios 4.3.4 on centos 7.
+
+*  /etc/init.d
+
+```
+[root@nagios03 init.d]# ls -lrt
+total 60
+-rwxr-xr-x 1 root root  1630 Jun  8  2015 npcd
+-rwxr-xr-x 1 root root  1422 Dec 18  2015 atieventsd
+-rwxr-xr-x 1 root root  7293 May  3  2017 network
+-rwxr-xr-x 1 root root  4334 May  3  2017 netconsole
+-rw-r--r-- 1 root root 17500 May  3  2017 functions
+-rw-r--r-- 1 root root  1160 Jan 25 10:52 README
+-rwxr-xr-x 1 root root  9911 Feb  4 08:26 nagios
+[root@nagios01 init.d]#
+
+```
 
 * /etc/init.d/nagios
 ```

@@ -46,13 +46,14 @@ adagios 1.6.3 still expect /etc/init.d/nagios to control nagios 4.3.4 on centos 
 # chkconfig: 345 99 01
 # description: Nagios network monitor
 # processname: nagios
-# pidfile: /usr/local/nagios/var/nagios.lock
+# pidfile: /var/nagios/nagios.pid
 # File : nagios
 #
 # Author : Jorge Sanchez Aymar (jsanchez@lanchile.cl)
 #
 # Changelog :
-#
+# 2018-02004 T.J. Yang       <tjyang2001@gmail.com>
+#   - update the variables and path for 4.3.4 nagios rpm on CentOS 7.4.  
 # 1999-07-09 Karl DeBisschop <kdebisschop@infoplease.com>
 #  - setup for autoconf
 #  - add reload function
@@ -96,7 +97,7 @@ NagiosRetentionFile=/var/log/nagios/retention.dat
 NagiosCommandFile=/var/spool/nagios/cmd/nagios.cmd
 NagiosVarDir=/var/nagios
 NagiosLockFile=nagios
-NagiosCGIDir=${exec_prefix}/sbin
+NagiosCGIDir=/usr/lib64/nagios/cgi-bin
 NagiosUser=nagios
 NagiosGroup=nagios
 checkconfig="true"

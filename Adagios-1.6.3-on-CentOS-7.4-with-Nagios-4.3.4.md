@@ -360,8 +360,6 @@ case "$1" in
 esac
 
 # End of this script
-
-[root@nagios01 ~]# 
 ```
 # Install the epel repositories
 

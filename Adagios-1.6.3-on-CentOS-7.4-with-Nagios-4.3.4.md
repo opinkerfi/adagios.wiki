@@ -647,6 +647,22 @@ WantedBy=multi-user.target
 
 [root@nagios01 system]#
 
+[root@nagios01 ~]# systemctl enable adagios
+Created symlink from /etc/systemd/system/multi-user.target.wants/adagios.service to /usr/lib/systemd/system/adagios.service.
+[root@nagios01 ~]# systemctl start  adagios
+[root@nagios01 ~]# systemctl status -l  adagios
+● adagios.service - Adagios Service
+   Loaded: loaded (/usr/lib/systemd/system/adagios.service; enabled; vendor preset: disabled)
+   Active: active (running) since Sun 2018-02-04 09:31:45 EST; 7s ago
+ Main PID: 24180 (python)
+   CGroup: /system.slice/adagios.service
+           ├─24180 /usr/bin/python /usr/lib/python2.7/site-packages/adagios/manage.py runserver ilclnagios03:8000
+           └─24207 /usr/bin/python /usr/lib/python2.7/site-packages/adagios/manage.py runserver ilclnagios03:8000
+
+Feb 04 09:31:45 ilclnagios03 systemd[1]: Started Adagios Service.
+Feb 04 09:31:45 ilclnagios03 systemd[1]: Starting Adagios Service...
+[root@nagios01 ~]#
+
 ```
 
 ## Test connecting

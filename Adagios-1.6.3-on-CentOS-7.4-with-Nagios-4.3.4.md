@@ -625,30 +625,27 @@ Starting development server at http://127.0.0.1:8000/
 Quit the server with CONTROL-C.
 
 ```
+
 *  Run adagios as daemon with systemd service file.
+
 ```
-[root@nagios01 ~]# cat /usr/lib/systemd/system/nagios.service
+[root@nagios01 system]# cat adagios.service
+
 [Unit]
-Description=Nagios Network Monitoring
+Description=My Miscellaneous Service
 After=network.target
-Documentation=https://www.nagios.org/documentation/
 
 [Service]
-Type=forking
-User=nagios
-Group=nagios
-PIDFile=/var/run/nagios/nagios.pid
-# Verify Nagios config before start as upstream suggested
-ExecStartPre=/usr/sbin/nagios -v /etc/nagios/nagios.cfg
-ExecStart=/usr/sbin/nagios -d /etc/nagios/nagios.cfg
-ExecStop=/bin/kill -TERM ${MAINPID}
-ExecStopPost=/usr/bin/rm -f /var/spool/nagios/cmd/nagios.cmd
-ExecReload=/bin/kill -HUP ${MAINPID}
+Type=simple
+User=root
+WorkingDirectory=/usr/lib/python2.7/site-packages/adagios
+ExecStart=/usr/bin/python /usr/lib/python2.7/site-packages/adagios/manage.py runserver 192.168.1.31:8000
+Restart=on-abort
 
 [Install]
 WantedBy=multi-user.target
 
-[root@nagios01 ~]#
+[root@nagios01 system]#
 
 ```
 

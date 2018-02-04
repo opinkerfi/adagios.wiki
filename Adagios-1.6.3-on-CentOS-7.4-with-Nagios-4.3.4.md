@@ -541,18 +541,16 @@ sudo systemctl restart nagios  &&  sudo systemctl enable nagios
 sudo systemctl restart httpd && sudo systemctl enable httpd
 service npcd restart &&  chkconfig npcd on
 ```
-## We need to allow user nagios to restart nagios daemon
+## We need to allow user nagios to restart nagios daemon without password via sudoer file.
 
-visudo 
-
-## add the following three lines to the end of the file
-q!
+* Add the following three lines to the end of the file
 ```
 cat << EOT >> /etc/sudoers.d/adagios
 # Nagios daemon control on CentOS 7
 %nagios ALL = (root) NOPASSWD: /usr/bin/systemctl
 EOT
 ```
+
 * After the adding
 
 ```

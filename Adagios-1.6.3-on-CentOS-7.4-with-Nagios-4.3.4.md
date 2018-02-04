@@ -75,7 +75,7 @@ total 60
 # Author : Jorge Sanchez Aymar (jsanchez@lanchile.cl)
 #
 # Changelog :
-# 2018-02004 T.J. Yang       <tjyang2001@gmail.com>
+# 2018-02-04 T.J. Yang       <tjyang2001@gmail.com>
 #   - update the variables and path for 4.3.4 nagios rpm on CentOS 7.4.  
 # 1999-07-09 Karl DeBisschop <kdebisschop@infoplease.com>
 #  - setup for autoconf

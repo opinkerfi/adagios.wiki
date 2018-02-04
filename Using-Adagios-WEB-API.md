@@ -33,7 +33,7 @@ In general the following quirks apply
 
 # Example using python
 
-Print all hosts:
+* Print all hosts:
 ```
 import requests
 import json
@@ -46,6 +46,25 @@ hosts = json.loads( json_data )
 
 for i in hosts:
   print i
+```
+* Add a host:
+```
+TBC
+```
+* Delete a host:
+
+```
+TBC
+```
+* Trigger an alert on a host ping:
+
+```
+TBC
+```
+* Trigger an alert on a service check:
+
+```
+TBC
 ```
 
 # Example using javascript

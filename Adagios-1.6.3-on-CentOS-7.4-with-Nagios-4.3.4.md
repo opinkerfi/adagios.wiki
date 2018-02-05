@@ -457,6 +457,11 @@ Complete!
 # update
 * [update old interval syntax](https://github.com/opinkerfi/okconfig/issues/93)
 
+```
+ find /usr/share/okconfig -type f -exec perl -pi -e  's!normal_check_interval!check_interval!' {} \;
+ find /usr/share/okconfig -type f -exec perl -pi -e  's!retry_check_interval!retry_interval!' {} \;
+```
+
 # Check
 * Become nagios user
 

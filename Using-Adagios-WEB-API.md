@@ -31,6 +31,78 @@ In general the following quirks apply
 
 [[https://github.com/opinkerfi/adagios/blob/master/documentation/assets/adagios_rest_dnslookup.jpg|alt=Adagios Rest API dnslookup]]
 
+# Example using curl
+
+## pynag REST API
+* dnslookup:
+  * curl
+
+  ```
+  ```
+
+  * output:
+
+```
+[root@nagios01 ~]# ./dnslookup.py
+{
+    "addresslist": [
+        "192.168.1.1"
+    ],
+    "aliaslist": [],
+    "host": "gateway.test.lan"
+}
+[root@nagios01 ~]#
+
+```
+
+* Print all hosts:
+```
+import requests
+import json
+
+url = "http://localhost:8000/rest/pynag/json/get_objects?object_type=host"
+
+result = requests.get(url)
+json_data = result.content
+hosts = json.loads( json_data )
+
+for i in hosts:
+  print i
+```
+* Add a host:
+```
+curl -X POST \
+-d "host_name=ipa1.test.net" \
+-d "address=None" \
+-d "group_name=None" \
+-d "templates=None" \
+-d "use=None" \
+-d "alias=None" \
+-d "host_template=host" \
+-d "force=True" \
+http://nagios01.test.lan:8000/rest/okconfig/json/addhost
+```
+* Delete a host:
+  * Before
+  * curl command
+```
+curl -X POST \
+-d "host_name=ipa1.test.lan" \
+-d "recursive=True" \
+http://nagios01:8000/rest/okconfig/json/removehost
+```
+  * 
+* Trigger an alert on a host ping:
+
+```
+TBC
+```
+* Trigger an alert on a service check:
+
+```
+TBC
+```
+
 # Example using python
 
 ## pynag REST API

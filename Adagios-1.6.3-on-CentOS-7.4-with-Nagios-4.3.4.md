@@ -62,6 +62,7 @@ total 60
 ```
 
 * /etc/init.d/nagios
+
 ```
 [root@nagios01 ~]# cat /etc/init.d/nagios
 #!/bin/sh
@@ -416,12 +417,15 @@ systemctl stop firewalld && systemctl disable firewalld
 
 ```
 sudo rpm -e okconfig adagios pynag-examples pynag
+rm -rf  /etc/nagios/okconfig/
 ```
 
 ## Install adagios 1.6.3 from ok-testing repo. 
 ```
+# as root
+cd /etc/nagios
 yum --enablerepo=ok-testing install -y \
-git adagios okconfig acl python-setuptools check-mk-livestatus
+git adagios okconfig  pynag pynag-examples acl python-setuptools check-mk-livestatus
 
 <snipped>
 Dependency Installed:

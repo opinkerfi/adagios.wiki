@@ -1,7 +1,8 @@
 This chapter shows how to install adagios on Centos 7.4.
 
-We use an example Nagios Server, nagios01.test.lan(192.168.1.31) with Nagios 4.3.4 and pnp4nagios already installed.
 
+* We use an example Nagios Server, nagios01.test.lan(192.168.1.31) with Nagios 4.3.4 and pnp4nagios already installed.
+  * acl,selinux and firewall are disabled.
 
 # nagios01.test.lan
 
@@ -425,7 +426,7 @@ rm -rf  /etc/nagios/okconfig/
 # as root
 cd /etc/nagios
 yum --enablerepo=ok-testing install -y \
-git adagios okconfig  pynag pynag-examples acl python-setuptools check-mk-livestatus
+git adagios okconfig  pynag pynag-examples python-setuptools check-mk-livestatus
 
 <snipped>
 Dependency Installed:
@@ -526,8 +527,9 @@ git commit -m "Initial commit"
 
 ```
 chown -R nagios:nagios  /etc/nagios/* /etc/nagios/.git
-setfacl -R -m group:nagios:rwx /etc/nagios/
-setfacl -R -m d:group:nagios:rwx /etc/nagios/
+# Run following if you want to have more secure control of files.
+# setfacl -R -m group:nagios:rwx /etc/nagios/
+# setfacl -R -m d:group:nagios:rwx /etc/nagios/
 ```
 ## By default objects created by adagios will go to /etc/nagios/adagios so make sure that this directory exists and nagios.cfg contains a reference to this directory.
 ```

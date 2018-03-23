@@ -542,6 +542,16 @@ chown -R nagios:nagios  /etc/nagios/* /etc/nagios/.git
 mkdir -p /etc/nagios/adagios
 pynag config --append cfg_dir=/etc/nagios/adagios
 ```
+we should following
+
+```
+[nagios@nagios03 nagios]$ grep ^cfg_dir  /etc/nagios/nagios.cfg
+cfg_dir=/etc/nagios/servers    # <-- existing config dir.
+cfg_dir=/etc/nagios/okconfig/            # following 3 lines are added by above pynag command.
+cfg_dir=/usr/share/okconfig/templates
+cfg_dir=/etc/nagios/adagios
+[nagios@nagios03 nagios]$
+```
 # nagios.cfg configuration
 
 The status view relies on broker modules livestatus and pnp4nagios, so lets configure nagios.cfg to use those

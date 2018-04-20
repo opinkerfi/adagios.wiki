@@ -117,17 +117,6 @@ yum install -y thruk
 # Disable OMD thruk service
 systemctl disable thruk.service
 
-#
-# Optional - Configuring Environment variables Nagios systemd service   
-# 
-sudo mkdir /etc/systemd/system/nagios.service.d
-sudo vim  /etc/systemd/system/nagios.service.d/env.conf
-# For example, update PERL5LIB path so that nagios user loads correct perl libraries for plugins
-[Service]
-Environment=""PERL5LIB=$PERL5LIB:/var/spool/nagios/perl5_custom_lib"
-
-> sudo systemctl daemon-reload
-
 # Set Apache basic auth password for Nagios/Thruk/Adagios
 #
 htpasswd /etc/nagios/passwd <username>
@@ -220,6 +209,18 @@ visudo
 # Nagios daemon control
 Defaults:nagios !requiretty
 nagios ALL = (root) NOPASSWD: /etc/init.d/nagios
+
+#
+# Optional - Configuring Environment variables Nagios systemd service   
+# 
+sudo mkdir /etc/systemd/system/nagios.service.d
+sudo vim  /etc/systemd/system/nagios.service.d/env.conf
+# For example, update PERL5LIB path so that nagios user loads correct perl libraries for plugins
+[Service]
+Environment=""PERL5LIB=$PERL5LIB:/var/spool/nagios/perl5_custom_lib"
+
+> sudo systemctl daemon-reload
+
 ```
 
 

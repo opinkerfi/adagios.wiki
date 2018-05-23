@@ -56,7 +56,8 @@ yum install -y check-mk-livestatus
 #
 # Install Adagios and OKconfig 
 #
-yum --enablerepo=ok-testing install -y adagios okconfig pynag
+yum --enablerepo=ok install -y adagios pynag
+yum --enablerepo=ok-testing install -y okconfig
 
 #
 # Configure Adagios     

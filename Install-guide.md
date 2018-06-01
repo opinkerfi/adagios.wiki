@@ -58,6 +58,7 @@ yum install -y check-mk-livestatus
 #
 yum --enablerepo=ok install -y adagios pynag
 yum --enablerepo=ok-testing install -y okconfig
+mkdir -p /etc/nagios/commands
 
 #
 # Configure Adagios     

@@ -51,7 +51,16 @@ yum install -y nagios nagios-plugins-all
 #
 # Install Livestatus    
 #
-yum install -y check-mk-livestatus
+# yum install -y check-mk-livestatus # Current version from epel does not work with Nagios4
+
+# Build mk-livestatus for Nagios4
+wget http://www.mathias-kettner.de/download/mk-livestatus-1.2.6.tar.gz
+yum install -y make gcc-c++
+tar -zxvf mk-livestatus-1.2.6.tar.gz
+cd mk-livestatus-1.2.6
+./configure --with-nagios4
+make
+make install
 
 #
 # Install Adagios and OKconfig 
@@ -82,7 +91,8 @@ pynag config --append cfg_dir=/etc/nagios/commands
 chown -R nagios:nagios /etc/nagios/* /etc/nagios/.git
 
 # Add check_mk livestatus broker module to nagios config
-pynag config --append "broker_module=/usr/lib64/check_mk/livestatus.o /var/spool/nagios/cmd/livestatus"
+#pynag config --append "broker_module=/usr/lib64/check_mk/livestatus.o /var/spool/nagios/cmd/livestatus" # EPEL version is not working for Nagios4
+pynag config --append "broker_module=/usr/local/lib/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
 
 echo "ALLOWED_HOSTS = ['*']" >> /etc/adagios/adagios.conf
 

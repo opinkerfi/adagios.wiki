@@ -1,4 +1,4 @@
-### Install check_mysql_health
+### Install MySQL / MariaDB health plugin - check_mysql_health
 https://labs.consol.de/nagios/check_mysql_health/index.html
 ```
 yum install -y perl-DBI perl-DBD-MySQL make gcc-c++
@@ -11,7 +11,7 @@ make install
 cp -p /usr/lib64/nagios/libexec/check_mysql_health /usr/lib64/nagios/plugins/.
 ```
 
-### Install check_mssql_health
+### Install Microsoft SQL server health plugin - check_mssql_health
 https://labs.consol.de/nagios/check_mssql_health/index.html
 ```
 yum install -y make gcc-c++

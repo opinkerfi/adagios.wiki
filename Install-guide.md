@@ -133,9 +133,6 @@ systemctl disable thruk.service
 #
 htpasswd /etc/nagios/passwd <username>
 
-# Install Additional Plugins
-- [[Setup Additional Monitoring Plugins]]
-
 #
 # Clean up
 #
@@ -158,6 +155,7 @@ systemctl restart nagios; systemctl enable nagios
 systemctl restart npcd; systemctl enable npcd
 systemctl restart httpd; systemctl enable httpd
 ```
+- [[Setup Additional Monitoring Plugins]]
 
 ## Installing Adagios running on Naemon on RHEL 7 or CentOS 7
 https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide

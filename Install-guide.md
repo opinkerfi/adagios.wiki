@@ -133,6 +133,9 @@ systemctl disable thruk.service
 #
 htpasswd /etc/nagios/passwd <username>
 
+# Install Additional Plugins
+- [[Setup Additional Monitoring Plugins]]
+
 #
 # Clean up
 #

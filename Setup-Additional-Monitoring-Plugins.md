@@ -1,4 +1,4 @@
-### Install check_mssql_health
+### Install check_mysql_health
 https://labs.consol.de/nagios/check_mysql_health/index.html
 ```
 yum install -y perl-DBI perl-DBD-MySQL make gcc-c++

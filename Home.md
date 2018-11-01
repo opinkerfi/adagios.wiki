@@ -1,4 +1,4 @@
-Welcome to the adagios wiki!
+Welcome to the Adagios wiki!
 ============================
 - [[Developers Guide]]
 - [[Users Guide]]

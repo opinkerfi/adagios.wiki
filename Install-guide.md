@@ -41,7 +41,7 @@ rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 #
 # Install Deps          
 #
-yum install -y git acl libstdc++-static python-setuptools pnp4nagios
+yum install -y git acl libstdc++-static python-setuptools pnp4nagios python2-django16
 
 #
 # Install Nagios 4

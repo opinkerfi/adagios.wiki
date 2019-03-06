@@ -202,7 +202,7 @@ pynag config --append cfg_dir=/etc/nagios/adagios
 # The status view relies on broker modules livestatus and pnp4nagios, so lets configure
 # nagios.cfg to use those
 pynag config --append "broker_module=/usr/lib64/nagios/brokers/npcdmod.o config_file=/etc/pnp4nagios/npcd.cfg"
-pynag config --append "broker_module=/usr/lib64/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
+pynag config --append "broker_module=/usr/lib64/check_mk/livestatus.o /var/spool/nagios/cmd/livestatus"
 pynag config --set "process_performance_data=1"
 
 # Add nagios to apache group so it has permissions to pnp4nagios's session files

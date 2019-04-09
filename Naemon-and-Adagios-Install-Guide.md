@@ -23,7 +23,7 @@ rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 yum install -y naemon
 
 # Install Adagios and other needed packages
-yum --enablerepo=ok-testing install -y adagios okconfig git acl pnp4nagios python-setuptools
+yum --enablerepo=ok-testing install -y python2-django16 adagios okconfig git acl pnp4nagios python-setuptools
 
 # Now all the packages have been installed, and we need to do a little bit of
 # configuration before we start doing awesome monitoring

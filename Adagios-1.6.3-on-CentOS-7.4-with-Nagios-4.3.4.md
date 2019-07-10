@@ -700,7 +700,7 @@ Go to Misc -> Settings Adjust "nagios url" appropriately, eg http://localhost/na
 ## Start nagios and httpd
 
 ```
-systemctl start  httpd start
+systemctl start  httpd
 systemctl nagios start
 ```
 ## adagio in action

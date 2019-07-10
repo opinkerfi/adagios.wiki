@@ -71,7 +71,7 @@ sudo cp -r etc/adagios /etc/adagios
 sudo chown -R nagios:nagios /etc/adagios
 sudo chmod g+w -R /etc/adagios
 sudo mkdir /var/lib/adagios
-chown nagios:nagios /var/lib/adagios
+sudo chown nagios:nagios /var/lib/adagios
 sudo mkdir /etc/nagios/adagios
 # Add config directory to /etc/nagios/nagios.cfg
 sudo pynag config --set cfg_dir=/etc/nagios/adagios

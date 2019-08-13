@@ -9,13 +9,20 @@ This chapter shows how to install adagios on Centos 7.4.
 
 ```bash
 [root@nagios01 ~]# uname -a && cat /etc/redhat-release
-Linux nagios01 3.10.0-693.11.6.el7.x86_64 #1 SMP Thu Jan 4 01:06:37 ...
-CentOS Linux release 7.4.1708 (Core)
+Linux va32lnagios02t 3.10.0-957.27.2.el7.x86_64 #1 SMP Mon Jul 29 17:46:05 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+CentOS Linux release 7.6.1810 (Core)
 [root@nagios01 ~]#
 ```
  * installed nagios
+```
+[me@nagios02t ]$ rpm -q nagios-4.4.3-1.el7.x86_64
+nagios-4.4.3-1.el7.x86_64
+[me@nagios02t ]$
+```
  * pnp4 nagios installed.
-
+```
+pnp4nagios-0.6.25-1.el7.x86_64
+```
 # Install the **opensource.is** repository
 
 ```
@@ -416,7 +423,7 @@ systemctl stop firewalld && systemctl disable firewalld
 ## Remove existing adagios 
 
 ```
-sudo rpm -e okconfig adagios pynag-examples pynag
+sudo rpm -e okconfig adagios pynag-examples pynag naemon-livestatus
 rm -rf  /etc/nagios/okconfig/
 ```
 
@@ -435,20 +442,7 @@ Dependency Installed:
   nagios-okplugin-check_disks.noarch 0:1.0.7-1.git.0.f986b73.el7.centos
   nagios-okplugin-check_time.x86_64 0:1.0.3-1.git.0.5f604b8.el7.centos
   nagios-okplugin-mailblacklist.noarch 0:1.1-1.git.0.e9222eb.el7.centos
-  perl-Class-Accessor.noarch 0:0.34-12.el7
-  perl-Config-Tiny.noarch 0:2.14-7.el7
-  perl-Math-Calc-Units.noarch 0:1.07-9.el7
-  perl-Module-Implementation.noarch 0:0.06-6.el7
-  perl-Module-Runtime.noarch 0:0.013-4.el7
-  perl-Nagios-Plugin.noarch 0:0.36-7.el7
-  perl-Net-DNS.x86_64 0:0.72-6.el7
-  perl-Params-Validate.x86_64 0:1.08-4.el7
-  perl-Try-Tiny.noarch 0:0.12-2.el7
-  python-django.noarch 0:1.6.11.6-1.el7
-  python-django-bash-completion.noarch 0:1.6.11.6-1.el7
-  python2-ecdsa.noarch 0:0.13-4.el7
-  python2-paramiko.noarch 0:1.16.1-2.el7
-  python2-simplejson.x86_64 0:3.10.0-1.el7
+  <snipped> 
   winexe.x86_64 0:1.01-1.git.11.d48449a
 
 Complete!

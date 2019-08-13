@@ -5,7 +5,7 @@ This chapter shows how to install adagios on Centos 7.4.
 
 # nagios01.test.lan
 
- * CentOS 7.4 OS info.
+ * CentOS 7.6 OS info.
 
 ```bash
 [root@nagios01 ~]# uname -a && cat /etc/redhat-release

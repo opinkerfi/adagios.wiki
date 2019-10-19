@@ -37,7 +37,7 @@ git clone http://github.com/opinkerfi/adagios.git
 
 # Start the django web server
 cd adagios/adagios
-python manage.py runserver
+python manage.py runserver 0.0.0.0:8000
 ```
 
 

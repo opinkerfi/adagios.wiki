@@ -9,7 +9,7 @@ This chapter shows how to install adagios on Centos 7.6.
 
 ```bash
 [root@nagios01 ~]# uname -a && cat /etc/redhat-release
-Linux va32lnagios02t 3.10.0-957.27.2.el7.x86_64 #1 SMP Mon Jul 29 17:46:05 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+Linux nagios01 3.10.0-957.27.2.el7.x86_64 #1 SMP Mon Jul 29 17:46:05 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
 CentOS Linux release 7.6.1810 (Core)
 [root@nagios01 ~]#
 ```

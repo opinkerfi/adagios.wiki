@@ -5,23 +5,26 @@ This chapter shows how to install adagios on Centos 7.6.
 
 # nagios01.test.lan
 
- * CentOS 7.6 OS info.
+ * CentOS 7.7 OS info.
 
 ```bash
-[root@nagios01 ~]# uname -a && cat /etc/redhat-release
-Linux nagios01 3.10.0-957.27.2.el7.x86_64 #1 SMP Mon Jul 29 17:46:05 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
-CentOS Linux release 7.6.1810 (Core)
+[root@nagios01 ~]# uname -a && cat /etc/redhat-release;date
+Linux nagios01 3.10.0-1062.12.1.el7.x86_64 #1 SMP Tue Feb 4 23:02:59 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux
+CentOS Linux release 7.7.1908 (Core)
+Sat Feb 15 08:24:43 CST 2020
 [root@nagios01 ~]#
 ```
  * installed nagios
 ```
-[me@nagios02t ]$ rpm -q nagios-4.4.3-1.el7.x86_64
+[root@nagios01 ~]# rpm -qa |grep nagios-4.4
 nagios-4.4.3-1.el7.x86_64
-[me@nagios02t ]$
+[root@nagios01 ~]#
 ```
  * pnp4 nagios installed.
 ```
+[root@nagios01 ~]# rpm -qa |grep pnp4nagios
 pnp4nagios-0.6.25-1.el7.x86_64
+[root@nagios01 ~]#
 ```
 # Install the **opensource.is** repository
 
@@ -229,8 +232,6 @@ pid_nagios ()
 
         NagiosPID=`head -n 1 $NagiosRunFile`
 }
-
-
 
 # Check that nagios exists.
 if [ ! -f $NagiosBin ]; then

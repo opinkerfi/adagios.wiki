@@ -14,13 +14,23 @@ CentOS Linux release 7.8.2003 (Core)
 Tue Aug 18 04:18:42 CDT 2020
 -bash-4.2$
 ```
- * installed nagios
+ *  nagios rpm  installed.
 ```
 -bash-4.2$  rpm -qa |grep nagios-4.4
 nagios-4.4.5-7.el7.x86_64
 -bash-4.2$
 
 ```
+ * Django installed
+
+```
+-bash-4.2$ rpm -qa |grep django
+python2-django16-1.6.11.7-5.el7.noarch
+python-django16-bash-completion-1.6.11.7-5.el7.noarch
+-bash-4.2$
+
+```
+
  * pnp4 nagios installed.
 ```
 -bash-4.2$ rpm -qa |grep pnp4nagios

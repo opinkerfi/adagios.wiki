@@ -1,6 +1,6 @@
 This chapter shows how to install adagios on Centos 7.6.
 
-* In this wiki, We use an example Nagios Server, nagios01.test.lan(192.168.1.31) with Nagios 4.3.4 and pnp4nagios already installed.
+* In this wiki, We use an example Nagios Server, monitor01.test.lan(192.168.1.16) with Nagios 4.3.4 and pnp4nagios already installed.
   * acl,selinux and firewall are disabled.
 
 # monitor01.test.lan

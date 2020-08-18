@@ -120,4 +120,7 @@ for example, enable myapp by editing /etc/adagios/adagios.conf and adding the fo
 ```
 plugins['myapp'] = 'adagios.myapp'
 ```
+
+restart your web server and you should see "myapp is working ;)" top menu option displayed beside okconfig.
+
 In this case 'adagios.myapp' can be any django app that is in your python path, so if your application lives outside the adagios repository, make sure it is in python path.

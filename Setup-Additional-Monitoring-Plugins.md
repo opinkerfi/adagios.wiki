@@ -14,7 +14,9 @@ cp -p /usr/lib64/nagios/libexec/check_mysql_health /usr/lib64/nagios/plugins/.
 ### Install Microsoft SQL server health plugin - check_mssql_health
 https://labs.consol.de/nagios/check_mssql_health/index.html
 ```
-yum install -y make gcc-c++
+yum install -y make gcc-c++ cpan
+export SYBASE="/usr"
+cpan -fi DBD::Sybase
 wget https://labs.consol.de/assets/downloads/nagios/check_mssql_health-2.7.2.1.tar.gz
 tar -zxvf check_mssql_health-2.7.2.1.tar.gz
 cd check_mssql_health-2.7.2.1
@@ -24,7 +26,7 @@ make install
 cp -p /usr/lib64/nagios/libexec/check_mssql_health /usr/lib64/nagios/plugins/.
 ```
 
-## Build RPM for DBD-Sybase (for EL7 when using check_mssql_health)
+## Another method - Build RPM for DBD-Sybase (for EL7 when using check_mssql_health)
 ### Requirements
 
 * dev tools installed (including rpmbuild and environment for that)

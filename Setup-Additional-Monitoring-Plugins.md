@@ -16,8 +16,8 @@ https://labs.consol.de/nagios/check_mssql_health/index.html
 ```
 yum install -y make gcc-c++
 wget https://labs.consol.de/assets/downloads/nagios/check_mssql_health-2.7.2.1.tar.gz
-tar -zxvf check_mssql_health-2.6.4.14.tar.gz
-cd check_mssql_health-2.6.4.14
+tar -zxvf check_mssql_health-2.7.2.1.tar.gz
+cd check_mssql_health-2.7.2.1.tar.gz
 ./configure --prefix=/usr/lib64/nagios/ --with-nagios-user=nagios --with-nagios-group=nagios --with-perl=/usr/bin/perl
 make
 make install

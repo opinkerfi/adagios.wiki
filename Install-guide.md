@@ -42,7 +42,7 @@ sudo dnf install -y epel-release
 
 # Install dependency packages
 
-sudo yum install -y mod_ssl git python36 python36-devel python3-pip
+sudo yum install -y git acl mod_ssl git python36 python36-devel python3-pip python3-setuptools
 sudo pip3 install --upgrade pip
 
 # Install Naemon / Thruk
@@ -50,6 +50,52 @@ sudo yum install -y naemon
 sudo systemctl enable naemon httpd
 sudo systemctl start naemon httpd
 sudo firewall-cmd --add-service=https --add-service=http --permanent
+
+# Lets make sure Adagios can write to Naemon configuration files, and that
+# it is a valid git repo so we have audit trail
+
+cd /etc/naemon/
+git init
+git config user.name "Adagios"
+git config user.email "adagios@opensource.is"
+git add .
+git commit -a -m "Initial commit"
+
+sudo mkdir -p /opt/adagios/
+
+sudo git clone -b master --depth 1 https://github.com/opinkerfi/adagios.git /opt/adagios
+
+sudo groupadd --system adagios
+sudo adduser --system -g adagios adagios
+sudo chown --recursive adagios /opt/adagios/
+
+sudo mkdir -p /etc/adagios
+sudo cp /opt/adagios/adagios/etc/adagios/adagios.conf /etc/adagios/
+
+sudo /opt/adagios/upgrade.sh
+
+Adagios configuration
+git init
+ofl
+
+Gunicorn
+
+sudo cp /opt/adagios/contrib/gunicorn.py /opt/adagios/gunicorn.py
+
+# systemd
+sudo cp /opt/adagios/contrib/*.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl start adagios
+sudo systemctl enable adagios
+
+# Apache
+
+sudo cp /opt/netbox/contrib/apache.conf /etc/apache2/sites-available/netbox.conf
+sudo a2enmod ssl proxy proxy_http headers
+sudo a2ensite netbox
+sudo systemctl restart apache2
+
+
 
 ```
 

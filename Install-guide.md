@@ -47,7 +47,7 @@ sudo pip3 install --upgrade pip
 # Install Naemon / Thruk
 sudo yum install -y naemon
 
-
+```
 
 
 ***

@@ -70,6 +70,7 @@ sudo chown --recursive adagios /opt/adagios/
 
 sudo mkdir -p /etc/adagios
 sudo cp /opt/adagios/adagios/etc/adagios/adagios.conf /etc/adagios/
+sudo chown --recursive adagios /etc/adagios
 
 # The following script will create a new Python virtual environment where Adagios is located.
 sudo /opt/adagios/upgrade.sh

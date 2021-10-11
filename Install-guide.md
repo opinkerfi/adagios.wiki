@@ -46,6 +46,9 @@ sudo pip3 install --upgrade pip
 
 # Install Naemon / Thruk
 sudo yum install -y naemon
+sudo systemctl enable naemon httpd
+sudo systemctl start naemon httpd
+sudo firewall-cmd --add-service=https --add-service=http --permanent
 
 ```
 

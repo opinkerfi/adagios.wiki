@@ -19,10 +19,42 @@ If you want to try out Adagios we have 2 docker images available for testing. Fe
   - [Source repository](https://github.com/opinkerfi/docker-adagios-git/)
   - ```docker pull opinkerfi/adagios-git```
 
+## [DRAFT] Install Adagios, OKconfig and Naemon on Red Hat based systems - RHEL8 [DRAFT]
+This chapter shows how to install Adagios from scratch on Red Hat, Centos or Fedora based machines.
+
+```
+# If you don't know how to configure SElinux, put it in permissive mode:
+sudo sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/selinux/config
+sudo setenforce 0
+
+# First install the repositories needed for this setup
+sudo rpm -Uvh "https://labs.consol.de/repo/stable/rhel8/i386/labs-consol-stable.rhel8.noarch.rpm"
+
+# Enable EPEL
+## RHEL/CentOS 8:
+sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+## Additionally on RHEL 8
+sudo subscription-manager repos --enable "codeready-builder-for-rhel-8-$(arch)-rpms"
+
+## CentOS Stream 8:
+sudo dnf install epel-release
+
+# Install dependency packages
+
+sudo yum install -y mod_ssl git python36 python36-devel python3-pip
+sudo pip3 install --upgrade pip
+
+# Install Naemon / Thruk
+sudo yum install -y naemon
+
+
+
+
+***
+
 ## Install Adagios and Nagios 4 on Red Hat based systems - RHEL7
 This chapter shows how to install Adagios from scratch on Red Hat, Centos or Fedora based machines.
 
-=========
 ```
 # If you don't know how to configure SElinux, put it in permissive mode:
 sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/selinux/config

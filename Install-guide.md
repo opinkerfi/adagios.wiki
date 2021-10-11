@@ -19,7 +19,8 @@ If you want to try out Adagios we have 2 docker images available for testing. Fe
   - [Source repository](https://github.com/opinkerfi/docker-adagios-git/)
   - ```docker pull opinkerfi/adagios-git```
 
-## [DRAFT] Install Adagios, OKconfig and Naemon on Red Hat based systems - RHEL8 [DRAFT]
+[DRAFT] Install Adagios, OKconfig and Naemon on Red Hat based systems - RHEL8 [DRAFT]
+=========
 This chapter shows how to install Adagios from scratch on Red Hat, Centos or Fedora based machines.
 
 ```

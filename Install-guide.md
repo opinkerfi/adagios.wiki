@@ -61,8 +61,7 @@ git config user.email "adagios@opensource.is"
 git add .
 git commit -a -m "Initial commit"
 
-sudo mkdir -p /opt/adagios/
-
+## Install Adagios
 sudo git clone -b master --depth 1 https://github.com/opinkerfi/adagios.git /opt/adagios
 
 sudo groupadd --system adagios
@@ -72,13 +71,10 @@ sudo chown --recursive adagios /opt/adagios/
 sudo mkdir -p /etc/adagios
 sudo cp /opt/adagios/adagios/etc/adagios/adagios.conf /etc/adagios/
 
+# The following script will create a new Python virtual environment where Adagios is located.
 sudo /opt/adagios/upgrade.sh
 
-Adagios configuration
-git init
-ofl
-
-Gunicorn
+## Install Gunicorn
 
 sudo cp /opt/adagios/contrib/gunicorn.py /opt/adagios/gunicorn.py
 
@@ -90,12 +86,13 @@ sudo systemctl enable adagios
 
 # Apache
 
-sudo cp /opt/netbox/contrib/apache.conf /etc/apache2/sites-available/netbox.conf
-sudo a2enmod ssl proxy proxy_http headers
-sudo a2ensite netbox
-sudo systemctl restart apache2
 
 
+## Install OKconfig from Github
+source /opt/adagios/venv/bin/activate
+sudo git clone -b master --depth 1 https://github.com/opinkerfi/okconfig.git /opt/okconfig
+cd /opt/okconfig
+python setup.py install
 
 ```
 

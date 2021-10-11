@@ -74,19 +74,17 @@ sudo cp /opt/adagios/adagios/etc/adagios/adagios.conf /etc/adagios/
 # The following script will create a new Python virtual environment where Adagios is located.
 sudo /opt/adagios/upgrade.sh
 
-## Install Gunicorn
+## Install Adagios as systemd service
 
 sudo cp /opt/adagios/contrib/gunicorn.py /opt/adagios/gunicorn.py
-
-# systemd
 sudo cp /opt/adagios/contrib/*.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl start adagios
 sudo systemctl enable adagios
 
 # Apache
-
-
+sudo cp /opt/adagios/contrib/apache_gunicorn_adagios.conf /etc/httpd/conf.d/
+sudo systemctl restart adagios httpd
 
 ## Install OKconfig from Github
 source /opt/adagios/venv/bin/activate

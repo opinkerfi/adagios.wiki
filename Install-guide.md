@@ -32,12 +32,12 @@ sudo rpm -Uvh "https://labs.consol.de/repo/stable/rhel8/i386/labs-consol-stable.
 
 # Enable EPEL
 ## RHEL/CentOS 8:
-sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 ## Additionally on RHEL 8
 sudo subscription-manager repos --enable "codeready-builder-for-rhel-8-$(arch)-rpms"
 
 ## CentOS Stream 8:
-sudo dnf install epel-release
+sudo dnf install -y epel-release
 
 # Install dependency packages
 

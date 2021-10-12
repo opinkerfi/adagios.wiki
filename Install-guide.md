@@ -70,7 +70,8 @@ sudo git clone -b master --depth 1 https://github.com/opinkerfi/adagios.git /opt
 
 sudo groupadd --system adagios
 sudo adduser --system -g adagios adagios
-sudo chown --recursive adagios /opt/adagios/
+sudo usermod -aG naemon adagios
+sudo chown --recursive adagios:adagios /opt/adagios/
 
 ## Configure Adagios
 
@@ -105,7 +106,16 @@ sudo systemctl restart naemon adagios httpd
 source /opt/adagios/venv/bin/activate
 sudo git clone -b master --depth 1 https://github.com/opinkerfi/okconfig.git /opt/okconfig
 cd /opt/okconfig
+pip install -r requirements.txt
 python setup.py install
+sudo cp /opt/okconfig/etc/okconfig.conf /etc/
+# Make okconfig Naemon aware
+sed -i '
+    s|/etc/nagios/nagios.cfg|/etc/naemon/naemon.cfg|g
+    s|/etc/nagios/okconfig/|/etc/naemon/okconfig/|g' /etc/okconfig.conf
+okconfig init
+sudo chown --recursive naemon:naemon /etc/naemon/okconfig /etc/naemon/adagios
+okconfig verify
 
 ```
 

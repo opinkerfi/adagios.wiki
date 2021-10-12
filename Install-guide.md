@@ -147,6 +147,13 @@ nagios-plugins-users \
 sudo curl https://raw.githubusercontent.com/matteocorti/check_ssl_cert/master/check_ssl_cert --output /usr/lib64/nagios/plugins/check_ssl_cert
 sudo chmod +x /usr/lib64/nagios/plugins/check_ssl_cert
 ```
+
+### Install Nagios NCPA agent
+```
+sudo rpm -Uvh https://repo.nagios.com/nagios/8/nagios-repo-8-1.el8.noarch.rpm
+sudo yum install -y ncpa
+```
+
 ***
 
 ## Install Adagios and Nagios 4 on Red Hat based systems - RHEL7

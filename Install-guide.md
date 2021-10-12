@@ -72,14 +72,22 @@ sudo groupadd --system adagios
 sudo adduser --system -g adagios adagios
 sudo chown --recursive adagios /opt/adagios/
 
-sudo mkdir -p /etc/adagios
+## Configure Adagios
+
+sudo mkdir -p /etc/adagios/conf.d /var/lib/adagios /etc/naemon/adagios
 sudo cp /opt/adagios/adagios/etc/adagios/adagios_naemon.conf /etc/adagios/adagios.conf
 sudo sed -i 's|# ALLOWED_HOSTS|ALLOWED_HOSTS|g' /etc/adagios/adagios.conf
+sudo cp /opt/adagios/adagios/etc/adagios/conf.d/force_script_name.conf /etc/adagios/conf.d/
 sudo cp /opt/adagios/adagios/etc/sudoers.d/adagios_naemon /etc/sudoers.d/
-sudo chown --recursive adagios /etc/adagios
+sudo chown --recursive adagios:adagios /etc/adagios /var/lib/adagios
+
 
 # The following script will create a new Python virtual environment where Adagios is located.
 sudo /opt/adagios/upgrade.sh
+
+# Activate Python virtualenv
+source /opt/adagios/venv/bin/activate
+pynag config --append cfg_dir=/etc/naemon/adagios
 
 ## Install Adagios as systemd service
 

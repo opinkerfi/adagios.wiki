@@ -50,6 +50,9 @@ sudo yum install -y naemon
 sudo systemctl enable naemon httpd
 sudo systemctl start naemon httpd
 sudo firewall-cmd --add-service=https --add-service=http --permanent
+sudo chown -R naemon:naemon /etc/naemon
+sudo chmod -R 775 /etc/naemon
+sudo chmod g+s /etc/naemon
 
 # Move livestatus broker location so Pynag can find it
 cat /etc/naemon/module-conf.d/livestatus.cfg >> /etc/naemon/naemon.cfg 
@@ -79,6 +82,7 @@ sudo mkdir -p /etc/adagios/conf.d /var/lib/adagios /etc/naemon/adagios
 sudo cp /opt/adagios/adagios/etc/adagios/adagios_naemon.conf /etc/adagios/adagios.conf
 sudo sed -i 's|# ALLOWED_HOSTS|ALLOWED_HOSTS|g' /etc/adagios/adagios.conf
 sudo cp /opt/adagios/adagios/etc/adagios/conf.d/force_script_name.conf /etc/adagios/conf.d/
+sudo cp /opt/adagios/adagios/etc/adagios/conf.d/okconfig.conf /etc/adagios/conf.d/
 sudo cp /opt/adagios/adagios/etc/sudoers.d/adagios_naemon /etc/sudoers.d/
 sudo chown --recursive adagios:adagios /etc/adagios /var/lib/adagios
 
@@ -114,9 +118,9 @@ sed -i '
     s|/etc/nagios/nagios.cfg|/etc/naemon/naemon.cfg|g
     s|/etc/nagios/okconfig/|/etc/naemon/okconfig/|g' /etc/okconfig.conf
 okconfig init
-sudo chown --recursive naemon:naemon /etc/naemon/okconfig /etc/naemon/adagios
 okconfig verify
 
+sudo systemctl restart naemon adagios httpd
 ```
 
 

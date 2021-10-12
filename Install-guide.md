@@ -51,9 +51,13 @@ sudo systemctl enable naemon httpd
 sudo systemctl start naemon httpd
 sudo firewall-cmd --add-service=https --add-service=http --permanent
 
+# Move livestatus broker location so Pynag can find it
+cat /etc/naemon/module-conf.d/livestatus.cfg >> /etc/naemon/naemon.cfg 
+sudo mv /etc/naemon/module-conf.d/livestatus.cfg /etc/naemon/module-conf.d/livestatus.cfg.d
+sudo systemctl restart naemon
+
 # Lets make sure Adagios can write to Naemon configuration files, and that
 # it is a valid git repo so we have audit trail
-
 cd /etc/naemon/
 git init
 git config user.name "Adagios"
@@ -69,7 +73,9 @@ sudo adduser --system -g adagios adagios
 sudo chown --recursive adagios /opt/adagios/
 
 sudo mkdir -p /etc/adagios
-sudo cp /opt/adagios/adagios/etc/adagios/adagios.conf /etc/adagios/
+sudo cp /opt/adagios/adagios/etc/adagios/adagios_naemon.conf /etc/adagios/adagios.conf
+sudo sed -i 's|# ALLOWED_HOSTS|ALLOWED_HOSTS|g' /etc/adagios/adagios.conf
+sudo cp /opt/adagios/adagios/etc/sudoers.d/adagios_naemon /etc/sudoers.d/
 sudo chown --recursive adagios /etc/adagios
 
 # The following script will create a new Python virtual environment where Adagios is located.
@@ -85,7 +91,7 @@ sudo systemctl enable adagios
 
 # Apache
 sudo cp /opt/adagios/contrib/apache_gunicorn_adagios.conf /etc/httpd/conf.d/
-sudo systemctl restart adagios httpd
+sudo systemctl restart naemon adagios httpd
 
 ## Install OKconfig from Github
 source /opt/adagios/venv/bin/activate

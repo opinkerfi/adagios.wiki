@@ -122,8 +122,27 @@ okconfig verify
 
 sudo systemctl restart naemon adagios httpd
 ```
-
-
+### Install Nagios plugins
+```
+sudo yum install -y nagios-plugins-disk \
+nagios-plugins-dns \
+nagios-plugins-dummy \
+nagios-plugins-file_age \
+nagios-plugins-fping \
+nagios-plugins-http \
+nagios-plugins-icmp \
+nagios-plugins-load \
+nagios-plugins-nrpe \
+nagios-plugins-ping \
+nagios-plugins-procs \
+nagios-plugins-snmp \
+nagios-plugins-ssh \
+nagios-plugins-ssl_validity \
+nagios-plugins-swap \
+nagios-plugins-time \
+nagios-plugins-uptime \
+nagios-plugins-users \
+```
 ***
 
 ## Install Adagios and Nagios 4 on Red Hat based systems - RHEL7

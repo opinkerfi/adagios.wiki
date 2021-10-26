@@ -240,7 +240,7 @@ echo "ALLOWED_HOSTS = ['*']" >> /etc/adagios/adagios.conf
 pynag config --set "process_performance_data=1"
 
 # Add nagios to apache group so it has permissions to pnp4nagios's session files
-usermod -G apache nagios
+usermod -aG apache nagios
 
 # service performance data
 pynag config --set 'service_perfdata_file=/var/log/pnp4nagios/service-perfdata'

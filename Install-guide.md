@@ -144,8 +144,13 @@ nagios-plugins-uptime \
 nagios-plugins-users \
 
 # Certificate check
-sudo curl https://raw.githubusercontent.com/matteocorti/check_ssl_cert/master/check_ssl_cert --output /usr/lib64/nagios/plugins/check_ssl_cert
+sudo curl -fsSL https://raw.githubusercontent.com/matteocorti/check_ssl_cert/master/check_ssl_cert --output /usr/lib64/nagios/plugins/check_ssl_cert
 sudo chmod +x /usr/lib64/nagios/plugins/check_ssl_cert
+
+# NCPA server plugin
+sudo curl -fsSL https://raw.githubusercontent.com/NagiosEnterprises/ncpa/master/client/check_ncpa.py --output /usr/lib64/nagios/plugins/check_ncpa.py
+sudo chmod +x /usr/lib64/nagios/plugins/check_ncpa.py
+
 ```
 
 ### Install Nagios NCPA agent

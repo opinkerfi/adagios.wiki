@@ -233,6 +233,7 @@ git commit -m "Initial commit"
 mkdir -p /etc/nagios/adagios
 pynag config --append cfg_dir=/etc/nagios/adagios
 pynag config --append cfg_dir=/etc/nagios/commands
+pynag config --append cfg_dir=/etc/nagios/pynag
 
 # Make sure nagios group will always have write access to the configuration files:
 chown -R nagios:nagios /etc/nagios/* /etc/nagios/.git

@@ -186,6 +186,10 @@ rpm -Uvh https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 #
 yum install -y git acl libstdc++-static python-setuptools pnp4nagios python2-django16
 
+# Optional
+# sudo yum install -y bash-completion bash-completion-extras
+# source /etc/profile.d/bash_completion.sh
+
 #
 # Install Nagios 4
 #

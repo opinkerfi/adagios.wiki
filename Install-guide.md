@@ -161,7 +161,7 @@ sudo yum install -y ncpa
 
 ***
 
-## Install Adagios and Nagios 4 on Red Hat based systems - RHEL7
+## Install on RHEL/Centos 7 - Adagios and Nagios 4
 This chapter shows how to install Adagios from scratch on Red Hat, Centos or Fedora based machines.
 
 ```
@@ -176,6 +176,7 @@ yum update -y ok-release
 
 # Centos users need to install the epel repositories (fedora users skip this step)
 yum install -y epel-release
+
 # Redhat users:
 subscription-manager repos --enable=rhel-7-server-optional-rpms
 subscription-manager repos --enable=rhel-7-server-extras-rpms
@@ -198,11 +199,10 @@ yum install -y nagios nagios-plugins-all
 #
 # Install Livestatus    
 #
-# yum install -y check-mk-livestatus # Current version from epel does not work with Nagios4
 
 # Build mk-livestatus for Nagios4
-wget http://www.mathias-kettner.de/download/mk-livestatus-1.2.6.tar.gz
-yum install -y make gcc-c++
+wget https://droppa.ok.is/dl/data/8b15d652f132667abbf0b80dd9d956d4cc368d1c/mk-livestatus-1.2.6.tar.gz
+sudo yum install -y make gcc-c++
 tar -zxvf mk-livestatus-1.2.6.tar.gz
 cd mk-livestatus-1.2.6
 ./configure --with-nagios4
@@ -212,9 +212,9 @@ make install
 #
 # Install Adagios and OKconfig 
 #
-yum --enablerepo=ok install -y adagios pynag
-yum --enablerepo=ok-testing install -y okconfig
-mkdir -p /etc/nagios/commands
+sudo yum --enablerepo=ok install -y adagios
+sudo yum --enablerepo=ok-testing install -y okconfig
+sudo mkdir -p /etc/nagios/commands /etc/nagios/pynag
 
 #
 # Configure Adagios     
@@ -239,7 +239,6 @@ pynag config --append cfg_dir=/etc/nagios/pynag
 chown -R nagios:nagios /etc/nagios/* /etc/nagios/.git
 
 # Add check_mk livestatus broker module to nagios config
-#pynag config --append "broker_module=/usr/lib64/check_mk/livestatus.o /var/spool/nagios/cmd/livestatus" # EPEL version is not working for Nagios4
 pynag config --append "broker_module=/usr/local/lib/mk-livestatus/livestatus.o /var/spool/nagios/cmd/livestatus"
 
 echo "ALLOWED_HOSTS = ['*']" >> /etc/adagios/adagios.conf
@@ -273,44 +272,35 @@ pynag add command command_name=process-host-perfdata-file command_line='/bin/mv 
 #
 # Optional - Install Thruk         
 #
-yum install -y thruk
-# Disable OMD thruk service
-systemctl disable thruk.service
+sudo yum install -y thruk
 
 # Set Apache basic auth password for Nagios/Thruk/Adagios
 #
-htpasswd /etc/nagios/passwd <username>
+# htpasswd /etc/nagios/passwd <username>
 
 #
-# Clean up
+# Optional Configure firewall
 #
+sudo firewall-cmd --add-service=https --permanent
+sudo firewall-cmd --add-service=http --permanent
+sudo firewall-cmd --reload
 
-# Disable check_mk templates
-mkdir -p /etc/nagios/disabled
-mv /etc/nagios/conf.d/check_mk_templates.cfg /etc/nagios/disabled
-
-#
-# Configure firewall
-#
-firewall-cmd --add-service=https --permanent
-firewall-cmd --add-service=http --permanent
-firewall-cmd --reload
+# Error checking
+chown -R nagios:nagios /etc/nagios/* /etc/nagios/.git
+nagios -v /etc/nagios/nagios.cfg
 
 #
 # Enable and start services 
 #
-systemctl restart nagios; systemctl enable nagios
-systemctl restart npcd; systemctl enable npcd
-systemctl restart httpd; systemctl enable httpd
+sudo systemctl enable --now nagios
+sudo systemctl enable --now npcd
+sudo systemctl enable --now httpd
+sudo systemctl status nagios npcd httpd
 ```
 - [[Setup Additional Monitoring Plugins]]
 
 ## Installing Adagios running on Naemon on RHEL 7 or CentOS 7
 https://github.com/opinkerfi/adagios/wiki/Naemon-and-Adagios-Install-Guide
-
-
-
-
 
 
 ## Installing from pip

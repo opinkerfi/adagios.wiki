@@ -277,13 +277,24 @@ sudo yum install -y thruk
 # Set Apache basic auth password for Nagios/Thruk/Adagios
 #
 # htpasswd /etc/nagios/passwd <username>
+sudo mv /etc/thruk/htpasswd /etc/thruk/htpasswd.bak
+sudo ln -s /etc/nagios/passwd /etc/thruk/htpasswd
+# change default password for nagiosadmin
+htpasswd /etc/nagios/passwd nagiosadmin
 
-#
-# Optional Configure firewall
-#
-sudo firewall-cmd --add-service=https --permanent
-sudo firewall-cmd --add-service=http --permanent
-sudo firewall-cmd --reload
+# Configure Thruk backend using livestatus
+cat << EOF >> /etc/thruk/thruk_local.conf
+<Component Thruk::Backend>
+    <peer>
+        name    = backend_1
+        id      = 99999
+        type    = livestatus
+        <options>
+            peer          = /var/spool/nagios/cmd/livestatus
+        </options>
+    </peer>
+</Component>
+EOF
 
 # Error checking
 chown -R nagios:nagios /etc/nagios/* /etc/nagios/.git
@@ -295,7 +306,17 @@ nagios -v /etc/nagios/nagios.cfg
 sudo systemctl enable --now nagios
 sudo systemctl enable --now npcd
 sudo systemctl enable --now httpd
+sudo systemctl restart nagios npcd httpd
 sudo systemctl status nagios npcd httpd
+
+#
+# Optional Configure firewall
+#
+sudo firewall-cmd --add-service=https --permanent
+sudo firewall-cmd --add-service=http --permanent
+sudo firewall-cmd --reload
+
+
 ```
 - [[Setup Additional Monitoring Plugins]]
 

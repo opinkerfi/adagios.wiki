@@ -9,5 +9,6 @@ Other resources:
 - [[Using Adagios WEB API]]
 - [[Getting Started using OKconfig]]
 - [[Running Adagios inside docker]]
+- [[Setup Additional Monitoring Plugins]]
 
 Any help in building this wiki is greatly appreciated!

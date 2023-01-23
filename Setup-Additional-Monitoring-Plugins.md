@@ -29,34 +29,39 @@ cp -p /usr/lib64/nagios/libexec/check_mssql_health /usr/lib64/nagios/plugins/.
 ## Another method - Build RPM for DBD-Sybase (for EL7 when using check_mssql_health)
 ### Requirements
 
-* dev tools installed (including rpmbuild and environment for that)
+* dev tools installed
 * cpanspec installed
 * freedts & freetds-devel installed
 ```
 yum install -y freetds-devel freetds cpanspec gcc-c++
 ```
 
-### Build the rpm
+### Create the SPEC file and build RPM
+```
+sudo yum install cpanspec rpm-build
+mkdir -p ~/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 
-Change to your builduser environment with su - builduser
-Download the latest dbd-sybase sources
-```
-wget 'http://search.cpan.org/CPAN/authors/id/M/ME/MEWP/DBD-Sybase-1.16.tar.gz' -nd -P /home/builduser/rpmbuild/SOURCES/
-```
+vim .rpmmacros
+%packager Gardar <gardar@ok.is>
+%vendor OK
+%_topdir %(echo $HOME)/rpmbuild
+%__perl_requires %{nil}
 
-### Create the SPEC file
-```
+cpanspec DBD::Sybase
+cp perl-DBD-Sybase.spec ~/rpmbuild/SPECS/
+cp DBD-Sybase-1.22.tar.gz ~/rpmbuild/SOURCES/
+
+# Remove test from spec file if you dont have a runnning sybase database
+sed -i '/^%check/d' ~/rpmbuild/SPECS/perl-DBD-Sybase.spec
+sed -i '/^make test/d' ~/rpmbuild/SPECS/perl-DBD-Sybase.spec
+
+# unset PERL_LOCAL_LIB_ROOT
+# unset PERL_MM_OPT
+# unset INSTALL_BASE
+# unset PERL_MB_OPT
+
 cd ~/rpmbuild
-cpanspec SOURCES/DBD-Sybase-1.16.tar.gz
-```
-Remove test from spec file if you dont have a runnning sybase database
-```
-sed -i '/^%check/d' perl-DBD-Sybase.spec
-sed -i '/^make test/d' perl-DBD-Sybase.spec
-```
-Build the rpm, just answer all questions with yes
-```
-mv perl-DBD-Sybase.spec SPECS/
 SYBASE=/usr rpmbuild -ba SPECS/perl-DBD-Sybase.spec
+
 ```
-Install the newly created rpm from /home/builduser/rpmbuild/RPMS/x86_64/
+Install the newly created rpm from ~/rpmbuild/RPMS/x86_64/

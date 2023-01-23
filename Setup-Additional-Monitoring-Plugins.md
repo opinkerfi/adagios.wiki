@@ -14,7 +14,7 @@ cp -p /usr/lib64/nagios/libexec/check_mysql_health /usr/lib64/nagios/plugins/.
 ### Install Microsoft SQL server health plugin - check_mssql_health
 https://labs.consol.de/nagios/check_mssql_health/index.html
 ```
-yum install -y make gcc-c++ cpan
+yum install -y make gcc-c++ cpan freetds-devel freetds
 export SYBASE="/usr"
 cpan -fi DBD::Sybase
 wget https://labs.consol.de/assets/downloads/nagios/check_mssql_health-2.7.2.1.tar.gz

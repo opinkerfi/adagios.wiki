@@ -65,3 +65,19 @@ SYBASE=/usr rpmbuild -ba SPECS/perl-DBD-Sybase.spec
 
 ```
 Install the newly created rpm from ~/rpmbuild/RPMS/x86_64/
+
+### Custom location for perl modules
+To be able to use Perl modules installed by other user than nagios user you can use custom location for perl modules in Nagios user environment
+```
+cp -r /root/perl5/lib/* /opt/perl5_custom_lib
+chown -R nagios:root /opt/perl5_custom_lib
+
+RHEL7 - SYSTEMD
+mkdir /etc/systemd/system/nagios.service.d
+vim /etc/systemd/system/nagios.service.d/env.conf
+ [Service]
+ Environment="PERL5LIB=$PERL5LIB:/opt/perl5_custom_lib"
+
+sudo systemctl daemon-reload
+sudo systemctl restart nagios
+```

@@ -1,4 +1,10 @@
-tested on Fedora 17 x86_64
+# Tested on Fedora 17 x86_64
+```
+[me@rocky8t01d ~]$ cat /etc/redhat-release ;date
+Rocky Linux release 8.8 (Green Obsidian)
+Thu Jun  1 06:48:28 CDT 2023
+[me@rocky8t01d ~]$
+```
 
 # De-activate SELinux
 For now, Adagios on SELinux enabled machines does not work.

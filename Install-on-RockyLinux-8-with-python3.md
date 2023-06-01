@@ -18,23 +18,6 @@ sed -i 's/SELINUX=enforcing/SELINUX=disabled/' /etc/selinux/config
 sudo yum install nagios
 ```
 
-# Install Django
-```
-sudo yum install python-simplejson
-sudo yum install Django
-```
-
-# Setup as a non-root user
-
-## Create user for Adagios with sudo access and access to nagios content
-```
-useradd -G nagios,wheel adagios
-```
-## Become adagios user
-```
-su - adagios
-```
-
 # pynag
 Right now the fedora version does not contain the version needed, so we install from git clone
 
@@ -62,6 +45,24 @@ service              localhost/SSH        /etc/nagios/objects/localhost.cfg
 service              localhost/HTTP       /etc/nagios/objects/localhost.cfg
 ----------10 objects matches search condition-----------------------------------
 ```
+
+# Install Django
+```
+sudo yum install python-simplejson
+sudo yum install Django
+```
+
+# Setup as a non-root user
+
+## Create user for Adagios with sudo access and access to nagios content
+```
+useradd -G nagios,wheel adagios
+```
+## Become adagios user
+```
+su - adagios
+```
+
 
 # Adagios
 ## Download

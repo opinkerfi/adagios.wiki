@@ -1,4 +1,4 @@
-# Tested on Fedora 17 x86_64
+# Tested on RL8
 ```
 [me@rocky8t01d ~]$ cat /etc/redhat-release ;date
 Rocky Linux release 8.8 (Green Obsidian)

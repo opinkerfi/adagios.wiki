@@ -3,6 +3,7 @@ Welcome to the Adagios wiki!
 - [[Developers Guide]]
 - [[Users Guide]]
 - [[Install Guide]]
+- [[Agent Install Guide]]
 
 Other resources:
 - [[Roadmap]]

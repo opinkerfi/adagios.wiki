@@ -16,9 +16,11 @@ sudo systemctl restart nrpe
 ## Install NRPE agent on Debian based distros
 ```shell
 sudo apt install nagios-nrpe-server nagios-plugins
+
 export NAGIOS_SERVER='192.168.1.100'
 sed -i "/^allowed_hosts=/ s/$/,$NAGIOS_SERVER/" /etc/nagios/nrpe.cfg
 sed -i '/^dont_blame_nrpe=/c\dont_blame_nrpe=1' /etc/nagios/nrpe.cfg
+
 sudo systemctl restart nagios-nrpe-server
 sudo systemctl enable nagios-nrpe-server
 ```

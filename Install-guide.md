@@ -30,6 +30,7 @@ sudo setenforce 0
 
 # First install the repositories needed for this setup
 sudo rpm -Uvh "https://labs.consol.de/repo/stable/rhel8/i386/labs-consol-stable.rhel8.noarch.rpm"
+curl -s https://download.opensuse.org/repositories/home:/naemon/AlmaLinux_8/home:naemon.repo >> /etc/yum.repos.d/naemon-stable.repo
 
 # Enable EPEL
 ## RHEL/CentOS 8:
@@ -69,7 +70,8 @@ git add .
 git commit -a -m "Initial commit"
 
 ## Install Adagios
-sudo git clone -b master --depth 1 https://github.com/opinkerfi/adagios.git /opt/adagios
+sudo git adagios-2.0.2-1 -b master --depth 1 https://github.com/opinkerfi/adagios.git /opt/adagios
+#sudo git clone -b master --depth 1 https://github.com/opinkerfi/adagios.git /opt/adagios
 
 sudo groupadd --system adagios
 sudo adduser --system -g adagios adagios

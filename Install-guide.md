@@ -122,6 +122,11 @@ sed -i '
 okconfig init
 okconfig verify
 
+# Fix permissions
+sudo chown -R naemon:naemon /etc/naemon
+sudo chmod -R 775 /etc/naemon
+sudo chmod g+s /etc/naemon
+
 sudo systemctl restart naemon adagios httpd
 ```
 ### Install Nagios plugins

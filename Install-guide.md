@@ -124,9 +124,8 @@ okconfig verify
 
 # Fix permissions
 sudo chown -R naemon:naemon /etc/naemon
-sudo chmod -R 775 /etc/naemon
-sudo chmod g+s /etc/naemon
 
+# Restart services
 sudo systemctl restart naemon adagios httpd
 ```
 ### Install Nagios plugins

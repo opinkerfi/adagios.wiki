@@ -19,38 +19,40 @@ If you want to try out Adagios we have 2 docker images available for testing. Fe
   - [Source repository](https://github.com/opinkerfi/docker-adagios-git/)
   - ```docker pull opinkerfi/adagios-git```
 
-Install Adagios, OKconfig and Naemon on Red Hat based systems - RHEL8
+Install Adagios, OKconfig and Naemon on Red Hat based systems - RHEL8 / RHEL9
 =========
 This chapter shows how to install Adagios from scratch on Red Hat, Centos or Fedora based machines.
 
 ```
 # If you don't know how to configure SElinux, put it in permissive mode:
+
+# OS Version
+OS_VERSION=$(rpm -E %{rhel})
+
 sudo sed -i "s/SELINUX=enforcing/SELINUX=permissive/" /etc/selinux/config
 sudo setenforce 0
 
 # First install the repositories needed for this setup
-sudo rpm -Uvh "https://labs.consol.de/repo/stable/rhel8/i386/labs-consol-stable.rhel8.noarch.rpm"
-curl -s https://download.opensuse.org/repositories/home:/naemon/AlmaLinux_8/home:naemon.repo >> /etc/yum.repos.d/naemon-stable.repo
+# sudo rpm -Uvh "https://labs.consol.de/repo/stable/rhel8/i386/labs-consol-stable.rhel8.noarch.rpm"
+
+curl -s https://download.opensuse.org/repositories/home:/naemon/AlmaLinux_${OS_VERSION}/home:naemon.repo > /etc/yum.repos.d/naemon-stable.repo
 
 # Enable EPEL
-## RHEL/CentOS 8:
-sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-## Additionally on RHEL 8
-sudo subscription-manager repos --enable "codeready-builder-for-rhel-8-$(arch)-rpms"
+sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-${OS_VERSION}.noarch.rpm
 
-## CentOS Stream 8:
-sudo dnf install -y epel-release
+# Enable CodeReady Builder
+grep -i stream /etc/os-release && sudo crb enable || sudo subscription-manager repos --enable "codeready-builder-for-rhel-${OS_VERSION}-$(arch)-rpms"
 
 # Install dependency packages
 
-sudo yum install -y git acl mod_ssl git python36 python36-devel python3-pip python3-setuptools
+#sudo yum install -y git acl mod_ssl git python36 python36-devel python3-pip python3-setuptools
+sudo yum install -y git acl mod_ssl git python3-pip python3-setuptools
 sudo pip3 install --upgrade pip
 
 # Install Naemon / Thruk
 sudo yum install -y naemon
 sudo systemctl enable naemon httpd
 sudo systemctl start naemon httpd
-sudo firewall-cmd --add-service=https --add-service=http --permanent
 sudo chown -R naemon:naemon /etc/naemon
 sudo chmod -R 775 /etc/naemon
 sudo chmod g+s /etc/naemon
@@ -64,13 +66,14 @@ sudo systemctl restart naemon
 # it is a valid git repo so we have audit trail
 cd /etc/naemon/
 git init
-git config user.name "Adagios"
-git config user.email "adagios@opensource.is"
+git config --global user.name "Your Name"
+git config --global user.email you@example.com
+git config --global --add safe.directory /etc/naemon
 git add .
 git commit -a -m "Initial commit"
 
 ## Install Adagios
-sudo git adagios-2.0.2-1 -b master --depth 1 https://github.com/opinkerfi/adagios.git /opt/adagios
+sudo git clone -b adagios-2.0.2-1 --depth 1 https://github.com/opinkerfi/adagios.git /opt/adagios
 #sudo git clone -b master --depth 1 https://github.com/opinkerfi/adagios.git /opt/adagios
 
 sudo groupadd --system adagios
@@ -87,7 +90,6 @@ sudo cp /opt/adagios/adagios/etc/adagios/conf.d/force_script_name.conf /etc/adag
 sudo cp /opt/adagios/adagios/etc/adagios/conf.d/okconfig.conf /etc/adagios/conf.d/
 sudo cp /opt/adagios/adagios/etc/sudoers.d/adagios_naemon /etc/sudoers.d/
 sudo chown --recursive adagios:adagios /etc/adagios /var/lib/adagios
-
 
 # The following script will create a new Python virtual environment where Adagios is located.
 sudo /opt/adagios/upgrade.sh
@@ -124,6 +126,10 @@ okconfig verify
 
 # Fix permissions
 sudo chown -R naemon:naemon /etc/naemon
+
+# Add firewall rules
+sudo firewall-cmd --add-service=https --add-service=http --permanent
+sudo firewall-cmd --reload
 
 # Restart services
 sudo systemctl restart naemon adagios httpd

@@ -126,6 +126,7 @@ okconfig verify
 
 # Fix permissions
 sudo chown -R naemon:naemon /etc/naemon
+sudo chmod -R 775 /etc/naemon
 
 # Add firewall rules
 sudo firewall-cmd --add-service=https --add-service=http --permanent
